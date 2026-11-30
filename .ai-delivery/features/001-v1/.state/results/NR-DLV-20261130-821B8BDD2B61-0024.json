@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "根因：functionalTests 在全新检出上执行、不跑 setup，没有 node_modules，`playwright test` 退出码 127，属用例入口错误而非产品错误；修改前在无 node_modules 的工作区复现同一报错，修改为 `test:e2e` 经 scripts/run-e2e.sh 缺依赖时先 npm ci 再跑 Playwright（命令与用例不变），修改后同样条件下正确列出 18 条用例；随后从干净状态重跑 npm ci、lint、build（成功，各约 1–2 秒）、test:unit 41/41（约 1 秒）、test:integration 56/56（约 5 秒）、test:e2e:local 本机新库 18/18（约 6 秒）全部通过；对测试环境的 functionalTests 本会话未运行，待平台重新部署后执行。",
+  "asks": [],
+  "outputs": [
+    "scripts/run-e2e.sh",
+    "package.json",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md"
+  ]
+}

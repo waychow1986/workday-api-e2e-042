@@ -21,7 +21,12 @@
   - Dockerfile 中 `npm ci` 加 `--ignore-scripts`（构建只需 `tsc`，不需要 esbuild 的安装脚本）；与计划“`npm ci && npm run build`”仅此差别，属于非实质偏离。
   - 维护接口的请求体由代码逐字段校验（不用 Fastify 的 JSON Schema：其默认会静默去掉多余字段，而计划要求多余字段返回 400）。
   - 新增了计划 §2 未逐个列出的辅助文件（非实质偏离，已在 `plan.md` §2 末尾补注）：`src/paths.ts`（定位应用根目录）、`src/routes/adminCommon.ts`（维护接口公共校验）、`test/helpers/testApp.ts`（集成测试隔离 schema 与测试账号）、`e2e/support/env.ts`、`e2e/support/dates.ts`、`scripts/local-schema.mjs`（本地端到端脚本建删 schema）。
-- **下一步**：无（等待部署到测试环境）。
+- **返工（准备测试环境退回：functionalTests[0] 退出码 127 `playwright: not found`）**
+  - 判断：用例运行入口有误，不是产品错误。平台在全新检出的仓库上执行 `functionalTests`，不先执行 `developerSetupCommands`，没有 `node_modules`，`playwright` 不在 PATH 上。
+  - 复现（修改前）：在没有 `node_modules` 的工作区执行 `npm run test:e2e` → `sh: 1: playwright: not found`（退出码 127），与退回日志一致。
+  - 修改：新增 `scripts/run-e2e.sh`，`package.json` 的 `test:e2e` 改为 `bash scripts/run-e2e.sh`；脚本检查 `AIDH_SERVICE_WORKDAY_URL`，缺少 `node_modules/.bin/playwright` 时先 `npm ci --no-audit --no-fund`（按锁文件，Playwright 1.65.1 与镜像内 `/ms-playwright` 的浏览器版本一致），再运行 Playwright。`runtime/deployment.json` 中的命令不变；用例文件未改。
+  - 修改后：同样在没有 `node_modules` 的工作区执行 `npm run test:e2e -- --list` → 自动安装依赖并列出 4 个文件 18 条用例（约 2 秒）；随后删除 `node_modules`、`dist` 重跑全部开发者命令均通过（见“验证结果”）。
+- **下一步**：无（等待重新部署到测试环境）。
 
 ## 验证结果
 
@@ -35,6 +40,8 @@
 | `npm run test:unit` | 41 通过 / 0 失败 | 约 1 秒 |
 | `npm run test:integration` | 56 通过 / 0 失败 | 约 4 秒 |
 | `npm run test:e2e:local` | 18 通过 / 0 失败（本机新库实例，含 `fresh.spec`） | 约 7 秒 |
+
+返工后（删除 `node_modules`、`dist` 后从 `npm ci` 起重跑）：`npm ci` 成功约 1 秒；lint、build 成功各约 1–2 秒；`test:unit` 41/41 通过约 1 秒；`test:integration` 56/56 通过约 5 秒；`test:e2e:local` 18/18 通过约 6 秒。
 
 另做的检查：
 - 对一个已有数据的本机实例连续两次执行 `npm run test:e2e`（与测试环境相同的模式）：两次均 17 通过、1 跳过（`fresh.spec` 只在新库运行）；缺少测试身份变量时用例失败并只写出变量名。
@@ -79,3 +86,7 @@
 ## 冒烟用例更新
 
 无（本次为新建服务，没有老功能，`.ai-delivery/smoke/` 中没有用例）。
+
+## 实现中自定的事项（返工：functionalTests 运行入口）
+
+无（只改端到端用例的运行入口，不涉及业务规则、数值或界面）。

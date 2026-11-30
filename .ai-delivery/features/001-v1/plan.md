@@ -67,7 +67,7 @@
 
 `docs/dependencies.json`、`docs/deployment.json`、`scripts/probe/postgres.sh` 与开发者命令已由本步骤写好；实现中需要改动它们属于实质变化（以 `replan` 结束）。
 
-> 实现补注（编码会话，非实质偏离）：另新增了辅助文件 `src/paths.ts`、`src/routes/adminCommon.ts`、`test/helpers/testApp.ts`、`e2e/support/env.ts`、`e2e/support/dates.ts`、`scripts/local-schema.mjs`；Dockerfile 的 `npm ci` 加了 `--ignore-scripts`；`pino` 列为直接依赖。接口契约、数据模型、依赖与部署声明均未改动。详见实现报告。
+> 实现补注（编码会话，非实质偏离）：另新增了辅助文件 `src/paths.ts`、`src/routes/adminCommon.ts`、`test/helpers/testApp.ts`、`e2e/support/env.ts`、`e2e/support/dates.ts`、`scripts/local-schema.mjs`；Dockerfile 的 `npm ci` 加了 `--ignore-scripts`；`pino` 列为直接依赖；`npm run test:e2e` 改由 `scripts/run-e2e.sh` 执行（平台在全新检出上运行 functionalTests、不先执行 setup，缺依赖时由脚本先 `npm ci`），命令本身不变。接口契约、数据模型、依赖与部署声明均未改动。详见实现报告。
 
 ## 3. 数据模型（PostgreSQL，`src/db/schema.sql`）
 
@@ -664,7 +664,7 @@
 | `developerTests` | `npm run test:unit` | `node scripts/run-node-tests.mjs test/unit`（展开 `**/*.test.ts`，一个文件都没有时退出码 1，否则执行 `node --import tsx --test <文件…>`） | 约 10 秒 |
 | `integrationTests` | `npm run test:integration` | `node scripts/run-node-tests.mjs test/integration --test-concurrency=1`（同上；需 `AIDH_DEP_POSTGRES_*` dev 值） | 约 1 分钟 |
 | `integrationTests` | `npm run test:e2e:local` | `bash scripts/run-local-e2e.sh`（§6.6；本机新库实例上跑全部端到端用例，含 `fresh.spec`） | 约 3 分钟 |
-| `functionalTests` | `npm run test:e2e` | `playwright test`（对 `AIDH_SERVICE_WORKDAY_URL`） | 约 2 分钟 |
+| `functionalTests` | `npm run test:e2e` | `bash scripts/run-e2e.sh`：缺少 `node_modules` 时先 `npm ci`，再 `playwright test`（对 `AIDH_SERVICE_WORKDAY_URL`） | 约 2 分钟 |
 | 工具 | `npm run hash-password` | 生成维护人口令散列（§5.5），不属于验证类别 | — |
 
 单元与集成测试一个测试都没有时必须失败：已实测 `node --test` 在没有匹配文件时退出码为 0（§12），因此用 `scripts/run-node-tests.mjs` 包一层（步骤 1 新建）；Playwright 在没有用例时本身返回非零。

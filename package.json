@@ -13,7 +13,7 @@
     "start": "node dist/src/server.js",
     "test:unit": "node scripts/run-node-tests.mjs test/unit",
     "test:integration": "node scripts/run-node-tests.mjs test/integration --test-concurrency=1",
-    "test:e2e": "playwright test",
+    "test:e2e": "bash scripts/run-e2e.sh",
     "test:e2e:local": "bash scripts/run-local-e2e.sh",
     "hash-password": "tsx src/tools/hash-password.ts"
   },
