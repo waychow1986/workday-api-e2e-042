@@ -562,7 +562,7 @@
 ### 9.2 部署声明（`docs/deployment.json`，schemaVersion 2）
 
 - 服务 `workday`：构建上下文 `.`、构建文件 `Dockerfile`；`port: 8080`、`healthPath: /healthz`、`exposed: true`（调用方与维护人都要访问；“只在内网”见 RK-1）。镜像以 `USER 1000` 运行。
-- `operations.errorLogRules`：`workday-error-log`，`structured`，字段 `level` 取值 `error`、`fatal`，消息字段 `msg`，`severity: high`，出现一次即报告。依据：§5.6 中只有未处理异常、数据库不可用、启动配置错误会写这两个级别；业务错误（4xx）记 `info`。
+- `operations.errorLogRules`：`workday-error-log`，`"kind": "structured"`，字段 `level` 取值 `error`、`fatal`，消息字段 `msg`，`severity: high`，出现一次即报告。依据：§5.6 中只有未处理异常、数据库不可用、启动配置错误会写这两个级别；业务错误（4xx）记 `info`。
 - `testIdentities`：§6.4 的四项。
 
 ### 9.3 服务读取的环境变量
@@ -585,7 +585,7 @@
 | RK-2 | 测试环境的“已录入”与修改历史不可撤销（BR-2、BR-4），端到端用例每跑一次都在测试环境留下 Y 年的保存记录；“一年都没录”的空状态在第一次跑完后无法在测试环境重现 | 规格 BR-2、BR-4、FR-061 | §6.3：只用 Y=今年+2，其余可新建年份留给核验；空状态与首次保存空年份由 `test:e2e:local` 在新库上证明，第 9 步对空状态记 `test-gap`，验收时由产品负责人确认是否接受 |
 | RK-3 | **规格问题（文字有歧义）**：FR-073 列出的常用名称“元旦、春节、清明节、劳动节、端午节、中秋节、国庆节、国庆节、中秋节”用顿号分隔，读起来像有重复项 | 原型 `year.html` 的候选名称是 8 项：元旦、春节、清明节、劳动节、端午节、中秋节、国庆节，以及合并名称“国庆节、中秋节”（原型示例数据 2025 年就用了这个合并名称）；规格是把最后这一项直接用顿号接了上去 | 按原型实现这 8 个候选项。不影响任何判断规则；技术负责人批准时可决定是否退回规格订正文字 |
 | RK-4 | 多名维护人共享一份草稿（S1），一人打开保存确认框后另一人又改了草稿，确认框里的数字会与实际保存内容不符 | S1、FR-076 确认框写明“共几处修改” | 保存请求带 `draftRevision`，不一致返回 `DRAFT_CHANGED` 并让维护人看最新内容后再保存（§4.2.5）。这是为保证 FR-076 确认内容准确的技术做法，不改变已确认行为，在实现报告中列为自定事项 |
-| RK-5 | 部署声明中 `errorLogRules` 每条规则的类型字段名参考资料没有给出样例，本计划写为 `"type": "structured"` | candidate.md 只描述了 `structured`/`pattern` 两种写法与字段 | 若平台按字段位置拒收，按反馈改字段名（属部署声明修订，回到本步骤） |
+| RK-5 | （已解决）部署声明中 `errorLogRules` 规则的类型字段名 | 平台确定性检查反馈：`type` 不在模式中、必填字段为 `kind` | 已改为 `"kind": "structured"`，其余字段（`name`、`field`、`values`、`messageField`、`severity`）未被检查指出，保持不变 |
 | RK-6 | Pod 实际 Node 版本为 v26.13.1，参考资料写 Node 22；服务镜像用 Node 24 | 本会话 `node --version` | 代码只用 Node 22 起稳定的能力（`fs.globSync` 在 22 起可用、`node:test`、`crypto.scrypt`），`package.json` `engines.node >= 22` |
 | RK-7 | 修改历史与年份列表不分页 | 规格未要求；两三名维护人、每年几十条、每年保存几次 | 全部返回；十年量级仍在千条以内，页面先显示每笔 5 条（FR-093） |
 | RK-8 | 维护人登录没有失败次数限制 | 规格 §14 列为“建议，未纳入” | 不实现；scrypt 校验本身限制了每次尝试的成本。如产品负责人决定纳入，另行变更 |
@@ -618,7 +618,6 @@
 待验证假设：
 
 - H1：官方 `postgres:16-bookworm` 镜像在 `runAs 999:999`、挂载目录由 fsGroup 可写（属主非 999）时，能在子目录 `PGDATA=/var/lib/postgresql/data/pgdata` 中完成初始化。依据：镜像入口脚本在非 root 时跳过 chown、自行 `mkdir -p` 并 `chmod 700` 数据目录。验证时机：第 6 步准备依赖时平台探测。失败时的后备：改为客户提供，或由技术负责人选依赖池中的已有实例（字段相同，代码不变）。
-- H2：`errorLogRules` 的类型字段名为 `type`（RK-5）。失败时的后备：按平台拒收反馈改名。
 
 ## 13. 拆分建议
 

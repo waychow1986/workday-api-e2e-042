@@ -17,7 +17,7 @@
     "errorLogRules": [
       {
         "name": "workday-error-log",
-        "type": "structured",
+        "kind": "structured",
         "field": "level",
         "values": [
           "error",

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按平台检查反馈修订部署声明：errorLogRules 规则的类型字段由 type 改为必填的 kind（\"kind\": \"structured\"），plan.md 中 §9.2、风险 RK-5 与待验证假设 H2 同步更新；编码计划其余内容不变。",
+  "asks": [],
+  "outputs": [
+    "docs/deployment.json",
+    ".ai-delivery/features/001-v1/plan.md"
+  ]
+}
