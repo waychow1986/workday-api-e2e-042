@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>修改历史</title><link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body><script>header('years',qs('demo')!=='readonly')</script>
+<main id="main">
+<div class="small muted" style="margin-bottom:8px"><a href="years.html">节假日安排</a> / 修改历史</div>
+<h1>修改历史</h1>
+<p class="muted">每次“保存并生效”记一笔：谁、什么时候、改了哪天、改之前和改之后是什么。只记已生效的改动，没保存的草稿不记。<script>document.write(pend('R10'))</script><br>历史一直保留，任何人都不能修改或删除；只有维护人登录后能看。<script>document.write(pend('R11'))</script></p>
+<div class="card"><div class="row" style="flex-wrap:wrap">
+<select id="fYear" style="width:120px" onchange="render()"><option value="">全部年份</option></select>
+<input id="fDate" type="date" style="width:170px" onchange="render()" title="只看某一天的历史">
+<select id="fBy" style="width:120px" onchange="render()"><option value="">全部修改人</option></select>
+<select id="fAct" style="width:120px" onchange="render()"><option value="">全部操作</option><option>新增</option><option>修改</option><option>删除</option></select>
+<a href="#" onclick="clearF();return false">清除筛选</a><span class="grow"></span><span class="small muted" id="cnt"></span></div></div>
+<div id="out"></div>
+</main>
+<script>
+var H=loadHistory();if(qs('state')==='empty')H=[];
+var fy=document.getElementById('fYear'),fb=document.getElementById('fBy');
+var ys={},bs={};H.forEach(function(b){ys[b.year]=1;bs[b.by]=1;});
+Object.keys(ys).sort().reverse().forEach(function(y){var o=document.createElement('option');o.value=y;o.textContent=y+' 年';fy.appendChild(o);});
+Object.keys(bs).forEach(function(b){var o=document.createElement('option');o.textContent=b;fb.appendChild(o);});
+if(qs('year'))fy.value=qs('year');if(qs('date'))document.getElementById('fDate').value=qs('date');
+var opened={};
+function clearF(){fy.value='';fb.value='';document.getElementById('fDate').value='';document.getElementById('fAct').value='';render();}
+function render(){
+ var y=fy.value,d=document.getElementById('fDate').value,by=fb.value,act=document.getElementById('fAct').value,O=document.getElementById('out');
+ if(!H.length){O.innerHTML='<div class="card empty"><div class="ico">🕘</div><div style="color:#1f2329">还没有任何修改记录</div><p>维护人第一次“保存并生效”某一年的安排后，这里就会出现记录。</p></div>';document.getElementById('cnt').textContent='';return;}
+ var total=0,h='';
+ H.forEach(function(b,i){if((y&&b.year!==y)||(by&&b.by!==by))return;
+  var rows=b.changes.filter(function(c){return(!d||c.date===d)&&(!act||c.action===act)});if(!rows.length)return;total+=rows.length;
+  var lim=(opened[i]||d||rows.length<=8)?rows.length:5;
+  h+='<div class="card" style="padding:0"><div class="row" style="padding:12px 16px;border-bottom:1px solid #f2f3f5;background:#fafbfc"><b>'+b.at+'</b><span>'+b.by+'</span><span class="tag '+(b.kind==='修改'?'work':'ok')+'">'+b.year+' 年 · '+b.kind+'</span><span class="grow"></span><span class="small muted">这次共改 '+b.changes.length+' 天'+(rows.length<b.changes.length?'，符合筛选 '+rows.length+' 天':'')+'</span></div>';
+  h+='<table><tr><th style="width:150px">日期</th><th style="width:80px">操作</th><th>改之前</th><th>改之后</th></tr>';
+  rows.slice(0,lim).forEach(function(c){h+='<tr><td>'+c.date+'（周'+WEEK[weekday(c.date)]+'）</td><td>'+c.action+'</td><td>'+typeText(c.before)+'</td><td>'+typeText(c.after)+'</td></tr>';});
+  h+='</table>'+(lim<rows.length?'<div style="padding:10px 16px"><a href="#" onclick="opened['+i+']=1;render();return false">展开其余 '+(rows.length-lim)+' 天</a></div>':'')+'</div>';});
+ document.getElementById('cnt').textContent='共 '+total+' 条改动';
+ O.innerHTML=h||'<div class="card empty">没有符合筛选条件的修改记录。'+(d?'<br>'+d+' 从来没有被录入或修改过。':'')+'</div>';
+}
+if(qs('demo')==='readonly')document.getElementById('main').innerHTML='<div class="login-wrap"><div class="card empty"><div class="ico">🔒</div><div style="color:#1f2329;font-size:15px">请先登录</div><p>只有指定的维护人登录后才能查看修改历史。</p><a class="btn primary" href="login.html">去登录</a></div></div>';
+else render();
+</script></body></html>

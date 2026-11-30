@@ -22,12 +22,13 @@ var SEED = {
 var KEY='wd-proto-years';
 function loadYears(){try{var s=sessionStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){}return JSON.parse(JSON.stringify(SEED));}
 function saveYears(y){sessionStorage.setItem(KEY,JSON.stringify(y));}
-function resetData(){sessionStorage.removeItem(KEY);location.reload();}
+function resetData(){sessionStorage.removeItem(KEY);sessionStorage.removeItem(HKEY);location.reload();}
 function qs(k){return new URLSearchParams(location.search).get(k);}
 var WEEK=['日','一','二','三','四','五','六'];
 function weekday(ds){return new Date(ds+'T00:00:00').getDay();}
 function isWeekend(ds){var w=weekday(ds);return w===0||w===6;}
-function pend(id){return '<span class="pending" title="原型里出现、意图没有的规则，见 ROUNDS.md 第 1 轮 '+id+'，待产品负责人决定">待定 '+id+'</span>';}
+var DECIDED={R1:1,R2:1,R3:1,R4:1,R5:1,R6:1,R7:1,R8:1,R9:1};
+function pend(id){if(DECIDED[id])return '';return '<span class="pending" title="原型里出现、意图没有的规则，见 ROUNDS.md 第 2 轮 '+id+'，待产品负责人决定">待定 '+id+'</span>';}
 function header(active, loggedIn){
   var nav = '<a href="index.html">原型导航</a>';
   var h = '<div class="proto-bar">原型：数据写死，只在本浏览器里临时保存，不连后端。标有 <span class="pending" style="margin:0">待定</span> 的是意图里没写、等你决定的规则。<a href="#" onclick="resetData();return false">恢复示例数据</a></div>'+
@@ -38,3 +39,24 @@ function header(active, loggedIn){
   document.write(h);
 }
 function toast(msg){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}t.innerHTML=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+
+// 修改历史（第 2 轮：产品负责人要求完整记录谁、什么时候、改了哪天、改成什么）
+function T(type,name){return {type:type,name:name};}
+function firstBatch(at,by,year){return {at:at,by:by,year:year,kind:'首次保存并生效',changes:SEED[year].entries.map(function(e){return {date:e.date,action:'新增',before:null,after:T(e.type,e.name)};})};}
+var HSEED=[
+ {at:'2026-06-18 15:40',by:'王磊',year:'2026',kind:'修改',changes:[
+   {date:'2026-10-08',action:'删除',before:T('rest','国庆节'),after:null},
+   {date:'2026-09-20',action:'新增',before:null,after:T('work','国庆节')}]},
+ {at:'2026-03-02 14:10',by:'李敏',year:'2026',kind:'修改',changes:[
+   {date:'2026-02-28',action:'修改',before:T('work','春节调休'),after:T('work','春节')}]},
+ firstBatch('2025-11-06 09:30','王磊','2026'),
+ firstBatch('2024-11-13 10:22','李敏','2025')
+];
+// 首次录入时 2026 年的数据：有 10-08、没有 09-20（之后 06-18 那次修改才改成现在的样子）
+HSEED[2].changes=HSEED[2].changes.filter(function(c){return c.date!=='2026-09-20'}).concat([{date:'2026-10-08',action:'新增',before:null,after:T('rest','国庆节')}]).map(function(c){return c.date==='2026-02-28'?{date:c.date,action:'新增',before:null,after:T('work','春节调休')}:c;}).sort(function(a,b){return a.date<b.date?-1:1});
+var HKEY='wd-proto-history';
+function loadHistory(){try{var s=sessionStorage.getItem(HKEY);if(s)return JSON.parse(s);}catch(e){}return JSON.parse(JSON.stringify(HSEED));}
+function saveHistory(h){sessionStorage.setItem(HKEY,JSON.stringify(h));}
+function typeText(t){return t?(t.type==='rest'?'<span class="tag off">节假日放假</span>':'<span class="tag work">调休上班</span>')+' '+t.name:'<span class="muted">（无）</span>';}
+function summary(entries){var by={},order=[];entries.forEach(function(e){if(!by[e.name]){by[e.name]={rest:0,work:0};order.push(e.name);}by[e.name][e.type]++;});
+ return order.map(function(n){return n+' 放 '+by[n].rest+(by[n].work?' · 班 '+by[n].work:'');}).join('　');}
