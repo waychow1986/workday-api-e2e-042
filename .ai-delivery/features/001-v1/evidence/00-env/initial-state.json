@@ -1,0 +1,213 @@
+{
+  "note": "开始测试时经维护接口读取（维护人测试账号登录），北京时间今天见 today",
+  "years": {
+    "today": "2026-12-01",
+    "thisYear": 2026,
+    "creatableYears": [
+      2027
+    ],
+    "years": [
+      {
+        "year": 2028,
+        "status": "recorded",
+        "hasUnsavedChanges": false,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0,
+        "countsIncludeDraft": false,
+        "byHoliday": [],
+        "lastSavedBy": "E2E maintainer",
+        "lastSavedAt": "2026-12-01T06:04:23+08:00"
+      },
+      {
+        "year": 2026,
+        "status": "recorded",
+        "hasUnsavedChanges": false,
+        "holidayDays": 13,
+        "adjustedWorkdays": 1,
+        "countsIncludeDraft": false,
+        "byHoliday": [
+          {
+            "name": "劳动节",
+            "holidayDays": 5,
+            "adjustedWorkdays": 0
+          },
+          {
+            "name": "中秋节",
+            "holidayDays": 0,
+            "adjustedWorkdays": 1
+          },
+          {
+            "name": "国庆节",
+            "holidayDays": 7,
+            "adjustedWorkdays": 0
+          },
+          {
+            "name": "元旦",
+            "holidayDays": 1,
+            "adjustedWorkdays": 0
+          }
+        ],
+        "lastSavedBy": "E2E maintainer",
+        "lastSavedAt": "2026-12-01T06:09:20+08:00"
+      },
+      {
+        "year": 2025,
+        "status": "recorded",
+        "hasUnsavedChanges": false,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0,
+        "countsIncludeDraft": false,
+        "byHoliday": [],
+        "lastSavedBy": "E2E maintainer",
+        "lastSavedAt": "2026-12-01T06:10:50+08:00"
+      }
+    ]
+  },
+  "perYear": {
+    "2024": {
+      "status": "unrecorded",
+      "hasDraft": false,
+      "counts": {
+        "total": 0,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0
+      },
+      "entries": []
+    },
+    "2025": {
+      "status": "recorded",
+      "hasDraft": false,
+      "counts": {
+        "total": 0,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0
+      },
+      "entries": []
+    },
+    "2026": {
+      "status": "recorded",
+      "hasDraft": false,
+      "counts": {
+        "total": 14,
+        "holidayDays": 13,
+        "adjustedWorkdays": 1
+      },
+      "entries": [
+        [
+          "2026-05-01",
+          "holiday",
+          "劳动节",
+          null
+        ],
+        [
+          "2026-05-02",
+          "holiday",
+          "劳动节",
+          null
+        ],
+        [
+          "2026-05-03",
+          "holiday",
+          "劳动节",
+          null
+        ],
+        [
+          "2026-05-04",
+          "holiday",
+          "劳动节",
+          null
+        ],
+        [
+          "2026-05-06",
+          "holiday",
+          "劳动节",
+          null
+        ],
+        [
+          "2026-09-27",
+          "adjusted_workday",
+          "中秋节",
+          null
+        ],
+        [
+          "2026-10-01",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-10-02",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-10-03",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-10-04",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-10-05",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-10-06",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-10-07",
+          "holiday",
+          "国庆节",
+          null
+        ],
+        [
+          "2026-12-31",
+          "holiday",
+          "元旦",
+          null
+        ]
+      ]
+    },
+    "2027": {
+      "status": "unrecorded",
+      "hasDraft": false,
+      "counts": {
+        "total": 0,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0
+      },
+      "entries": []
+    },
+    "2028": {
+      "status": "recorded",
+      "hasDraft": false,
+      "counts": {
+        "total": 0,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0
+      },
+      "entries": []
+    },
+    "2029": {
+      "status": "unrecorded",
+      "hasDraft": false,
+      "counts": {
+        "total": 0,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0
+      },
+      "entries": []
+    }
+  }
+}

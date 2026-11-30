@@ -1,0 +1,80 @@
+{
+  "expected": "200，isWorkday=true，type=workday，typeName=普通工作日，holidayName=null",
+  "results": [
+    {
+      "request": "GET /api/days/2026-11-30",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-11-30",
+        "weekday": 1,
+        "weekdayName": "周一",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-12-04",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-12-04",
+        "weekday": 5,
+        "weekdayName": "周五",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2025-06-02",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2025-06-02",
+        "weekday": 1,
+        "weekdayName": "周一",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2028-03-01",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2028-03-01",
+        "weekday": 3,
+        "weekdayName": "周三",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-05-05",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-05-05",
+        "weekday": 2,
+        "weekdayName": "周二",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    }
+  ]
+}

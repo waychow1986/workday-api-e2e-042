@@ -1,0 +1,40 @@
+# 单日查询路径中写 2026/10/01（S5 举例的写法）
+$ curl -sS -i "$AIDH_SERVICE_WORKDAY_URL/api/days/2026%2F10%2F01"
+HTTP/2 307 
+location: /api/days/2026/10/01
+
+
+
+$ curl -sS -i "$AIDH_SERVICE_WORKDAY_URL/api/days/2026/10/01"
+HTTP/2 404 
+content-type: application/json; charset=utf-8
+cache-control: no-store
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 64
+
+{"error":{"code":"NOT_FOUND","message":"没有这个接口。"}}
+
+
+$ curl -sS -i "$AIDH_SERVICE_WORKDAY_URL/api/workdays/next?date=2026/10/01"
+HTTP/2 400 
+content-type: application/json; charset=utf-8
+cache-control: no-store
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 162
+
+{"error":{"code":"INVALID_DATE","message":"日期格式不对：“2026/10/01”。请用 YYYY-MM-DD，例如 2026-10-01。","field":"date","value":"2026/10/01"}}
+
+
+$ curl -sS -i "$AIDH_SERVICE_WORKDAY_URL/api/days?start=2026/10/01&end=2026-10-03"
+HTTP/2 400 
+content-type: application/json; charset=utf-8
+cache-control: no-store
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 163
+
+{"error":{"code":"INVALID_DATE","message":"日期格式不对：“2026/10/01”。请用 YYYY-MM-DD，例如 2026-10-01。","field":"start","value":"2026/10/01"}}
+
+

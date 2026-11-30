@@ -1,0 +1,80 @@
+{
+  "expected": "404 YEAR_NOT_RECORDED，years 为该年，无 isWorkday/type",
+  "results": [
+    {
+      "request": "GET /api/days/2027-01-04",
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "2027 年安排未录入，无法判断 2027-01-04 是不是工作日。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2027-06-05",
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "2027 年安排未录入，无法判断 2027-06-05 是不是工作日。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2029-03-01",
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "2029 年安排未录入，无法判断 2029-03-01 是不是工作日。",
+          "years": [
+            2029
+          ]
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2024-02-29",
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "2024 年安排未录入，无法判断 2024-02-29 是不是工作日。",
+          "years": [
+            2024
+          ]
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/1999-10-01",
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "1999 年安排未录入，无法判断 1999-10-01 是不是工作日。",
+          "years": [
+            1999
+          ]
+        }
+      },
+      "matchesExpected": true
+    }
+  ]
+}

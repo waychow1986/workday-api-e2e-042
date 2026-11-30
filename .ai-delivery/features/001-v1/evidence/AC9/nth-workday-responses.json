@@ -1,0 +1,602 @@
+{
+  "results": [
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=3",
+      "status": 200,
+      "body": {
+        "from": "2026-11-30",
+        "n": 3,
+        "result": "2026-12-03",
+        "resultDay": {
+          "date": "2026-12-03",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "expected": "result=2026-12-03 skipped=0",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=1",
+      "status": 200,
+      "body": {
+        "from": "2026-11-30",
+        "n": 1,
+        "result": "2026-12-01",
+        "resultDay": {
+          "date": "2026-12-01",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "expected": "result=2026-12-01 skipped=0",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-09-30&n=1",
+      "status": 200,
+      "body": {
+        "from": "2026-09-30",
+        "n": 1,
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 7
+      },
+      "expected": "result=2026-10-08 skipped=7",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-09-25&n=3",
+      "status": 200,
+      "body": {
+        "from": "2026-09-25",
+        "n": 3,
+        "result": "2026-09-29",
+        "resultDay": {
+          "date": "2026-09-29",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 1
+      },
+      "expected": "result=2026-09-29 skipped=1",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-09-29&n=3",
+      "status": 200,
+      "body": {
+        "from": "2026-09-29",
+        "n": 3,
+        "result": "2026-10-09",
+        "resultDay": {
+          "date": "2026-10-09",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 7
+      },
+      "expected": "result=2026-10-09 skipped=7",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-09-24&n=2",
+      "status": 200,
+      "body": {
+        "from": "2026-09-24",
+        "n": 2,
+        "result": "2026-09-27",
+        "resultDay": {
+          "date": "2026-09-27",
+          "weekday": 7,
+          "weekdayName": "周日",
+          "isWorkday": true,
+          "type": "adjusted_workday",
+          "typeName": "调休上班",
+          "holidayName": "中秋节"
+        },
+        "skippedNonWorkdays": 1
+      },
+      "expected": "result=2026-09-27 skipped=1",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-27&n=5",
+      "status": 200,
+      "body": {
+        "from": "2026-11-27",
+        "n": 5,
+        "result": "2026-12-04",
+        "resultDay": {
+          "date": "2026-12-04",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 2
+      },
+      "expected": "result=2026-12-04 skipped=2",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-04-29&n=4",
+      "status": 200,
+      "body": {
+        "from": "2026-04-29",
+        "n": 4,
+        "result": "2026-05-08",
+        "resultDay": {
+          "date": "2026-05-08",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 5
+      },
+      "expected": "result=2026-05-08 skipped=5",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2025-01-01&n=366",
+      "status": 200,
+      "body": {
+        "from": "2025-01-01",
+        "n": 366,
+        "result": "2026-06-02",
+        "resultDay": {
+          "date": "2026-06-02",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 151
+      },
+      "expected": "result=2026-06-02 skipped=151",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-02-01&n=20",
+      "status": 200,
+      "body": {
+        "from": "2026-02-01",
+        "n": 20,
+        "result": "2026-02-27",
+        "resultDay": {
+          "date": "2026-02-27",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 6
+      },
+      "expected": "result=2026-02-27 skipped=6",
+      "matchesExpected": true
+    }
+  ],
+  "n1EqualsNext": [
+    {
+      "date": "2026-09-30",
+      "next": {
+        "from": "2026-09-30",
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 7
+      },
+      "nth1": {
+        "from": "2026-09-30",
+        "n": 1,
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 7
+      },
+      "expected": "result 与 resultDay 相同",
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-09-25",
+      "next": {
+        "from": "2026-09-25",
+        "result": "2026-09-27",
+        "resultDay": {
+          "date": "2026-09-27",
+          "weekday": 7,
+          "weekdayName": "周日",
+          "isWorkday": true,
+          "type": "adjusted_workday",
+          "typeName": "调休上班",
+          "holidayName": "中秋节"
+        },
+        "skippedNonWorkdays": 1
+      },
+      "nth1": {
+        "from": "2026-09-25",
+        "n": 1,
+        "result": "2026-09-27",
+        "resultDay": {
+          "date": "2026-09-27",
+          "weekday": 7,
+          "weekdayName": "周日",
+          "isWorkday": true,
+          "type": "adjusted_workday",
+          "typeName": "调休上班",
+          "holidayName": "中秋节"
+        },
+        "skippedNonWorkdays": 1
+      },
+      "expected": "result 与 resultDay 相同",
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-11-27",
+      "next": {
+        "from": "2026-11-27",
+        "result": "2026-11-30",
+        "resultDay": {
+          "date": "2026-11-30",
+          "weekday": 1,
+          "weekdayName": "周一",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 2
+      },
+      "nth1": {
+        "from": "2026-11-27",
+        "n": 1,
+        "result": "2026-11-30",
+        "resultDay": {
+          "date": "2026-11-30",
+          "weekday": 1,
+          "weekdayName": "周一",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 2
+      },
+      "expected": "result 与 resultDay 相同",
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-05-01",
+      "next": {
+        "from": "2026-05-01",
+        "result": "2026-05-05",
+        "resultDay": {
+          "date": "2026-05-05",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 3
+      },
+      "nth1": {
+        "from": "2026-05-01",
+        "n": 1,
+        "result": "2026-05-05",
+        "resultDay": {
+          "date": "2026-05-05",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 3
+      },
+      "expected": "result 与 resultDay 相同",
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-10-07",
+      "next": {
+        "from": "2026-10-07",
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "nth1": {
+        "from": "2026-10-07",
+        "n": 1,
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "expected": "result 与 resultDay 相同",
+      "matchesExpected": true
+    },
+    {
+      "date": "2025-12-31",
+      "next": {
+        "from": "2025-12-31",
+        "result": "2026-01-01",
+        "resultDay": {
+          "date": "2026-01-01",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "nth1": {
+        "from": "2025-12-31",
+        "n": 1,
+        "result": "2026-01-01",
+        "resultDay": {
+          "date": "2026-01-01",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "expected": "result 与 resultDay 相同",
+      "matchesExpected": true
+    }
+  ],
+  "invalidN": [
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=0",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“0”。",
+          "value": "0",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=-1",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“-1”。",
+          "value": "-1",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=1.5",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“1.5”。",
+          "value": "1.5",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=abc",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“abc”。",
+          "value": "abc",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=367",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“367”。",
+          "value": "367",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“”。",
+          "value": "",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=03",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“03”。",
+          "value": "03",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=%2B3",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“+3”。",
+          "value": "+3",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=1.0",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“1.0”。",
+          "value": "1.0",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=1e2",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“1e2”。",
+          "value": "1e2",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "400 INVALID_N，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INVALID_N",
+          "message": "N 必须是 1 到 366 之间的整数，收到：“”。",
+          "value": "",
+          "min": 1,
+          "max": 366
+        }
+      },
+      "expected": "缺 n → 400 INVALID_N",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=366",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2027 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "n=366 合法；本数据推算会用到 2027 → YEAR_NOT_RECORDED",
+      "matchesExpected": true
+    }
+  ]
+}
