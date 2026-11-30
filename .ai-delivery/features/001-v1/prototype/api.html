@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>查询接口说明</title><link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body><script>header('api',false)</script>
+<main>
+<h1>查询接口说明</h1>
+<div class="alert info">内网中的任何系统都可以直接调用，<b>不需要账号、密钥或任何凭据</b>。日期一律按公历、北京时间，格式 <code>YYYY-MM-DD</code>。同一时刻查询同一日期，所有调用方拿到的结果都一样。<br>
+<span class="small muted">下面的接口地址、字段名、错误码只是示意，具体写法在规格里确定；结果按维护页面<b>已保存</b>的安排实时算出——在维护页面改完并保存后回到这里，就能看到结果跟着变。</span></div>
+
+<div class="card"><h2 style="margin-top:0">试一试</h2>
+<div class="row" style="flex-wrap:wrap">
+<select id="tKind" style="width:170px" onchange="tUI()"><option value="day">单日查询</option><option value="range">区间查询</option><option value="next">下一个工作日</option><option value="nth">第 N 个工作日</option></select>
+<input id="tA" style="width:150px" placeholder="日期 如 2026-10-01" value="2026-10-01">
+<input id="tB" style="width:150px" placeholder="结束日期">
+<input id="tN" style="width:90px" placeholder="N">
+<button class="btn primary" onclick="tRun()">查询</button></div>
+<div style="margin-top:12px" id="tOut"></div></div>
+
+<div class="card"><h2 style="margin-top:0">四个接口</h2>
+<table><tr><th>用途</th><th>调用（示意）</th><th>说明</th></tr>
+<tr><td>单日查询</td><td><code>GET /api/days/2026-10-01</code></td><td>是不是工作日、日期类型（普通工作日 / 周末 / 节假日放假 / 调休上班）、节日名称</td></tr>
+<tr><td>区间查询</td><td><code>GET /api/days?start=2026-09-28&amp;end=2026-10-11</code></td><td>区间内每一天的结果，内容同单日；单次最多 366 天，含首尾 <script>document.write(pend('R9'))</script></td></tr>
+<tr><td>下一个工作日</td><td><code>GET /api/workdays/next?date=2026-09-30</code></td><td>给出日期之后最近的工作日（不含给出的那天）</td></tr>
+<tr><td>第 N 个工作日</td><td><code>GET /api/workdays/nth?date=2026-11-30&amp;n=3</code></td><td>不含给出的那天，从第二天开始数；N 为 1–366 的整数 <script>document.write(pend('R9'))</script></td></tr>
+</table></div>
+
+<h2>各种情况的返回示例</h2>
+<div id="examples"></div>
+</main>
+<script>
+var Y=loadYears();
+function info(ds){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(ds||''))return {err:400,code:'INVALID_DATE',message:'日期格式不对：“'+(ds||'')+'”。请用 YYYY-MM-DD，例如 2026-10-01。'};
+ var d=new Date(ds+'T00:00:00');if(isNaN(d)||fmt(d)!==ds)return {err:400,code:'INVALID_DATE',message:'日期不存在：'+ds+'。'};
+ var y=ds.slice(0,4),r=Y[y];
+ if(!r||r.status!=='saved')return {err:404,code:'YEAR_NOT_RECORDED',message:y+' 年安排未录入，无法判断 '+ds+' 是不是工作日。',year:+y};
+ var e=r.entries.filter(function(x){return x.date===ds})[0],w=d.getDay(),wk=(w===0||w===6);
+ if(e)return {date:ds,weekday:'周'+WEEK[w],isWorkday:e.type==='work',type:e.type==='work'?'调休上班':'节假日放假',holidayName:e.name};
+ return {date:ds,weekday:'周'+WEEK[w],isWorkday:!wk,type:wk?'周末':'普通工作日',holidayName:null};
+}
+function addDay(ds,k){var d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+k);return fmt(d);}
+function errOf(o){return {status:o.err,body:{error:{code:o.code,message:o.message}}};}
+function q(kind,a,b,n){
+ if(kind==='day'){var o=info(a);return o.err?errOf(o):{status:200,body:o};}
+ if(kind==='range'){var s=info(a),e=info(b);if(s.err&&s.code==='INVALID_DATE')return errOf(s);if(e.err&&e.code==='INVALID_DATE')return errOf(e);
+  if(b<a)return errOf({err:400,code:'START_AFTER_END',message:'开始日期 '+a+' 晚于结束日期 '+b+'。'});
+  var days=Math.round((new Date(b)-new Date(a))/864e5)+1;if(days>366)return errOf({err:400,code:'RANGE_TOO_LONG',message:'区间共 '+days+' 天，单次最多查 366 天。'});
+  var out=[],miss=[];for(var i=0;i<days;i++){var x=info(addDay(a,i));if(x.err){if(miss.indexOf(x.year)<0)miss.push(x.year);}else out.push(x);}
+  if(miss.length)return {status:404,body:{error:{code:'YEAR_NOT_RECORDED',message:'区间里有 '+miss.join('、')+' 年的日期，该年安排未录入，本次不返回任何一天的结果。',years:miss}}};
+  return {status:200,body:{start:a,end:b,count:out.length,workdayCount:out.filter(function(x){return x.isWorkday}).length,days:out}};}
+ if(kind==='next'||kind==='nth'){var o0=info(a);if(o0.err&&o0.code==='INVALID_DATE')return errOf(o0);
+  if(kind==='nth'&&!/^\d+$/.test(String(n)))return errOf({err:400,code:'INVALID_N',message:'N 必须是正整数，收到：“'+n+'”。'});
+  var N=kind==='next'?1:+n;if(N<1||N>366)return errOf({err:400,code:'INVALID_N',message:'N 必须在 1 到 366 之间，收到：'+n+'。'});
+  var c=0,cur=a,skipped=0;while(c<N){cur=addDay(cur,1);var z=info(cur);if(z.err)return {status:404,body:{error:{code:'YEAR_NOT_RECORDED',message:'推算要用到 '+z.year+' 年的日期，该年安排未录入，无法给出结果。',year:z.year}}};if(z.isWorkday)c++;else skipped++;}
+  var res=info(cur);var body={from:a};if(kind==='nth')body.n=N;body.result=cur;body.resultDay=res;body.skippedNonWorkdays=skipped;return {status:200,body:body};}
+}
+function show(r,url){return '<div class="small muted" style="margin-bottom:6px">请求：<code>GET '+url+'</code>　返回：<span class="tag '+(r.status===200?'ok':'off')+'">HTTP '+r.status+'</span></div><pre>'+JSON.stringify(r.body,null,2).replace(/</g,'&lt;')+'</pre>';}
+function url(kind,a,b,n){return kind==='day'?'/api/days/'+a:kind==='range'?'/api/days?start='+a+'&end='+b:kind==='next'?'/api/workdays/next?date='+a:'/api/workdays/nth?date='+a+'&n='+n;}
+function tUI(){var k=document.getElementById('tKind').value;document.getElementById('tB').style.display=k==='range'?'':'none';document.getElementById('tN').style.display=k==='nth'?'':'none';}
+function tRun(){var k=document.getElementById('tKind').value,a=document.getElementById('tA').value.trim(),b=document.getElementById('tB').value.trim(),n=document.getElementById('tN').value.trim();document.getElementById('tOut').innerHTML=show(q(k,a,b,n),url(k,a,b,n));}
+tUI();
+var EX=[
+ ['single-work','AC1','单日 · 普通工作日','day','2026-12-01','',''],
+ ['single-weekend','AC2','单日 · 周末','day','2026-12-05','',''],
+ ['single-holiday','AC3','单日 · 节假日放假','day','2026-10-01','',''],
+ ['single-adjust','AC4','单日 · 调休上班','day','2026-10-10','',''],
+ ['single-missing','AC6','单日 · 该年安排未录入（不按周末规则猜）','day','2027-01-04','',''],
+ ['single-invalid','AC13','单日 · 日期不存在','day','2026-02-30','',''],
+ ['single-invalid2','AC13','单日 · 不是日期','day','明天','',''],
+ ['range','AC7','区间查询 · 国庆前后（每天结果与单日查询一致）','range','2026-09-28','2026-10-11',''],
+ ['range-missing','AC7','区间查询 · 跨到未录入的年份','range','2026-12-28','2027-01-05',''],
+ ['range-invalid','A6、R9','区间查询 · 超过 366 天','range','2026-01-01','2027-03-01',''],
+ ['range-invalid2','R9','区间查询 · 开始晚于结束','range','2026-10-11','2026-10-01',''],
+ ['next','AC8','下一个工作日 · 放假前最后一个工作日 → 放假后第一个工作日','next','2026-09-30','',''],
+ ['nth','AC9','第 N 个工作日 · 普通周的周一，N=3 → 同周周四','nth','2026-11-30','','3'],
+ ['nth1','AC9','第 N 个工作日 · N=1，与“下一个工作日”相同','nth','2026-11-30','','1'],
+ ['nth-holiday','AC9','第 N 个工作日 · 跨国庆，跳过放假、计入调休上班','nth','2026-09-30','','3'],
+ ['nth-missing','AC10','推算 · 推到未录入的 2027 年','nth','2026-12-28','','5'],
+ ['nth-invalid','A6、R9','推算 · N 不合法','nth','2026-11-30','','0']
+];
+document.getElementById('examples').innerHTML=EX.map(function(e){var r=q(e[3],e[4],e[5],e[6]);
+ return '<div class="card" id="'+e[0]+'"><div class="row" style="margin-bottom:10px"><b class="grow">'+e[2]+'</b><span class="small muted">'+e[1]+'</span></div>'+show(r,url(e[3],e[4],e[5],e[6]))+'</div>';}).join('');
+if(location.hash){var t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
+</script></body></html>

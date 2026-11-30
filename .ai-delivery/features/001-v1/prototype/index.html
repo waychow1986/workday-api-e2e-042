@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>工作日查询服务 · 原型导航</title><link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body><script>header('',false)</script>
+<main>
+<h1>工作日查询服务 · 界面原型（第 1 轮）</h1>
+<div class="alert info">这个服务有两部分：<b>维护页面</b>（两三名维护人登录后按年份录入节假日放假和调休上班）和<b>查询接口</b>（内网系统直接调用，没有界面）。接口这部分用“接口说明”页展示各种情况下调用方会拿到什么。</div>
+
+<div class="grid2">
+<div class="card"><h2 style="margin-top:0">维护页面</h2>
+<table>
+<tr><th>画面 / 状态</th><th>对应</th></tr>
+<tr><td><a href="login.html">维护人登录</a></td><td class="small muted">范围 8；AC12</td></tr>
+<tr><td><a href="login.html?state=error">登录 · 账号或密码不对</a></td><td class="small muted">AC12</td></tr>
+<tr><td><a href="login.html?state=forbidden">登录 · 不是指定的维护人</a></td><td class="small muted">AC12</td></tr>
+<tr><td><a href="years.html?state=empty">年份列表 · 刚上线、一年都没录</a></td><td class="small muted">假设 A4</td></tr>
+<tr><td><a href="years.html">年份列表 · 已有 2025、2026，2027 未录入</a></td><td class="small muted">范围 6、7；A2</td></tr>
+<tr><td><a href="year.html?year=2027">新建 2027 年安排 · 空白草稿</a></td><td class="small muted">范围 7；AC3、AC4</td></tr>
+<tr><td><a href="year.html?year=2026">编辑 2026 年安排 · 数据多（30+ 条）</a></td><td class="small muted">AC3–AC5</td></tr>
+<tr><td><a href="year.html?year=2026&demo=add">2026 · 补录一天（弹窗）</a></td><td class="small muted">AC5</td></tr>
+<tr><td><a href="year.html?year=2026&demo=error">2026 · 录入出错（校验提示）</a></td><td class="small muted">规则 R1、R2</td></tr>
+<tr><td><a href="year.html?year=2026&demo=dirty">2026 · 有未保存的修改</a></td><td class="small muted">规则 R3</td></tr>
+<tr><td><a href="year.html?year=2026&demo=readonly">未登录直接打开编辑页</a></td><td class="small muted">AC12</td></tr>
+</table></div>
+
+<div class="card"><h2 style="margin-top:0">查询接口（调用方看到的结果）</h2>
+<table>
+<tr><th>情况</th><th>对应</th></tr>
+<tr><td><a href="api.html#single-work">单日 · 普通工作日</a></td><td class="small muted">AC1</td></tr>
+<tr><td><a href="api.html#single-weekend">单日 · 周末</a></td><td class="small muted">AC2</td></tr>
+<tr><td><a href="api.html#single-holiday">单日 · 节假日放假（国庆节）</a></td><td class="small muted">AC3</td></tr>
+<tr><td><a href="api.html#single-adjust">单日 · 调休上班</a></td><td class="small muted">AC4</td></tr>
+<tr><td><a href="api.html#single-missing">单日 · 该年安排未录入</a></td><td class="small muted">AC6</td></tr>
+<tr><td><a href="api.html#single-invalid">单日 · 日期不合法</a></td><td class="small muted">AC13</td></tr>
+<tr><td><a href="api.html#range">区间查询 · 国庆前后</a></td><td class="small muted">AC7</td></tr>
+<tr><td><a href="api.html#range-missing">区间查询 · 跨到未录入年份</a></td><td class="small muted">AC7</td></tr>
+<tr><td><a href="api.html#range-invalid">区间查询 · 超过 366 天 / 开始晚于结束</a></td><td class="small muted">A6；规则 R9</td></tr>
+<tr><td><a href="api.html#next">下一个工作日 · 跨国庆假期</a></td><td class="small muted">AC8</td></tr>
+<tr><td><a href="api.html#nth">第 N 个工作日 · 周一 N=3</a></td><td class="small muted">AC9</td></tr>
+<tr><td><a href="api.html#nth-missing">推算 · 推到未录入的 2027 年</a></td><td class="small muted">AC10</td></tr>
+<tr><td><a href="api.html#nth-invalid">推算 · N 不合法</a></td><td class="small muted">A6；规则 R9</td></tr>
+</table>
+<p class="small muted">所有查询都不需要凭据（AC11）；同一时刻同一日期，任何调用方结果相同（AC14）。</p></div>
+</div>
+
+<div class="card"><h2 style="margin-top:0">本轮等你决定的规则（详见 ROUNDS.md）</h2>
+<ol id="rules" style="line-height:1.9;margin:0;padding-left:20px">
+<li><b>R1</b> 哪些日期能录成哪种类型：节假日放假可录任何一天（含假期里的周六日），调休上班只能录在周六日；同一天只能有一条</li>
+<li><b>R2</b> 节日名称：必填，可从常用名称里选也可手填，最多 10 个字</li>
+<li><b>R3</b> 生效方式：年度安排先改成草稿，点“保存并生效”后整批生效；没保存的改动不影响查询</li>
+<li><b>R4</b> 一年一条都没录时能否保存为“已录入”：可以，但要二次确认</li>
+<li><b>R5</b> 已录入的年份不能整年撤销回“未录入”，只能逐条修改或删除</li>
+<li><b>R6</b> 录入时可以选一段日期一次录多天（例如 10-01 至 10-07 国庆节）</li>
+<li><b>R7</b> 年份列表显示每年最后修改人和修改时间，不做完整修改历史</li>
+<li><b>R8</b> 维护人用技术人员配置的账号和密码登录</li>
+<li><b>R9</b> 推算的 N 最大 366；区间查询开始日期晚于结束日期时报错</li>
+</ol></div>
+</main></body></html>
