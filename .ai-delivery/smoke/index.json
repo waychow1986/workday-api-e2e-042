@@ -1,0 +1,20 @@
+{
+  "schemaVersion" : 2,
+  "cases" : [ {
+    "id" : "SMK-001",
+    "title" : "查询接口主路径（单日、区间、推算、未录入、非法输入、无凭据、并发一致）",
+    "command" : "npm run test:e2e -- e2e/query.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261130-821B8BDD2B61"
+    },
+    "lastSeconds" : null
+  }, {
+    "id" : "SMK-002",
+    "title" : "维护页面录入—保存并生效—查询主路径（放假、调休、修改、删除、补录）",
+    "command" : "npm run test:e2e -- e2e/maintain.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261130-821B8BDD2B61"
+    },
+    "lastSeconds" : null
+  } ]
+}
