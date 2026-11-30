@@ -35,10 +35,12 @@ function isDateOrEmpty(v: unknown): boolean {
 export function registerAdminApi(app: FastifyInstance, deps: AuthDeps): void {
   const pool = deps.pool;
 
-  // 守卫：/admin/api/*（登录端点 /admin/api/session 由 sessionApi 自行处理）
+  // 守卫：/admin/api/*（登录端点 /admin/api/session 由 sessionApi 自行处理）。
+  // 按命中的路由模式判断，不看原始地址：原始地址可能带百分号编码或主机名（absolute-form），
+  // 路由匹配前会被规范化，用原始地址判断会被绕过。
   app.addHook('preHandler', async (req: FastifyRequest, reply: FastifyReply) => {
-    const path = req.url.split('?')[0]!;
-    if (!path.startsWith('/admin/api/') || path === '/admin/api/session' || path === '/admin/api/session/') return;
+    const route = req.routeOptions.url;
+    if (route === undefined || !route.startsWith('/admin/api/') || route === '/admin/api/session') return;
     const r = await resolveMaintainer(req, deps);
     if ('error' in r) return sendApiError(reply, r.error);
     req.maintainer = r.account;

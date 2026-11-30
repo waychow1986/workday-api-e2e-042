@@ -1,5 +1,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import type { AddressInfo } from 'node:net';
+import { connect } from 'node:net';
 import { createTestEnv, login, type TestEnv } from '../helpers/testApp.js';
 
 let env: TestEnv;
@@ -316,6 +318,67 @@ describe('权限（AC12、FR-052）', () => {
     }
     const afterRows = await env.pool.query('SELECT * FROM schedule_year ORDER BY year');
     assert.deepEqual(afterRows.rows, before.rows);
+  });
+
+  test('编码过的地址、带主机名的完整地址也要登录（AI 评审缺陷：守卫按原始地址判断被绕过）', async () => {
+    // 先由维护人建一份草稿，确保“放弃草稿”“改/删条目”有对象可动
+    const seeded = await add(2026, { start: '2026-07-06', type: 'holiday', holidayName: '评审复现' });
+    assert.equal(seeded.status, 200);
+    const snapshot = async () => ({
+      years: (await env.pool.query('SELECT * FROM schedule_year ORDER BY year')).rows,
+      draft: (await env.pool.query('SELECT * FROM draft_entry ORDER BY day')).rows,
+      published: (await env.pool.query('SELECT * FROM published_entry ORDER BY day')).rows,
+      batches: (await env.pool.query('SELECT count(*)::int AS n FROM change_batch')).rows,
+    });
+    const before = await snapshot();
+    const rev = (await view(2026)).body.draftRevision;
+    const entry = { start: '2026-07-08', type: 'holiday', holidayName: 'x' };
+    const calls: Array<[Parameters<typeof call>[0], string, unknown?]> = [
+      ['GET', '/admin/%61pi/history'],
+      ['GET', '/admin/%61pi/years'],
+      ['GET', '/admin/%61pi/years/2026'],
+      ['GET', '/%61dmin/api/years/2026'],
+      ['POST', '/admin/%61pi/years/2026/draft/entries', entry],
+      ['PUT', '/admin/%61pi/years/2026/draft/entries/2026-07-06', { date: '2026-07-06', type: 'holiday', holidayName: 'y' }],
+      ['DELETE', '/admin/%61pi/years/2026/draft/entries/2026-07-06'],
+      ['DELETE', `/admin/%61pi/years/2026/draft?draftRevision=${rev}`],
+      ['POST', '/admin/%61pi/years/2026/publish', { draftRevision: rev }],
+    ];
+    for (const [m, u, b] of calls) {
+      const r = await call(m, u, null, b);
+      assert.equal(r.status, 401, `${m} ${u}`);
+      assert.equal(r.body.error.code, 'NOT_LOGGED_IN', `${m} ${u}`);
+    }
+    // 带主机名的完整地址（absolute-form 请求行）走真实 HTTP 连接发送
+    await env.app.listen({ port: 0, host: '127.0.0.1' });
+    try {
+      const { port } = env.app.server.address() as AddressInfo;
+      const raw = async (method: string, target: string, body?: object) => {
+        const payload = body ? JSON.stringify(body) : '';
+        const head = `${method} ${target} HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nConnection: close\r\n`
+          + (body ? `Content-Type: application/json\r\nContent-Length: ${Buffer.byteLength(payload)}\r\n` : '') + '\r\n';
+        const text = await new Promise<string>((resolve, reject) => {
+          const s = connect(port, '127.0.0.1', () => s.write(head + payload));
+          let buf = '';
+          s.on('data', d => { buf += d; });
+          s.on('end', () => resolve(buf));
+          s.on('error', reject);
+        });
+        return Number(/^HTTP\/1\.1 (\d{3})/.exec(text)?.[1]);
+      };
+      const abs = `http://127.0.0.1:${port}`;
+      assert.equal(await raw('GET', `${abs}/admin/api/history`), 401, 'absolute GET history');
+      assert.equal(await raw('GET', `${abs}/admin/api/years/2026`), 401, 'absolute GET year');
+      assert.equal(await raw('POST', `${abs}/admin/api/years/2026/draft/entries`, entry), 401, 'absolute POST entry');
+      assert.equal(await raw('DELETE', `${abs}/admin/api/years/2026/draft?draftRevision=${rev}`), 401, 'absolute DELETE draft');
+    } finally {
+      await env.rebuild();
+      wang = await login(env.app, 'wanglei');
+      li = await login(env.app, 'limin');
+    }
+    assert.deepEqual(await snapshot(), before);
+    // 清理：放弃本条测试建的草稿
+    assert.equal((await discard(2026, (await view(2026)).body.draftRevision)).status, 200);
   });
 });
 

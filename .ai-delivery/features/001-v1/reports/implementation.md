@@ -26,6 +26,11 @@
   - 复现（修改前）：在没有 `node_modules` 的工作区执行 `npm run test:e2e` → `sh: 1: playwright: not found`（退出码 127），与退回日志一致。
   - 修改：新增 `scripts/run-e2e.sh`，`package.json` 的 `test:e2e` 改为 `bash scripts/run-e2e.sh`；脚本检查 `AIDH_SERVICE_WORKDAY_URL`，缺少 `node_modules/.bin/playwright` 时先 `npm ci --no-audit --no-fund`（按锁文件，Playwright 1.65.1 与镜像内 `/ms-playwright` 的浏览器版本一致），再运行 Playwright。`runtime/deployment.json` 中的命令不变；用例文件未改。
   - 修改后：同样在没有 `node_modules` 的工作区执行 `npm run test:e2e -- --list` → 自动安装依赖并列出 4 个文件 18 条用例（约 2 秒）；随后删除 `node_modules`、`dist` 重跑全部开发者命令均通过（见“验证结果”）。
+- **返工（AI 评审退回：维护接口登录检查可被编码地址 / 带主机名的完整地址绕过）**
+  - 根因：`src/routes/adminApi.ts` 的全局 `preHandler` 用请求的原始地址 `req.url` 判断是否以 `/admin/api/` 开头；而路由匹配前会解码百分号编码、并去掉 absolute-form 请求行中的协议与主机名，所以 `/admin/%61pi/...` 与 `http://主机/admin/api/...` 能命中维护路由却被判为“不是维护地址”而放行。`src/routes/queryApi.ts` 加 `Cache-Control: no-store` 的判断同样用原始地址（同一根因）。
+  - 复现（修改前）：新增集成测试 `adminSchedule.test.ts`“编码过的地址、带主机名的完整地址也要登录”（无 Cookie 调用 9 个编码地址 + 经真实 HTTP 连接发送 4 个带主机名的完整地址，断言 401 `NOT_LOGGED_IN`，且 `schedule_year`、`draft_entry`、`published_entry`、`change_batch` 不变）与 `queryApi.test.ts`“编码过的地址命中查询接口时同样不缓存”。旧代码上集成测试 58 条中 3 条失败：上述 2 条（`GET /admin/%61pi/history` 返回 200；`/%61pi/days/...` 无 `no-store`），以及因前者中途失败残留草稿而连带失败的 FR-003 并发测试；另单独验证带主机名的 `GET http://127.0.0.1:端口/admin/api/history` 在旧代码上返回 `200 OK`。
+  - 修改：两处都改为按命中的路由模式 `req.routeOptions.url` 判断（维护守卫：路由模式以 `/admin/api/` 开头且不是 `/admin/api/session` 即要求维护人会话；未命中路由时不涉及维护数据，交给 404）。查询接口：命中路由时看路由模式，未命中路由时仍按原始地址给 `/api/` 下的 404 加 `no-store`，保持原行为。
+  - 修改后：集成测试 58/58 通过，单元测试 41/41 通过；带主机名的完整地址返回 `401`。
 - **下一步**：无（等待重新部署到测试环境）。
 
 ## 验证结果
@@ -90,3 +95,7 @@
 ## 实现中自定的事项（返工：functionalTests 运行入口）
 
 无（只改端到端用例的运行入口，不涉及业务规则、数值或界面）。
+
+## 实现中自定的事项（返工：维护接口登录检查按路由判断）
+
+无（只修复登录检查与不缓存响应头的判断方式，不涉及业务规则、数值或界面）。

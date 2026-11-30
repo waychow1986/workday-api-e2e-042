@@ -33,6 +33,12 @@ describe('单日查询', () => {
     assert.equal(r.headers['cache-control'], 'no-store');
     assert.match(String(r.headers['content-type']), /application\/json; charset=utf-8/);
   });
+  test('编码过的地址命中查询接口时同样不缓存', async () => {
+    const r = await get('/%61pi/days/2026-12-01');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.isWorkday, true);
+    assert.equal(r.headers['cache-control'], 'no-store');
+  });
   test('AC2 周末', async () => {
     const r = await get('/api/days/2026-12-05');
     assert.equal(r.body.isWorkday, false);

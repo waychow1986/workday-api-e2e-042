@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "修复 AI 评审指出的维护接口登录检查绕过：根因是全局守卫用原始地址 req.url 判断是否为 /admin/api/，而路由匹配前会解码百分号编码并去掉带主机名的完整地址中的协议与主机名；改为按命中的路由模式 req.routeOptions.url 判断，查询接口加 no-store 的判断同一根因一并改。先补复现测试：旧代码上集成测试 58 条中 3 条失败（编码地址 GET /admin/%61pi/history 返回 200、/%61pi/days 无 no-store，以及因此残留草稿连带失败的 FR-003 并发测试），带主机名的 GET http://127.0.0.1:端口/admin/api/history 旧代码返回 200；修改后 tsc 静态检查与构建通过，单元测试 41/41、集成测试 58/58 通过（合计约 9 秒），完整地址返回 401、各表数据不变。未运行端到端用例（本次未新增或改动，既有用例由平台在准备测试环境时执行），未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/routes/adminApi.ts",
+    "src/routes/queryApi.ts",
+    "test/integration/adminSchedule.test.ts",
+    "test/integration/queryApi.test.ts",
+    ".ai-delivery/features/001-v1/reports/implementation.md"
+  ]
+}

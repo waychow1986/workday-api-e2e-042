@@ -13,7 +13,9 @@ function sendError(reply: FastifyReply, e: ApiError) {
 
 export function registerQueryApi(app: FastifyInstance, pool: pg.Pool): void {
   app.addHook('onSend', async (req, reply) => {
-    if (req.url.startsWith('/api/')) reply.header('Cache-Control', 'no-store');
+    // 按命中的路由模式判断（原始地址可能带编码或主机名）；未命中路由的 /api/ 地址也不缓存。
+    const route = req.routeOptions.url;
+    if (route !== undefined ? route.startsWith('/api/') : req.url.startsWith('/api/')) reply.header('Cache-Control', 'no-store');
   });
 
   app.get<{ Params: { date: string } }>('/api/days/:date', async (req, reply) => {
