@@ -90,7 +90,7 @@
   "secrets": [
     {
       "name": "MAINTAINER_ACCOUNTS",
-      "purpose": "维护人账号配置（假设 A5：由技术人员在部署时配置）。JSON 数组，每项 {\"account\": 账号, \"name\": 显示姓名, \"passwordHash\": 用 npm run hash-password 生成的 scrypt 散列, \"maintainer\": true|false}；maintainer 为 false 的账号能通过密码校验但会被告知“不是指定的维护人”（spec FR-051）。只放散列，不放明文密码。test 值需包含部署声明 testIdentities 中两个测试账号（一个 maintainer=true，一个 maintainer=false），其密码与 testIdentities 中的口令对应。",
+      "purpose": "维护人账号配置（假设 A5：由技术人员在部署时配置）。JSON 数组，每项 {\"account\": 账号, \"name\": 显示姓名, \"passwordHash\": 用 npm run hash-password 生成的 scrypt 散列, \"maintainer\": true|false}；maintainer 为 false 的账号能通过密码校验但会被告知“不是指定的维护人”（spec FR-051）。只放散列，不放明文密码。test 值需包含部署声明 testIdentities 中两个测试账号（一个 maintainer=true，一个 maintainer=false），其密码与 testIdentities 中的口令对应。服务在任何环境缺少或配错此值都会写 fatal 日志并退出。正式运行环境不由本平台提供：发布时由技术人员把只含真实维护人（不含测试账号）的值放进正式环境的机密存储，以同名环境变量 AIDH_SECRET_MAINTAINER_ACCOUNTS 注入服务，步骤见 docs/operations.md（编码计划 §9.4）。",
       "environments": [
         "test"
       ],

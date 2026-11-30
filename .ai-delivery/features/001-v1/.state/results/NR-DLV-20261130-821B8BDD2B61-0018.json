@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "按退回意见修订编码计划：已录入只看 schedule_year.published（保存过的空年份算已录入）；schedule_year 行永不删除、草稿版本号只增不减，放弃也核对版本号；新增 §9.4 写明正式运行环境如何提供 MAINTAINER_ACCOUNTS 并同步依赖声明说明；修改历史增加 TRUNCATE 触发器、ENABLE ALWAYS、启动自检与代码扫描，剩余风险记为 RK-10；区间、推算、年份列表、年度视图、修改历史响应写到字段类型，补充没有草稿时放弃返回 200 且不改动。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    "docs/dependencies.json"
+  ]
+}
