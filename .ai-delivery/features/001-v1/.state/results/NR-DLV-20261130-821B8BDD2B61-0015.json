@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出工作日查询服务编码计划：单服务 workday（Node.js/TypeScript/Fastify）+ PostgreSQL（推荐平台容器），查询接口 4 端点与维护接口、数据模型到字段级，草稿/保存并生效的单事务与只读快照保证整批生效与结果一致，可测性约定（无障碍名称、测试年 Y=今年+2 的造数与清理、testIdentities、公开观察点）、开发者命令、依赖声明与已实测的探测脚本、部署声明与错误日志规则；风险中列出内网入口靠部署网络、测试环境已录入不可撤销导致空状态需记 test-gap、FR-073 常用名称文字歧义；无需人决定的事项。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/runtime/deployment.json",
+    "docs/dependencies.json",
+    "docs/deployment.json",
+    "scripts/probe/postgres.sh"
+  ]
+}
