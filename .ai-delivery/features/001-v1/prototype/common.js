@@ -27,8 +27,8 @@ function qs(k){return new URLSearchParams(location.search).get(k);}
 var WEEK=['日','一','二','三','四','五','六'];
 function weekday(ds){return new Date(ds+'T00:00:00').getDay();}
 function isWeekend(ds){var w=weekday(ds);return w===0||w===6;}
-var DECIDED={R1:1,R2:1,R3:1,R4:1,R5:1,R6:1,R7:1,R8:1,R9:1};
-function pend(id){if(DECIDED[id])return '';return '<span class="pending" title="原型里出现、意图没有的规则，见 ROUNDS.md 第 2 轮 '+id+'，待产品负责人决定">待定 '+id+'</span>';}
+var DECIDED={R1:1,R2:1,R3:1,R4:1,R5:1,R6:1,R7:1,R8:1,R9:1,R10:1,R11:1};
+function pend(id){if(DECIDED[id])return '';return '<span class="pending" title="原型里出现、意图没有的规则，见 ROUNDS.md 第 3 轮 '+id+'，待产品负责人决定">待定 '+id+'</span>';}
 function header(active, loggedIn){
   var nav = '<a href="index.html">原型导航</a>';
   var h = '<div class="proto-bar">原型：数据写死，只在本浏览器里临时保存，不连后端。标有 <span class="pending" style="margin:0">待定</span> 的是意图里没写、等你决定的规则。<a href="#" onclick="resetData();return false">恢复示例数据</a></div>'+

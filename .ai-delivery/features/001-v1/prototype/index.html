@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>工作日查询服务 · 原型导航</title><link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
 <body><script>header('',false)</script>
 <main>
-<h1>工作日查询服务 · 界面原型（第 2 轮）</h1>
+<h1>工作日查询服务 · 界面原型（第 3 轮）</h1>
 <div class="alert info">这个服务有两部分：<b>维护页面</b>（两三名维护人登录后按年份录入节假日放假和调休上班）和<b>查询接口</b>（内网系统直接调用，没有界面）。接口这部分用“接口说明”页展示各种情况下调用方会拿到什么。</div>
 
 <div class="grid2">
@@ -46,7 +46,7 @@
 </div>
 
 <div class="card"><h2 style="margin-top:0">规则（详见 ROUNDS.md）</h2>
-<p class="small muted" style="margin-top:0">已定（产品负责人第 2 轮回答）：R1–R6、R8、R9 按推荐；R7 改为完整修改历史。</p>
+<p class="small muted" style="margin-top:0">已定（产品负责人第 2 轮回答）：R1–R6、R8、R9 按推荐；R7 改为完整修改历史。第 3 轮：R10、R11 按推荐。所有规则都已定。</p>
 <ol style="line-height:1.9;margin:0;padding-left:20px">
 <li><b>R1</b> 节假日放假可录任何一天（含假期里的周六日），调休上班只能录在周六日；同一天只能有一条 <span class="tag ok">已定</span></li>
 <li><b>R2</b> 节日名称必填，可选常用名称也可手填，最多 10 个字 <span class="tag ok">已定</span></li>
@@ -57,7 +57,7 @@
 <li><b>R7</b> 完整修改历史：谁、什么时候、改了哪天、改之前和改之后 <span class="tag ok">已定</span></li>
 <li><b>R8</b> 维护人用技术人员配置的账号和密码登录 <span class="tag ok">已定</span></li>
 <li><b>R9</b> N 为 1–366 的整数；区间开始晚于结束时报错 <span class="tag ok">已定</span></li>
-<li><b>R10</b> 修改历史只记“保存并生效”时实际生效的改动，每次保存记一笔，草稿不记 <span class="pending">待定</span></li>
-<li><b>R11</b> 修改历史一直保留，任何人不能修改或删除；只有维护人登录后能看 <span class="pending">待定</span></li>
+<li><b>R10</b> 修改历史只记“保存并生效”时实际生效的改动，每次保存记一笔，草稿不记 <span class="tag ok">已定</span></li>
+<li><b>R11</b> 修改历史一直保留，任何人不能修改或删除；只有维护人登录后能看 <span class="tag ok">已定</span></li>
 </ol></div>
 </main></body></html>
