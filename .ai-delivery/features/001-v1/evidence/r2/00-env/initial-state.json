@@ -1,0 +1,141 @@
+{
+  "at": "2026-11-30T22:35:04.452Z",
+  "years": {
+    "today": "2026-12-01",
+    "thisYear": 2026,
+    "creatableYears": [
+      2027
+    ],
+    "years": [
+      {
+        "year": 2028,
+        "status": "recorded",
+        "hasUnsavedChanges": false,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0,
+        "countsIncludeDraft": false,
+        "byHoliday": [],
+        "lastSavedBy": "E2E maintainer",
+        "lastSavedAt": "2026-12-01T06:34:11+08:00"
+      },
+      {
+        "year": 2026,
+        "status": "recorded",
+        "hasUnsavedChanges": false,
+        "holidayDays": 15,
+        "adjustedWorkdays": 1,
+        "countsIncludeDraft": false,
+        "byHoliday": [
+          {
+            "name": "劳动节",
+            "holidayDays": 5,
+            "adjustedWorkdays": 0
+          },
+          {
+            "name": "中秋节",
+            "holidayDays": 0,
+            "adjustedWorkdays": 1
+          },
+          {
+            "name": "国庆节",
+            "holidayDays": 7,
+            "adjustedWorkdays": 0
+          },
+          {
+            "name": "测试改名",
+            "holidayDays": 1,
+            "adjustedWorkdays": 0
+          },
+          {
+            "name": "补录测试",
+            "holidayDays": 1,
+            "adjustedWorkdays": 0
+          },
+          {
+            "name": "元旦",
+            "holidayDays": 1,
+            "adjustedWorkdays": 0
+          }
+        ],
+        "lastSavedBy": "E2E maintainer",
+        "lastSavedAt": "2026-12-01T06:21:49+08:00"
+      },
+      {
+        "year": 2025,
+        "status": "recorded",
+        "hasUnsavedChanges": false,
+        "holidayDays": 0,
+        "adjustedWorkdays": 0,
+        "countsIncludeDraft": false,
+        "byHoliday": [],
+        "lastSavedBy": "E2E maintainer",
+        "lastSavedAt": "2026-12-01T06:10:50+08:00"
+      }
+    ]
+  },
+  "year2025": {
+    "status": "recorded",
+    "creatable": true,
+    "hasDraft": false,
+    "draftRevision": 1,
+    "counts": {
+      "total": 0,
+      "holidayDays": 0,
+      "adjustedWorkdays": 0
+    },
+    "entries": []
+  },
+  "year2026": {
+    "status": "recorded",
+    "creatable": true,
+    "hasDraft": false,
+    "draftRevision": 17,
+    "counts": {
+      "total": 16,
+      "holidayDays": 15,
+      "adjustedWorkdays": 1
+    },
+    "entries": [
+      "2026-05-01 holiday 劳动节 ",
+      "2026-05-02 holiday 劳动节 ",
+      "2026-05-03 holiday 劳动节 ",
+      "2026-05-04 holiday 劳动节 ",
+      "2026-05-06 holiday 劳动节 ",
+      "2026-09-27 adjusted_workday 中秋节 ",
+      "2026-10-01 holiday 国庆节 ",
+      "2026-10-02 holiday 国庆节 ",
+      "2026-10-03 holiday 国庆节 ",
+      "2026-10-04 holiday 国庆节 ",
+      "2026-10-05 holiday 国庆节 ",
+      "2026-10-06 holiday 国庆节 ",
+      "2026-10-07 holiday 国庆节 ",
+      "2026-12-16 holiday 测试改名 ",
+      "2026-12-22 holiday 补录测试 ",
+      "2026-12-31 holiday 元旦 "
+    ]
+  },
+  "year2027": {
+    "status": "unrecorded",
+    "creatable": true,
+    "hasDraft": false,
+    "draftRevision": 7,
+    "counts": {
+      "total": 0,
+      "holidayDays": 0,
+      "adjustedWorkdays": 0
+    },
+    "entries": []
+  },
+  "year2028": {
+    "status": "recorded",
+    "creatable": true,
+    "hasDraft": false,
+    "draftRevision": 49,
+    "counts": {
+      "total": 0,
+      "holidayDays": 0,
+      "adjustedWorkdays": 0
+    },
+    "entries": []
+  }
+}

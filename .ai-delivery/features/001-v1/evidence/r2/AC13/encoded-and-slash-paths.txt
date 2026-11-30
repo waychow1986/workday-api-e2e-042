@@ -1,0 +1,28 @@
+$ curl -sS -i --path-as-is "$AIDH_SERVICE_WORKDAY_URL/%61pi/days/2026-10-01"
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+cache-control: no-store
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 146
+
+{"date":"2026-10-01","weekday":4,"weekdayName":"周四","isWorkday":false,"type":"holiday","typeName":"节假日放假","holidayName":"国庆节"}
+
+
+$ curl -sS -i --path-as-is "$AIDH_SERVICE_WORKDAY_URL/api/days/2026%2F10%2F01"
+HTTP/2 307 
+location: /api/days/2026/10/01
+
+
+
+$ curl -sS -i --path-as-is "$AIDH_SERVICE_WORKDAY_URL/api/days/2026/10/01"
+HTTP/2 404 
+content-type: application/json; charset=utf-8
+cache-control: no-store
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 64
+
+{"error":{"code":"NOT_FOUND","message":"没有这个接口。"}}
+
+

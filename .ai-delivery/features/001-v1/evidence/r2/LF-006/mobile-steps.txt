@@ -1,0 +1,6 @@
+390 宽：明细表所在的横向滚动容器={"scroller":"DIV.table-wrap","scrollWidth":404,"clientWidth":336,"overflowX":"auto"}；页面横向滚动=false
+  截图 LF-006/mobile-table-scrolled-to-actions.png
+点“修改 2026-12-22”打开录入框："修改 2026-12-22（周二）"
+  截图 LF-007/mobile-edit-dialog.png
+  截图 LF-008/mobile-save-confirm.png
+手机宽录了 12-26 草稿只看保存确认框后放弃：hasDraft=false，条目数=18（放弃前版本 25）

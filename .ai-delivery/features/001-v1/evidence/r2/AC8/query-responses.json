@@ -1,0 +1,219 @@
+{
+  "at": "2026-11-30T22:35:42.968Z",
+  "baseUrl": "$AIDH_SERVICE_WORKDAY_URL",
+  "method": "Playwright APIRequestContext，不带 Cookie 与 Authorization",
+  "expectationSource": "00-env/initial-state.json 的已保存安排 + FR-001 规则逐日推算",
+  "summary": {
+    "AC8": "all match"
+  },
+  "AC8": [
+    {
+      "request": "GET /api/workdays/next?date=2026-09-30",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-09-30",
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 7
+      },
+      "expected": {
+        "result": "2026-10-08",
+        "skippedNonWorkdays": 7
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-09-25",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-09-25",
+        "result": "2026-09-27",
+        "resultDay": {
+          "date": "2026-09-27",
+          "weekday": 7,
+          "weekdayName": "周日",
+          "isWorkday": true,
+          "type": "adjusted_workday",
+          "typeName": "调休上班",
+          "holidayName": "中秋节"
+        },
+        "skippedNonWorkdays": 1
+      },
+      "expected": {
+        "result": "2026-09-27",
+        "skippedNonWorkdays": 1
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-04-30",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-04-30",
+        "result": "2026-05-05",
+        "resultDay": {
+          "date": "2026-05-05",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 4
+      },
+      "expected": {
+        "result": "2026-05-05",
+        "skippedNonWorkdays": 4
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-12-04",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-12-04",
+        "result": "2026-12-07",
+        "resultDay": {
+          "date": "2026-12-07",
+          "weekday": 1,
+          "weekdayName": "周一",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 2
+      },
+      "expected": {
+        "result": "2026-12-07",
+        "skippedNonWorkdays": 2
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-12-15",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-12-15",
+        "result": "2026-12-17",
+        "resultDay": {
+          "date": "2026-12-17",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 1
+      },
+      "expected": {
+        "result": "2026-12-17",
+        "skippedNonWorkdays": 1
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-12-21",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-12-21",
+        "result": "2026-12-23",
+        "resultDay": {
+          "date": "2026-12-23",
+          "weekday": 3,
+          "weekdayName": "周三",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 1
+      },
+      "expected": {
+        "result": "2026-12-23",
+        "skippedNonWorkdays": 1
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2024-12-31",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2024-12-31",
+        "result": "2025-01-01",
+        "resultDay": {
+          "date": "2025-01-01",
+          "weekday": 3,
+          "weekdayName": "周三",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "expected": {
+        "result": "2025-01-01",
+        "skippedNonWorkdays": 0
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2027-12-31",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2027-12-31",
+        "result": "2028-01-03",
+        "resultDay": {
+          "date": "2028-01-03",
+          "weekday": 1,
+          "weekdayName": "周一",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 2
+      },
+      "expected": {
+        "result": "2028-01-03",
+        "skippedNonWorkdays": 2
+      },
+      "matchesExpected": true
+    }
+  ]
+}

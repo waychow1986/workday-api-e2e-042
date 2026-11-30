@@ -1,0 +1,253 @@
+{
+  "at": "2026-11-30T22:35:42.968Z",
+  "baseUrl": "$AIDH_SERVICE_WORKDAY_URL",
+  "method": "Playwright APIRequestContext，不带 Cookie 与 Authorization",
+  "expectationSource": "00-env/initial-state.json 的已保存安排 + FR-001 规则逐日推算",
+  "summary": {
+    "AC7": "all match"
+  },
+  "AC7": {
+    "cases": [
+      {
+        "request": "GET /api/days?start=2026-09-25&end=2026-10-10",
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "start": "2026-09-25",
+          "end": "2026-10-10",
+          "count": 16,
+          "workdayCount": 7,
+          "days": "16 条（逐日比对见 perDayEqualsSingle）"
+        },
+        "perDayEqualsSingleAndModel": true,
+        "expectedCount": 16,
+        "expectedWorkdayCount": 7,
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2026-04-28&end=2026-05-10",
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "start": "2026-04-28",
+          "end": "2026-05-10",
+          "count": 13,
+          "workdayCount": 6,
+          "days": "13 条（逐日比对见 perDayEqualsSingle）"
+        },
+        "perDayEqualsSingleAndModel": true,
+        "expectedCount": 13,
+        "expectedWorkdayCount": 6,
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2025-12-29&end=2026-01-04",
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "start": "2025-12-29",
+          "end": "2026-01-04",
+          "count": 7,
+          "workdayCount": 5,
+          "days": "7 条（逐日比对见 perDayEqualsSingle）"
+        },
+        "perDayEqualsSingleAndModel": true,
+        "expectedCount": 7,
+        "expectedWorkdayCount": 5,
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2026-12-05&end=2026-12-05",
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "start": "2026-12-05",
+          "end": "2026-12-05",
+          "count": 1,
+          "workdayCount": 0,
+          "days": "1 条（逐日比对见 perDayEqualsSingle）"
+        },
+        "perDayEqualsSingleAndModel": true,
+        "expectedCount": 1,
+        "expectedWorkdayCount": 0,
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2026-12-14&end=2026-12-23",
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "start": "2026-12-14",
+          "end": "2026-12-23",
+          "count": 10,
+          "workdayCount": 6,
+          "days": "10 条（逐日比对见 perDayEqualsSingle）"
+        },
+        "perDayEqualsSingleAndModel": true,
+        "expectedCount": 10,
+        "expectedWorkdayCount": 6,
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2026-12-28&end=2027-01-05",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "error": {
+            "code": "YEAR_NOT_RECORDED",
+            "message": "区间里有 2027 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+            "years": [
+              2027
+            ]
+          }
+        },
+        "expected": {
+          "status": 404,
+          "code": "YEAR_NOT_RECORDED",
+          "years": [
+            2027
+          ]
+        },
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2027-12-30&end=2028-01-03",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "error": {
+            "code": "YEAR_NOT_RECORDED",
+            "message": "区间里有 2027 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+            "years": [
+              2027
+            ]
+          }
+        },
+        "expected": {
+          "status": 404,
+          "code": "YEAR_NOT_RECORDED",
+          "years": [
+            2027
+          ]
+        },
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2028-12-30&end=2029-01-02",
+        "status": 404,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "error": {
+            "code": "YEAR_NOT_RECORDED",
+            "message": "区间里有 2029 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+            "years": [
+              2029
+            ]
+          }
+        },
+        "expected": {
+          "status": 404,
+          "code": "YEAR_NOT_RECORDED",
+          "years": [
+            2029
+          ]
+        },
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2025-06-01&end=2026-06-01",
+        "status": 200,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "start": "2025-06-01",
+          "end": "2026-06-01",
+          "count": 366,
+          "workdayCount": 258,
+          "days": "366 条（逐日比对见 perDayEqualsSingle）"
+        },
+        "perDayEqualsSingleAndModel": true,
+        "expectedCount": 366,
+        "expectedWorkdayCount": 258,
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2025-06-01&end=2026-06-02",
+        "status": 400,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "error": {
+            "code": "RANGE_TOO_LONG",
+            "message": "区间共 367 天，单次最多查 366 天。",
+            "days": 367,
+            "maxDays": 366
+          }
+        },
+        "expected": {
+          "status": 400,
+          "code": "RANGE_TOO_LONG"
+        },
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2026-10-11&end=2026-10-01",
+        "status": 400,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "error": {
+            "code": "START_AFTER_END",
+            "message": "开始日期 2026-10-11 晚于结束日期 2026-10-01。",
+            "start": "2026-10-11",
+            "end": "2026-10-01"
+          }
+        },
+        "expected": {
+          "status": 400,
+          "code": "START_AFTER_END"
+        },
+        "matchesExpected": true
+      },
+      {
+        "request": "GET /api/days?start=2026-10-02&end=2026-10-01",
+        "status": 400,
+        "headers": {
+          "cache-control": "no-store"
+        },
+        "body": {
+          "error": {
+            "code": "START_AFTER_END",
+            "message": "开始日期 2026-10-02 晚于结束日期 2026-10-01。",
+            "start": "2026-10-02",
+            "end": "2026-10-01"
+          }
+        },
+        "expected": {
+          "status": 400,
+          "code": "START_AFTER_END"
+        },
+        "matchesExpected": true
+      }
+    ]
+  }
+}
