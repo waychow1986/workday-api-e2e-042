@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.ai-delivery
+e2e
+test
+test-results
+playwright-report
+.env*
+docs
+scripts/probe

@@ -67,6 +67,8 @@
 
 `docs/dependencies.json`、`docs/deployment.json`、`scripts/probe/postgres.sh` 与开发者命令已由本步骤写好；实现中需要改动它们属于实质变化（以 `replan` 结束）。
 
+> 实现补注（编码会话，非实质偏离）：另新增了辅助文件 `src/paths.ts`、`src/routes/adminCommon.ts`、`test/helpers/testApp.ts`、`e2e/support/env.ts`、`e2e/support/dates.ts`、`scripts/local-schema.mjs`；Dockerfile 的 `npm ci` 加了 `--ignore-scripts`；`pino` 列为直接依赖。接口契约、数据模型、依赖与部署声明均未改动。详见实现报告。
+
 ## 3. 数据模型（PostgreSQL，`src/db/schema.sql`）
 
 建表脚本幂等（`CREATE TABLE IF NOT EXISTS` 等），服务每次启动在 `pg_advisory_lock(7310001)` 下执行；交付时不预置任何年份或历史（BR-3、A4）。

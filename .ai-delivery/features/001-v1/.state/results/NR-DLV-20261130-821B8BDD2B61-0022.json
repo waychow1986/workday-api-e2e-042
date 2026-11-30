@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按已批准计划实现工作日查询服务（Node.js/TypeScript/Fastify + PostgreSQL）：四个无凭据查询端点、维护人登录与守卫、共享草稿/放弃/保存并生效（版本号只增不减）、修改历史与防改删触发器、五个页面（按原型第 3 轮，已在 localhost 截图对照并修改一轮，LF-001–LF-010 截图在 reports/screenshots）、端到端用例与本机新库脚本、运维说明。在 Pod 中以 dev 库 PostgreSQL 16.16 实际运行：npm ci 成功（约 1 秒）、npm run lint 成功（约 2 秒）、npm run build 成功（约 1 秒）、npm run test:unit 41/41 通过（约 1 秒）、npm run test:integration 56/56 通过（约 4 秒，计划假设 H2 的触发器保护已实测成立）、npm run test:e2e:local 18/18 通过（约 7 秒）；另对已有数据的本机实例连续两次跑 npm run test:e2e 均 17 通过 1 跳过（fresh 仅新库）。没有运行：对测试环境的 npm run test:e2e（functionalTests，待平台部署后执行）与 Docker 镜像构建（Pod 无守护进程，仅在临时目录模拟了运行阶段的生产依赖安装与启动）。依赖与部署声明未改动；plan.md 只补注了非实质偏离（新增辅助文件、Dockerfile 的 --ignore-scripts、pino 直接依赖）。",
+  "asks": [],
+  "outputs": [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "tsconfig.build.json",
+    "playwright.config.ts",
+    "Dockerfile",
+    ".dockerignore",
+    ".gitignore",
+    "src",
+    "public",
+    "test",
+    "e2e",
+    "scripts/run-node-tests.mjs",
+    "scripts/run-local-e2e.sh",
+    "scripts/local-schema.mjs",
+    "docs/operations.md",
+    ".ai-delivery/features/001-v1/plan.md",
+    ".ai-delivery/features/001-v1/reports/implementation.md",
+    ".ai-delivery/features/001-v1/reports/screenshots"
+  ]
+}
