@@ -1,0 +1,101 @@
+{
+  "at": "2026-11-30T22:35:42.968Z",
+  "baseUrl": "$AIDH_SERVICE_WORKDAY_URL",
+  "method": "Playwright APIRequestContext，不带 Cookie 与 Authorization",
+  "expectationSource": "00-env/initial-state.json 的已保存安排 + FR-001 规则逐日推算",
+  "summary": {
+    "AC14": "all match"
+  },
+  "AC14": [
+    {
+      "date": "2026-10-01",
+      "responses": 40,
+      "distinct": 1,
+      "sample": {
+        "date": "2026-10-01",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "国庆节"
+      },
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-09-27",
+      "responses": 40,
+      "distinct": 1,
+      "sample": {
+        "date": "2026-09-27",
+        "weekday": 7,
+        "weekdayName": "周日",
+        "isWorkday": true,
+        "type": "adjusted_workday",
+        "typeName": "调休上班",
+        "holidayName": "中秋节"
+      },
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-12-02",
+      "responses": 40,
+      "distinct": 1,
+      "sample": {
+        "date": "2026-12-02",
+        "weekday": 3,
+        "weekdayName": "周三",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-12-05",
+      "responses": 40,
+      "distinct": 1,
+      "sample": {
+        "date": "2026-12-05",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "date": "2026-12-16",
+      "responses": 40,
+      "distinct": 1,
+      "sample": {
+        "date": "2026-12-16",
+        "weekday": 3,
+        "weekdayName": "周三",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "测试改名"
+      },
+      "matchesExpected": true
+    },
+    {
+      "date": "2027-01-04",
+      "responses": 40,
+      "distinct": 1,
+      "sample": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "2027 年安排未录入，无法判断 2027-01-04 是不是工作日。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "matchesExpected": true
+    }
+  ]
+}

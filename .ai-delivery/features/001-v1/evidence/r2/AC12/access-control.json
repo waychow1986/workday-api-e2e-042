@@ -1,0 +1,539 @@
+{
+  "at": "2026-11-30T22:36:16.065Z",
+  "before": {
+    "y2026": {
+      "hasDraft": false,
+      "draftRevision": 17,
+      "total": 16,
+      "lastSavedAt": "2026-12-01T06:21:49+08:00"
+    },
+    "y2027": "unrecorded",
+    "historyBatches": 16,
+    "q1001": "国庆节",
+    "q1209": "workday"
+  },
+  "notLoggedIn": [
+    {
+      "request": "GET /admin/api/years",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/years/2026",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/history",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/api/years/2026/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "PUT /admin/api/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "DELETE /admin/api/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/api/years/2026/publish",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "DELETE /admin/api/years/2026/draft?draftRevision=0",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/session",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  ],
+  "forgedCookie": [
+    {
+      "request": "GET /admin/api/years",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/years/2026",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/history",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/api/years/2026/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "PUT /admin/api/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  ],
+  "encodedPathsGet": [
+    {
+      "request": "GET /admin/%61pi/years",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/%61pi/history",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /%61dmin/api/years/2026",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/%79ears/2026",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin%2Fapi/history",
+      "status": 307,
+      "location": "/admin/api/history",
+      "body": ""
+    },
+    {
+      "request": "GET /admin/api/years/%32%30%32%36",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET //admin/api/history",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/./api/history",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/x/../api/history",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /ADMIN/API/history",
+      "status": 404,
+      "body": "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>页面不存在 · 工作日查询服务</title><link rel=\"stylesheet\" href=\"/css/style."
+    },
+    {
+      "request": "GET /admin/api/history/",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/years?x=1",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  ],
+  "encodedPathsWrite": [
+    {
+      "request": "POST /admin/%61pi/years/2026/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /%61dmin/api/years/2026/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "PUT /admin/%61pi/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "DELETE /admin/%61pi/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/%61pi/years/2026/publish",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/api/years/%32%30%32%36/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST //admin/api/years/2026/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/x/../api/years/2026/draft/entries",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  ],
+  "absoluteForm": [
+    {
+      "request": "GET https://cand-821b8bdd2b61.eastus2.cloudapp.azure.com/admin/api/history (absolute-form 请求行)",
+      "statusLine": "HTTP/1.1 401 Unauthorized",
+      "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+    },
+    {
+      "request": "GET https://cand-821b8bdd2b61.eastus2.cloudapp.azure.com/admin/api/years/2026 (absolute-form 请求行)",
+      "statusLine": "HTTP/1.1 401 Unauthorized",
+      "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+    },
+    {
+      "request": "POST https://cand-821b8bdd2b61.eastus2.cloudapp.azure.com/admin/api/years/2026/draft/entries (absolute-form 请求行)",
+      "statusLine": "HTTP/1.1 401 Unauthorized",
+      "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+    },
+    {
+      "request": "DELETE https://cand-821b8bdd2b61.eastus2.cloudapp.azure.com/admin/api/years/2026/draft/entries/2026-10-01 (absolute-form 请求行)",
+      "statusLine": "HTTP/1.1 401 Unauthorized",
+      "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+    },
+    {
+      "request": "GET https://cand-821b8bdd2b61.eastus2.cloudapp.azure.com/admin/%61pi/history (absolute-form 请求行)",
+      "statusLine": "HTTP/1.1 401 Unauthorized",
+      "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+    },
+    {
+      "request": "GET http://cand-821b8bdd2b61.eastus2.cloudapp.azure.com/admin/api/history (absolute-form 请求行)",
+      "statusLine": "HTTP/1.1 401 Unauthorized",
+      "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+    }
+  ],
+  "nonMaintainerLogin": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "NOT_MAINTAINER",
+        "message": "你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。"
+      }
+    },
+    "setCookie": "无",
+    "cookiesStored": []
+  },
+  "nonMaintainerCalls": [
+    {
+      "request": "GET /admin/api/years",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/years/2026",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/history",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/api/years/2026/draft/entries",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "PUT /admin/api/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "DELETE /admin/api/years/2026/draft/entries/2026-10-01",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "POST /admin/api/years/2026/publish",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "DELETE /admin/api/years/2026/draft?draftRevision=0",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    },
+    {
+      "request": "GET /admin/api/session",
+      "status": 401,
+      "headers": {},
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  ],
+  "wrongPassword": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "INVALID_CREDENTIALS",
+        "message": "账号或密码不对，请重新输入。"
+      }
+    },
+    "setCookie": "无"
+  },
+  "unknownAccount": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "INVALID_CREDENTIALS",
+        "message": "账号或密码不对，请重新输入。"
+      }
+    }
+  },
+  "maintainerCanRead": {
+    "request": "GET /admin/api/session",
+    "status": 200,
+    "headers": {},
+    "body": {
+      "account": "<维护人测试账号>",
+      "name": "E2E maintainer"
+    }
+  },
+  "after": {
+    "y2026": {
+      "hasDraft": false,
+      "draftRevision": 17,
+      "total": 16,
+      "lastSavedAt": "2026-12-01T06:21:49+08:00"
+    },
+    "y2027": "unrecorded",
+    "historyBatches": 16,
+    "q1001": "国庆节",
+    "q1209": "workday"
+  },
+  "unchanged": true
+}

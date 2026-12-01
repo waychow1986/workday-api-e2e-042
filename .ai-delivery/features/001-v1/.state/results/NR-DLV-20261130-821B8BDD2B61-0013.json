@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "按已确认意图第 5 版与已批准原型第 3 轮（R1–R11）写出工作日查询服务规格：查询接口四类查询、判断规则、未录入年份与错误处理、维护页面录入/草稿/保存生效/修改历史、权限，AC1–AC14 覆盖表与 10 条观感检查点；无需人决定的新问题。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/spec.md"
+  ]
+}

@@ -1,0 +1,685 @@
+{
+  "recordedYearsAtTest": [
+    "2025",
+    "2026",
+    "2028"
+  ],
+  "range": [
+    {
+      "request": "GET /api/days?start=2026-09-25&end=2026-10-10",
+      "status": 200,
+      "body": {
+        "start": "2026-09-25",
+        "end": "2026-10-10",
+        "count": 16,
+        "workdayCount": 7,
+        "days": [
+          {
+            "date": "2026-09-25",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-09-26",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          },
+          {
+            "date": "2026-09-27",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": true,
+            "type": "adjusted_workday",
+            "typeName": "调休上班",
+            "holidayName": "中秋节"
+          },
+          {
+            "date": "2026-09-28",
+            "weekday": 1,
+            "weekdayName": "周一",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-09-29",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-09-30",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-10-01",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-02",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-03",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-04",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-05",
+            "weekday": 1,
+            "weekdayName": "周一",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-06",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-07",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-08",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-10-09",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-10-10",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          }
+        ]
+      },
+      "singleQueriesSameDays": 16,
+      "singleDayResponses": [
+        {
+          "date": "2026-09-25",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        {
+          "date": "2026-09-26",
+          "weekday": 6,
+          "weekdayName": "周六",
+          "isWorkday": false,
+          "type": "weekend",
+          "typeName": "周末",
+          "holidayName": null
+        },
+        {
+          "date": "2026-09-27",
+          "weekday": 7,
+          "weekdayName": "周日",
+          "isWorkday": true,
+          "type": "adjusted_workday",
+          "typeName": "调休上班",
+          "holidayName": "中秋节"
+        },
+        {
+          "date": "2026-09-28",
+          "weekday": 1,
+          "weekdayName": "周一",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        {
+          "date": "2026-09-29",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        {
+          "date": "2026-09-30",
+          "weekday": 3,
+          "weekdayName": "周三",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        {
+          "date": "2026-10-01",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-02",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-03",
+          "weekday": 6,
+          "weekdayName": "周六",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-04",
+          "weekday": 7,
+          "weekdayName": "周日",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-05",
+          "weekday": 1,
+          "weekdayName": "周一",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-06",
+          "weekday": 2,
+          "weekdayName": "周二",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-07",
+          "weekday": 3,
+          "weekdayName": "周三",
+          "isWorkday": false,
+          "type": "holiday",
+          "typeName": "节假日放假",
+          "holidayName": "国庆节"
+        },
+        {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        {
+          "date": "2026-10-09",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        {
+          "date": "2026-10-10",
+          "weekday": 6,
+          "weekdayName": "周六",
+          "isWorkday": false,
+          "type": "weekend",
+          "typeName": "周末",
+          "holidayName": null
+        }
+      ],
+      "expected": "16 天，workdayCount=7，逐日与单查逐字段相同",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-04-28&end=2026-05-10",
+      "status": 200,
+      "body": {
+        "start": "2026-04-28",
+        "end": "2026-05-10",
+        "count": 13,
+        "workdayCount": 6,
+        "days": [
+          {
+            "date": "2026-04-28",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-04-29",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-04-30",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-05-01",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "劳动节"
+          },
+          {
+            "date": "2026-05-02",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "劳动节"
+          },
+          {
+            "date": "2026-05-03",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "劳动节"
+          },
+          {
+            "date": "2026-05-04",
+            "weekday": 1,
+            "weekdayName": "周一",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "劳动节"
+          },
+          {
+            "date": "2026-05-05",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-05-06",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "劳动节"
+          },
+          {
+            "date": "2026-05-07",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-05-08",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-05-09",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          },
+          {
+            "date": "2026-05-10",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          }
+        ]
+      },
+      "singleQueriesSameDays": 13,
+      "expected": "13 天，与单查一致",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2025-12-29&end=2026-01-04",
+      "status": 200,
+      "body": {
+        "start": "2025-12-29",
+        "end": "2026-01-04",
+        "count": 7,
+        "workdayCount": 5,
+        "days": [
+          {
+            "date": "2025-12-29",
+            "weekday": 1,
+            "weekdayName": "周一",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2025-12-30",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2025-12-31",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-01-01",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-01-02",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-01-03",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          },
+          {
+            "date": "2026-01-04",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          }
+        ]
+      },
+      "singleQueriesSameDays": 7,
+      "expected": "跨 2025/2026 两个已录入年份，与单查一致",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-12-05&end=2026-12-05",
+      "status": 200,
+      "body": {
+        "start": "2026-12-05",
+        "end": "2026-12-05",
+        "count": 1,
+        "workdayCount": 0,
+        "days": [
+          {
+            "date": "2026-12-05",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          }
+        ]
+      },
+      "singleQueriesSameDays": 1,
+      "expected": "开始=结束为 1 天",
+      "matchesExpected": true
+    }
+  ],
+  "unrecorded": [
+    {
+      "request": "GET /api/days?start=2026-12-28&end=2027-01-05",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "区间里有 2027 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 days",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2027-12-30&end=2028-01-03",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "区间里有 2027 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 days",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2028-12-30&end=2029-01-02",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "区间里有 2029 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+          "years": [
+            2029
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2029]，无 days",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2027-01-01&end=2027-01-01",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "区间里有 2027 年的日期，该年安排未录入，本次不返回任何一天的结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 days",
+      "matchesExpected": true
+    }
+  ],
+  "bounds": [
+    {
+      "request": "GET /api/days?start=2025-01-01&end=2025-12-31",
+      "status": 200,
+      "count": 365,
+      "workdayCount": 261,
+      "daysLength": 365,
+      "expected": "365 天 200",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2025-06-01&end=2026-06-01",
+      "status": 200,
+      "count": 366,
+      "daysLength": 366,
+      "expected": "366 天（含首尾）200",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2025-06-01&end=2026-06-02",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "RANGE_TOO_LONG",
+          "message": "区间共 367 天，单次最多查 366 天。",
+          "days": 367,
+          "maxDays": 366
+        }
+      },
+      "expected": "367 天 → 400 RANGE_TOO_LONG days=367 maxDays=366，无 days",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-10-11&end=2026-10-01",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "START_AFTER_END",
+          "message": "开始日期 2026-10-11 晚于结束日期 2026-10-01。",
+          "start": "2026-10-11",
+          "end": "2026-10-01"
+        }
+      },
+      "expected": "400 START_AFTER_END",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-10-02&end=2026-10-01",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "START_AFTER_END",
+          "message": "开始日期 2026-10-02 晚于结束日期 2026-10-01。",
+          "start": "2026-10-02",
+          "end": "2026-10-01"
+        }
+      },
+      "expected": "400 START_AFTER_END（差 1 天）",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2027-01-01&end=2029-01-01",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "RANGE_TOO_LONG",
+          "message": "区间共 732 天，单次最多查 366 天。",
+          "days": 732,
+          "maxDays": 366
+        }
+      },
+      "expected": "超过 366 天优先于未录入：RANGE_TOO_LONG",
+      "matchesExpected": true
+    }
+  ]
+}

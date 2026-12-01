@@ -1,0 +1,23 @@
+1. 维护人登录 → 进入 /years
+  截图 LF-002/desktop-years.png
+2. 打开 /years/2026
+  截图 LF-004/desktop-year-2026-initial.png
+保存前查询：2026-12-09 → true workday null；2026-12-12 → false weekend null
+  截图 LF-007/desktop-add-dialog-empty.png
+3. ＋ 新增：2026-12-09、节假日放假、国庆节 → 确定；提示：有 1 处修改还没保存。查询接口现在仍按上次保存的安排返回（E2E maintainer · 2026-12-01 06:21）。点“保存并生效”后立即按新安排返回，不需要改程序或重新发布。保存后，每一处改动都会记进修改历史。 | 已加入草稿：1 天。点“保存并生效”后查询才会变。
+   加入草稿后（未保存）查询：2026-12-09 → true workday null
+4. 点日历 2026-12-12：开始日期预填=2026-12-12，调休单选已选=true
+  截图 AC4/desktop-calendar-click-1212-dialog.png
+5. 录入框：2026-12-11（周五）录调休、名称 11 字 → 错误：调休上班只能录在周六或周日；2026-12-11 本来就是工作日。
+节日名称最多 10 个字。；录入框仍打开=true
+  截图 LF-007/desktop-add-dialog-errors.png
+   2026-12-31（已录过）、名称空 → 错误：2026-12-31 已经录过，同一天只能有一条。请直接修改那一条。
+请填写节日名称。
+  截图 LF-007/desktop-add-dialog-errors-duplicate.png
+  截图 LF-006/desktop-year-2026-draft-added.png
+   草稿两条（未保存）查询：2026-12-09 → true workday null；2026-12-12 → false weekend null
+6. 保存确认框："保存并生效\n\n共 2 处修改。保存后查询接口立即按新安排返回，不需要改程序或重新发布。\n\n这 2 处改动会以你的名字和当前时间记进修改历史，之后不能修改或删除。\n\n再检查一下确认保存并生效"
+  截图 LF-008/desktop-save-confirm-update.png
+   保存后提示：查询接口正在按这份安排返回。最后保存：E2E maintainer · 2026-12-01 06:37　查看修改历史 | ✅ 已保存并生效，已记入修改历史（2 处）。查询 2026 年的日期现在按这份安排返回。
+  截图 AC3/desktop-after-save.png
+   保存后查询：2026-12-09 → false holiday 国庆节；2026-12-12 → true adjusted_workday 国庆节

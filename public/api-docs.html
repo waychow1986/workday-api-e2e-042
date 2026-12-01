@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查询接口说明 · 工作日查询服务</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/api-docs.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main id="main">
+<h1>查询接口说明</h1>
+<div class="alert info">内网中的任何系统都可以直接调用，<b>不需要账号、密钥或任何凭据</b>。日期一律按公历、北京时间，格式 <code>YYYY-MM-DD</code>。同一时刻查询同一日期，所有调用方拿到的结果都一样。<br>
+<span class="small muted">结果按维护页面<b>已保存并生效</b>的安排实时算出，草稿不影响结果；维护人保存后，下一次查询立即按新安排返回。还没有录入安排的年份，接口不按周末规则猜，一律回答“该年安排未录入”。</span></div>
+
+<div class="card"><h2 style="margin-top:0">试一试</h2>
+<form class="try" id="tryForm" novalidate>
+<select id="tKind" aria-label="查询类型"><option value="day">单日查询</option><option value="range">区间查询</option><option value="next">下一个工作日</option><option value="nth">第 N 个工作日</option></select>
+<input id="tA" aria-label="日期" placeholder="日期 如 2026-10-01">
+<input id="tB" aria-label="结束日期" placeholder="结束日期">
+<input id="tN" class="n" aria-label="N" placeholder="N" inputmode="numeric">
+<button class="btn primary" type="submit">查询</button>
+</form>
+<div style="margin-top:12px" id="tOut" aria-live="polite"></div></div>
+
+<div class="card"><h2 style="margin-top:0">四个接口</h2>
+<div class="table-wrap"><table><thead><tr><th>用途</th><th>调用</th><th>说明</th></tr></thead><tbody>
+<tr><td>单日查询</td><td><code>GET /api/days/2026-10-01</code></td><td>是不是工作日、日期类型（普通工作日 / 周末 / 节假日放假 / 调休上班）、节日名称</td></tr>
+<tr><td>区间查询</td><td><code>GET /api/days?start=2026-09-28&amp;end=2026-10-11</code></td><td>区间内每一天的结果，内容同单日，按日期升序；单次最多 366 天，含首尾；另给出天数与其中的工作日天数</td></tr>
+<tr><td>下一个工作日</td><td><code>GET /api/workdays/next?date=2026-09-30</code></td><td>给出日期之后最近的工作日（不含给出的那天）</td></tr>
+<tr><td>第 N 个工作日</td><td><code>GET /api/workdays/nth?date=2026-11-30&amp;n=3</code></td><td>不含给出的那天，从第二天开始数，跳过节假日放假和周末、计入调休上班；N 为 1–366 的整数。N=1 与“下一个工作日”相同</td></tr>
+</tbody></table></div>
+<p class="small muted" style="margin-bottom:0">完整地址为本页所在服务的地址加上路径，例如 <code id="baseEx"></code>。所有响应都是 <code>application/json; charset=utf-8</code>，带 <code>Cache-Control: no-store</code>。</p></div>
+
+<div class="card"><h2 style="margin-top:0">返回内容</h2>
+<h3>每一天的结果（单日查询的返回；区间查询 <code>days</code> 中的每一项；推算的 <code>resultDay</code>）</h3>
+<div class="table-wrap"><table class="ref"><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>date</code></td><td>字符串</td><td>日期，<code>YYYY-MM-DD</code></td></tr>
+<tr><td><code>weekday</code></td><td>整数</td><td>星期，1=周一 … 7=周日</td></tr>
+<tr><td><code>weekdayName</code></td><td>字符串</td><td><code>周一</code> … <code>周日</code></td></tr>
+<tr><td><code>isWorkday</code></td><td>布尔</td><td>是不是工作日</td></tr>
+<tr><td><code>type</code></td><td>字符串</td><td><code>workday</code> 普通工作日、<code>weekend</code> 周末、<code>holiday</code> 节假日放假、<code>adjusted_workday</code> 调休上班</td></tr>
+<tr><td><code>typeName</code></td><td>字符串</td><td>类型的中文名：普通工作日 / 周末 / 节假日放假 / 调休上班</td></tr>
+<tr><td><code>holidayName</code></td><td>字符串或 null</td><td>节日名称；只有节假日放假和调休上班有，其余为 <code>null</code></td></tr>
+</tbody></table></div>
+<h3>区间查询</h3>
+<p><code>start</code>、<code>end</code>（请求的日期）、<code>count</code>（天数）、<code>workdayCount</code>（其中工作日天数）、<code>days</code>（每一天的结果）。</p>
+<h3>工作日推算</h3>
+<p><code>from</code>（给出的日期）、<code>n</code>（只有第 N 个工作日有）、<code>result</code>（结果日期）、<code>resultDay</code>（结果这一天的结果）、<code>skippedNonWorkdays</code>（从次日数到结果之间跳过的非工作日天数）。推算只要求逐日数过的日期所在年份已录入，给出的日期本身不要求。</p>
+<h3>错误</h3>
+<p>出错时返回 <code>{"error": {"code": "…", "message": "给人看的中文说明", …}}</code>，不返回“是 / 不是工作日”。调用方按 <code>code</code> 区分，不需要读文字：</p>
+<div class="table-wrap"><table class="ref"><thead><tr><th>code</th><th>HTTP</th><th>含义</th><th>附加字段</th></tr></thead><tbody>
+<tr><td><code>INVALID_DATE</code></td><td>400</td><td>日期为空、不存在（如 2026-02-30）或不是 <code>YYYY-MM-DD</code>（如 <code>2026/10/01</code>、<code>20261001</code>、“明天”）</td><td><code>field</code>（哪个参数）、<code>value</code>（收到的值）</td></tr>
+<tr><td><code>YEAR_NOT_RECORDED</code></td><td>404</td><td>用到的日期所在年份安排还没录入，不给结论</td><td><code>years</code>（未录入的年份）</td></tr>
+<tr><td><code>START_AFTER_END</code></td><td>400</td><td>区间开始日期晚于结束日期</td><td><code>start</code>、<code>end</code></td></tr>
+<tr><td><code>RANGE_TOO_LONG</code></td><td>400</td><td>区间超过 366 天</td><td><code>days</code>（实际天数）、<code>maxDays</code></td></tr>
+<tr><td><code>INVALID_N</code></td><td>400</td><td>N 不是 1 到 366 之间的整数（空、0、负数、小数、非数字、超过 366）</td><td><code>value</code>、<code>min</code>、<code>max</code></td></tr>
+<tr><td><code>NOT_FOUND</code></td><td>404</td><td>接口路径写错了</td><td>—</td></tr>
+</tbody></table></div></div>
+
+<h2>各种情况的返回示例</h2>
+<p class="small muted">示例中的数据仅为说明格式（以 2026 年已录入国庆节放假、2027 年未录入为例），实际结果以维护人录入的安排为准，可以用上面的“试一试”调用。</p>
+<div id="examples"></div>
+</main>
+</body>
+</html>

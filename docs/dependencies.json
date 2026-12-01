@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 3,
+  "dependencies": [
+    {
+      "name": "postgres",
+      "kind": "postgresql",
+      "purpose": "工作日查询服务的唯一数据存储：各年份已生效的节假日放假与调休上班安排、维护人的共享草稿、只增不改的修改历史、维护人登录会话。查询接口与维护页面都只经它读写，保存并生效在一个数据库事务中完成，保证查询要么看到保存前、要么看到保存后的完整安排（spec FR-002、FR-003、BR-4）。服务启动时在库中建表，因此账号需要在该库中建表的权限；要求 PostgreSQL 14 及以上。",
+      "recommendation": {
+        "form": "container",
+        "reason": "项目还没有系统现状与客户对数据库来源的偏好；PostgreSQL 是开源组件，数据量很小（每年几十条安排），由平台以容器运行最简单，不需要云资源。客户已有 PostgreSQL 时可改为客户提供（需提供 14 及以上版本、一个独立的库与可在其中建表的账号；走 TLS 时 SSLMODE 填 require）。"
+      },
+      "realInstance": {
+        "dev": true,
+        "test": true
+      },
+      "access": {
+        "fields": [
+          {
+            "name": "HOST",
+            "purpose": "数据库地址，主机名:端口",
+            "target": true,
+            "example": "<主机名>:<端口>"
+          },
+          {
+            "name": "DATABASE",
+            "purpose": "服务使用的库名（库由提供方建好，服务只在其中建表）",
+            "example": "<库名>"
+          },
+          {
+            "name": "USERNAME",
+            "purpose": "服务连接数据库用的账号，需要在该库中建表、读写的权限",
+            "example": "<账号>"
+          },
+          {
+            "name": "PASSWORD",
+            "purpose": "上述账号的密码",
+            "secret": true
+          },
+          {
+            "name": "SSLMODE",
+            "purpose": "连接是否走 TLS：disable（平台容器，集群内明文）或 require（客户提供的托管数据库，校验服务端证书）",
+            "example": "disable"
+          }
+        ]
+      },
+      "probe": {
+        "path": "scripts/probe/postgres.sh"
+      },
+      "sharing": {
+        "description": "复用同一 PostgreSQL 实例时，为本项目单独建一个库和只对该库有权限的账号；服务的表都建在自己的库里，不与其他项目共用库。"
+      },
+      "container": {
+        "image": "docker.io/library/postgres:16-bookworm",
+        "ports": [
+          {
+            "name": "postgres",
+            "port": 5432
+          }
+        ],
+        "health": {
+          "port": "postgres"
+        },
+        "env": {
+          "POSTGRES_USER": "workday",
+          "POSTGRES_DB": "workday",
+          "POSTGRES_PASSWORD": "{{secret.POSTGRES_PASSWORD}}",
+          "PGDATA": "/var/lib/postgresql/data/pgdata"
+        },
+        "generatedSecrets": [
+          "POSTGRES_PASSWORD"
+        ],
+        "storage": {
+          "path": "/var/lib/postgresql/data",
+          "sizeGi": 2
+        },
+        "runAs": {
+          "user": 999,
+          "group": 999
+        },
+        "connection": {
+          "HOST": "{{host}}:{{port.postgres}}",
+          "DATABASE": "workday",
+          "USERNAME": "workday",
+          "PASSWORD": "{{secret.POSTGRES_PASSWORD}}",
+          "SSLMODE": "disable"
+        }
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "MAINTAINER_ACCOUNTS",
+      "purpose": "维护人账号配置（假设 A5：由技术人员在部署时配置）。JSON 数组，每项 {\"account\": 账号, \"name\": 显示姓名, \"passwordHash\": 用 npm run hash-password 生成的 scrypt 散列, \"maintainer\": true|false}；maintainer 为 false 的账号能通过密码校验但会被告知“不是指定的维护人”（spec FR-051）。只放散列，不放明文密码。test 值需包含部署声明 testIdentities 中两个测试账号（一个 maintainer=true，一个 maintainer=false），其密码与 testIdentities 中的口令对应。服务在任何环境缺少或配错此值都会写 fatal 日志并退出。正式运行环境不由本平台提供：发布时由技术人员把只含真实维护人（不含测试账号）的值放进正式环境的机密存储，以同名环境变量 AIDH_SECRET_MAINTAINER_ACCOUNTS 注入服务，步骤见 docs/operations.md（编码计划 §9.4）。",
+      "environments": [
+        "test"
+      ],
+      "required": true
+    }
+  ]
+}

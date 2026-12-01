@@ -1,0 +1,344 @@
+{
+  "expected": "400 INVALID_DATE，带中文说明，不返回 isWorkday/days/result",
+  "single": [
+    {
+      "request": "GET /api/days/2026-02-30",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：2026-02-30。",
+          "field": "date",
+          "value": "2026-02-30"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2025-02-29",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：2025-02-29。",
+          "field": "date",
+          "value": "2025-02-29"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-13-01",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：2026-13-01。",
+          "field": "date",
+          "value": "2026-13-01"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-00-10",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：2026-00-10。",
+          "field": "date",
+          "value": "2026-00-10"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/%E6%98%8E%E5%A4%A9",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“明天”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "明天"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026%2F10%2F01",
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "没有这个接口。"
+        }
+      },
+      "matchesExpected": false
+    },
+    {
+      "request": "GET /api/days/20261001",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“20261001”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "20261001"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-1-1",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“2026-1-1”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "2026-1-1"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/abc",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“abc”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "abc"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/%20",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“ ”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": " "
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/0000-01-01",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：0000-01-01。",
+          "field": "date",
+          "value": "0000-01-01"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-10-01x",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“2026-10-01x”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "2026-10-01x"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "缺少日期 start。",
+          "field": "start",
+          "value": ""
+        }
+      },
+      "matchesExpected": true
+    }
+  ],
+  "rangeAndWorkdays": [
+    {
+      "request": "GET /api/days?start=2026-02-30&end=2026-03-05",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：2026-02-30。",
+          "field": "start",
+          "value": "2026-02-30"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-03-01&end=明天",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“明天”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "end",
+          "value": "明天"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=&end=2026-03-05",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "缺少日期 start。",
+          "field": "start",
+          "value": ""
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?end=2026-03-05",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "缺少日期 start。",
+          "field": "start",
+          "value": ""
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-03-01",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "缺少日期 end。",
+          "field": "end",
+          "value": ""
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-02-30",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期不存在：2026-02-30。",
+          "field": "date",
+          "value": "2026-02-30"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "缺少日期 date。",
+          "field": "date",
+          "value": ""
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "缺少日期 date。",
+          "field": "date",
+          "value": ""
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026/10/01&n=3",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“2026/10/01”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "2026/10/01"
+        }
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=abc&n=0",
+      "status": 400,
+      "cacheControl": "no-store",
+      "body": {
+        "error": {
+          "code": "INVALID_DATE",
+          "message": "日期格式不对：“abc”。请用 YYYY-MM-DD，例如 2026-10-01。",
+          "field": "date",
+          "value": "abc"
+        }
+      },
+      "matchesExpected": true
+    }
+  ],
+  "leapValid": [
+    {
+      "request": "GET /api/days/2028-02-29",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2028-02-29",
+        "weekday": 2,
+        "weekdayName": "周二",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "expected": "200，isWorkday=false，type=weekend，typeName=周末，holidayName=null",
+  "results": [
+    {
+      "request": "GET /api/days/2026-11-28",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-11-28",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-11-29",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-11-29",
+        "weekday": 7,
+        "weekdayName": "周日",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2025-06-07",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2025-06-07",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2028-01-02",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2028-01-02",
+        "weekday": 7,
+        "weekdayName": "周日",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-09-26",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-09-26",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "matchesExpected": true
+    }
+  ],
+  "existingEntries": [
+    {
+      "request": "GET /api/days/2026-10-01",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-10-01",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "国庆节"
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-10-03",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-10-03",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "国庆节"
+      },
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days/2026-09-27",
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "date": "2026-09-27",
+        "weekday": 7,
+        "weekdayName": "周日",
+        "isWorkday": true,
+        "type": "adjusted_workday",
+        "typeName": "调休上班",
+        "holidayName": "中秋节"
+      },
+      "matchesExpected": true
+    }
+  ]
+}

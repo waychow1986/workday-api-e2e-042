@@ -1,0 +1,210 @@
+{
+  "steps": [
+    {
+      "step": "修改框",
+      "text": "修改 2026-12-16（周三）\n日期 可以选一段日期一次录多天\n至\n修改只改这一天，可以改成本年度内的另一天。\n类型\n 节假日放假（这天不上班）  调休上班（这天要上班）\n节假日放假可以录任何一天（假期里的周六日也录上，查询会带出节日名称）；调休上班只能录在周六或周日。\n节日名称\n必填，可从常用名称里选，也可以手填，最多 10 个字。调休上班填它对应的节日。\n取消确定\n\n点“确定”只改草稿，点",
+      "endDisabled": true
+    },
+    {
+      "step": "删除确认框",
+      "text": "删除这条安排？\n\n2026-12-19（周六）调休上班 · 国庆节\n删除并保存后，这一天按默认规则算：周末（不是工作日）。\n\n取消删除"
+    },
+    {
+      "step": "删除确认框（周五放假，点取消）",
+      "text": "删除这条安排？\n\n2026-10-02（周五）节假日放假 · 国庆节\n删除并保存后，这一天按默认规则算：普通工作日（是工作日）。\n\n取消删除"
+    },
+    {
+      "step": "明细行（草稿）",
+      "rows": [
+        "2026-12-16\t周三\t节假日放假\t测试改名\t已修改，未保存\t修改历史删除",
+        "2026-12-19\t周六\t调休上班\t国庆节\t已删除，未保存\t",
+        "2026-12-22\t周二\t节假日放假\t补录测试\t新增，未保存\t修改历史删除",
+        "2026-12-31\t周四\t节假日放假\t元旦\t\t修改历史删除"
+      ],
+      "summary": "安排明细（共 16 天：节假日放假 15 天，调休上班 1 天）"
+    },
+    {
+      "step": "保存前查询（应仍为上次保存的安排）",
+      "d1216": {
+        "date": "2026-12-16",
+        "weekday": 3,
+        "weekdayName": "周三",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "国庆节"
+      },
+      "d1219": {
+        "date": "2026-12-19",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": true,
+        "type": "adjusted_workday",
+        "typeName": "调休上班",
+        "holidayName": "国庆节"
+      },
+      "d1222": {
+        "date": "2026-12-22",
+        "weekday": 2,
+        "weekdayName": "周二",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      }
+    },
+    {
+      "step": "按类型筛选=调休上班",
+      "rows": [
+        "2026-09-27\t周日\t调休上班\t中秋节\t\t修改历史删除",
+        "2026-12-19\t周六\t调休上班\t国庆节\t已删除，未保存\t"
+      ]
+    },
+    {
+      "step": "按节日名称筛选=国庆",
+      "rowCount": 8
+    },
+    {
+      "step": "2026 编辑页 390 宽",
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    {
+      "step": "保存确认框",
+      "text": "保存并生效\n\n共 3 处修改。保存后查询接口立即按新安排返回，不需要改程序或重新发布。\n\n这 3 处改动会以你的名字和当前时间记进修改历史，之后不能修改或删除。\n\n再检查一下确认保存并生效"
+    },
+    {
+      "step": "保存后提示",
+      "status": [
+        "查询接口正在按这份安排返回。最后保存：E2E maintainer · 2026-12-01 06:21　查看修改历史",
+        "✅ 已保存并生效，已记入修改历史（3 处）。查询 2026 年的日期现在按这份安排返回。"
+      ]
+    },
+    {
+      "step": "保存后查询",
+      "d1216": {
+        "date": "2026-12-16",
+        "weekday": 3,
+        "weekdayName": "周三",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "测试改名"
+      },
+      "d1219": {
+        "date": "2026-12-19",
+        "weekday": 6,
+        "weekdayName": "周六",
+        "isWorkday": false,
+        "type": "weekend",
+        "typeName": "周末",
+        "holidayName": null
+      },
+      "d1222": {
+        "date": "2026-12-22",
+        "weekday": 2,
+        "weekdayName": "周二",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "补录测试"
+      },
+      "range": {
+        "start": "2026-12-15",
+        "end": "2026-12-23",
+        "count": 9,
+        "workdayCount": 5,
+        "days": [
+          {
+            "date": "2026-12-15",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-12-16",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "测试改名"
+          },
+          {
+            "date": "2026-12-17",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-12-18",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-12-19",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          },
+          {
+            "date": "2026-12-20",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": false,
+            "type": "weekend",
+            "typeName": "周末",
+            "holidayName": null
+          },
+          {
+            "date": "2026-12-21",
+            "weekday": 1,
+            "weekdayName": "周一",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          },
+          {
+            "date": "2026-12-22",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "补录测试"
+          },
+          {
+            "date": "2026-12-23",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          }
+        ]
+      }
+    },
+    {
+      "step": "服务健康（同一部署，未重启）",
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  ]
+}

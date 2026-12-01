@@ -1,0 +1,452 @@
+{
+  "steps": [
+    {
+      "step": "未登录打开 /years（desktop）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录打开 /years/2026（desktop）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录打开 /history（desktop）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看修改历史。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录打开 /history?year=2026（desktop）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看修改历史。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录时页面拿到的维护接口响应（desktop）",
+      "apiCalls": [
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/years",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/years/2026",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/history",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/history",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"账号或密码不对，请重新输入。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 403,
+          "body": "{\"error\":{\"code\":\"NOT_MAINTAINER\",\"message\":\"你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/years",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        }
+      ]
+    },
+    {
+      "step": "维护人账号 + 错误口令（desktop）",
+      "url": "/login",
+      "alert": "账号或密码不对，请重新输入。",
+      "passwordFieldValueShownInPage": false
+    },
+    {
+      "step": "非维护人账号 + 正确口令（desktop）",
+      "url": "/login",
+      "alert": "你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。"
+    },
+    {
+      "step": "非维护人登录尝试后打开 /years（desktop）",
+      "text": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录",
+      "cookies": []
+    },
+    {
+      "step": "未登录打开 /years（mobile）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录打开 /years/2026（mobile）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录打开 /history（mobile）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看修改历史。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录打开 /history?year=2026（mobile）",
+      "visibleText": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看修改历史。\n\n去登录",
+      "hasHolidayData": false
+    },
+    {
+      "step": "未登录时页面拿到的维护接口响应（mobile）",
+      "apiCalls": [
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/years",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/years/2026",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/history",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/history",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"INVALID_CREDENTIALS\",\"message\":\"账号或密码不对，请重新输入。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 403,
+          "body": "{\"error\":{\"code\":\"NOT_MAINTAINER\",\"message\":\"你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。\"}}"
+        },
+        {
+          "url": "/admin/api/session",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        },
+        {
+          "url": "/admin/api/years",
+          "status": 401,
+          "body": "{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"
+        }
+      ]
+    },
+    {
+      "step": "维护人账号 + 错误口令（mobile）",
+      "url": "/login",
+      "alert": "账号或密码不对，请重新输入。",
+      "passwordFieldValueShownInPage": false
+    },
+    {
+      "step": "非维护人账号 + 正确口令（mobile）",
+      "url": "/login",
+      "alert": "你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。"
+    },
+    {
+      "step": "非维护人登录尝试后打开 /years（mobile）",
+      "text": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录",
+      "cookies": []
+    }
+  ],
+  "api": {
+    "unauthenticated": [
+      {
+        "request": "POST /admin/api/years/2026/draft/entries {\"start\":\"2026-12-09\",\"end\":null,\"type\":\"holiday\",\"holidayName\":\"越权测试\"}",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "PUT /admin/api/years/2026/draft/entries/2026-10-01 {\"date\":\"2026-10-01\",\"type\":\"holiday\",\"holidayName\":\"越权测试\"}",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "DELETE /admin/api/years/2026/draft/entries/2026-10-01",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "POST /admin/api/years/2026/publish {\"draftRevision\":0}",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "DELETE /admin/api/years/2026/draft?draftRevision=0",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "GET /admin/api/years",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "GET /admin/api/history",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "GET /admin/api/years/2026",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      }
+    ],
+    "nonMaintainerLogin": {
+      "request": "POST /admin/api/session {\"account\":\"<非维护人测试账号>\",\"password\":\"<已隐去>\"}",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "NOT_MAINTAINER",
+          "message": "你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。"
+        }
+      }
+    },
+    "nonMaintainerCookiesAfterLogin": [],
+    "nonMaintainerRequests": [
+      {
+        "request": "POST /admin/api/years/2026/draft/entries {\"start\":\"2026-12-09\",\"end\":null,\"type\":\"holiday\",\"holidayName\":\"越权测试\"}",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "PUT /admin/api/years/2026/draft/entries/2026-10-01 {\"date\":\"2026-10-01\",\"type\":\"holiday\",\"holidayName\":\"越权测试\"}",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "DELETE /admin/api/years/2026/draft/entries/2026-10-01",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "POST /admin/api/years/2026/publish {\"draftRevision\":0}",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "DELETE /admin/api/years/2026/draft?draftRevision=0",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "GET /admin/api/years",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "GET /admin/api/history",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      },
+      {
+        "request": "GET /admin/api/years/2026",
+        "status": 401,
+        "body": {
+          "error": {
+            "code": "NOT_LOGGED_IN",
+            "message": "请先登录。"
+          }
+        }
+      }
+    ],
+    "wrongPassword": {
+      "request": "POST /admin/api/session {\"account\":\"<维护人测试账号>\",\"password\":\"wrong-password-123\"}",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "INVALID_CREDENTIALS",
+          "message": "账号或密码不对，请重新输入。"
+        }
+      }
+    },
+    "unknownAccount": {
+      "request": "POST /admin/api/session {\"account\":\"no-such-user-x\",\"password\":\"whatever-123\"}",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "INVALID_CREDENTIALS",
+          "message": "账号或密码不对，请重新输入。"
+        }
+      }
+    },
+    "queryBefore": {
+      "date": "2026-12-09",
+      "weekday": 3,
+      "weekdayName": "周三",
+      "isWorkday": true,
+      "type": "workday",
+      "typeName": "普通工作日",
+      "holidayName": null
+    },
+    "queryAfter": {
+      "date": "2026-12-09",
+      "weekday": 3,
+      "weekdayName": "周三",
+      "isWorkday": true,
+      "type": "workday",
+      "typeName": "普通工作日",
+      "holidayName": null
+    },
+    "year2026AfterAttempts": {
+      "status": "recorded",
+      "hasDraft": false,
+      "pendingChangeCount": 0,
+      "entry1001": {
+        "date": "2026-10-01",
+        "weekday": 4,
+        "type": "holiday",
+        "holidayName": "国庆节",
+        "draftState": null,
+        "published": null
+      },
+      "anyNamed越权": false
+    },
+    "maintainerLogin": {
+      "status": 200,
+      "bodyKeys": [
+        "account",
+        "name"
+      ]
+    }
+  }
+}

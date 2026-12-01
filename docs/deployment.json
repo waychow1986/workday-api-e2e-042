@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "services": [
+    {
+      "name": "workday",
+      "description": "工作日查询服务：内网查询接口（不需要凭据）+ 节假日安排维护页面（维护人登录）+ 查询接口说明页",
+      "build": {
+        "context": ".",
+        "file": "Dockerfile"
+      },
+      "port": 8080,
+      "healthPath": "/healthz",
+      "exposed": true
+    }
+  ],
+  "operations": {
+    "errorLogRules": [
+      {
+        "name": "workday-error-log",
+        "kind": "structured",
+        "field": "level",
+        "values": [
+          "error",
+          "fatal"
+        ],
+        "messageField": "msg",
+        "severity": "high"
+      }
+    ]
+  },
+  "testIdentities": [
+    {
+      "name": "E2E_MAINTAINER_ACCOUNT",
+      "purpose": "端到端用例与核验使用的指定维护人账号名（在 MAINTAINER_ACCOUNTS 的 test 值中 maintainer=true）"
+    },
+    {
+      "name": "E2E_MAINTAINER_PASSWORD",
+      "purpose": "上述维护人测试账号的登录口令（MAINTAINER_ACCOUNTS 的 test 值中只放它的散列）"
+    },
+    {
+      "name": "E2E_NON_MAINTAINER_ACCOUNT",
+      "purpose": "端到端用例验证 AC12 用的“存在但不是指定维护人”的账号名（在 MAINTAINER_ACCOUNTS 的 test 值中 maintainer=false）"
+    },
+    {
+      "name": "E2E_NON_MAINTAINER_PASSWORD",
+      "purpose": "上述非维护人测试账号的登录口令"
+    }
+  ]
+}

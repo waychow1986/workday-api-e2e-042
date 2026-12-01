@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>节假日安排维护 · 年份</title><link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body><script>header('years',true)</script>
+<main>
+<div class="row"><h1 class="grow" style="margin:0">节假日安排 · 按年份</h1>
+<select id="newY" style="width:120px"></select><a class="btn primary" href="#" onclick="location.href='year.html?year='+document.getElementById('newY').value;return false">新建该年安排</a><a class="btn" href="history.html">全部修改历史</a></div>
+<p class="muted">“按节日核对”里，“放”是节假日放假天数，“班”是调休上班天数，可以对着国务院办公厅公布的通知逐个节日核对有没有漏录。<br>一年的安排保存后才算“已录入”，查询接口才会对这一年给出结论；没录入的年份，接口一律回答“该年安排未录入”。</p>
+<div class="card" style="padding:0" id="box"></div>
+</main>
+<script>
+var years=loadYears();if(qs('state')==='empty')years={};
+var keys=Object.keys(years).sort().reverse();var box=document.getElementById('box');
+var thisY=2026;var sel=document.getElementById('newY');
+[thisY-1,thisY,thisY+1,thisY+2].forEach(function(y){if(!years[y]||years[y].status!=='saved'){var o=document.createElement('option');o.value=y;o.textContent=y+' 年';if(y===thisY+1)o.selected=true;sel.appendChild(o);}});
+if(!keys.length){box.innerHTML='<div class="empty"><div class="ico">🗓️</div><div style="font-size:15px;color:#1f2329">还没有录入任何年份</div><p>现在查询接口对所有日期都会回答“该年安排未录入”。<br>建议先录入今年（'+thisY+'）和明年（'+(thisY+1)+'）的安排。</p><a class="btn primary" href="year.html?year='+thisY+'">录入 '+thisY+' 年安排</a></div>';}
+else{
+ var h0='';[thisY+1].forEach(function(y){if(!years[y])h0+='<tr><td><b>'+y+' 年</b></td><td><span class="tag none">未录入</span></td><td colspan="2" class="muted">—</td><td>—</td><td><a href="year.html?year='+y+'">录入</a></td></tr>';});
+ var h='<table><tr><th>年份</th><th>状态</th><th>录了多少天</th><th>按节日核对</th><th>最后修改</th><th>操作</th></tr>'+h0;
+ keys.forEach(function(k){var y=years[k];var list=y.draft||y.entries;var rest=list.filter(function(e){return e.type==='rest'}).length;var work=list.length-rest;
+  var st=y.status==='saved'?'<span class="tag ok">已录入 · 查询已生效</span>':'<span class="tag draft">草稿 · 未生效</span>';
+  if(y.status==='saved'&&y.draft)st+='<br><span class="tag draft" style="margin-top:4px">有未保存的修改</span>';
+  var cnt='<div style="white-space:nowrap"><span class="tag off">节假日放假 <b>'+rest+'</b> 天</span></div><div style="margin-top:4px;white-space:nowrap"><span class="tag work">调休上班 <b>'+work+'</b> 天</span></div>'+(y.status==='saved'&&y.draft?'<div class="small muted" style="margin-top:4px">含未保存的修改</div>':'');
+  h+='<tr><td><b>'+k+' 年</b></td><td>'+st+'</td><td>'+cnt+'</td><td class="small" style="line-height:1.8">'+(list.length?summary(list.slice().sort(function(a,b){return a.date<b.date?-1:1})):'<span class="muted">—</span>')+'</td><td class="small">'+(y.by?y.by+'<br>'+y.at:'—')+'</td><td style="white-space:nowrap"><a href="year.html?year='+k+'">'+(y.status==='saved'?'查看 / 修改':'继续录入')+'</a><br><a href="history.html?year='+k+'">修改历史</a></td></tr>';});
+ h+='</table><p class="small muted" style="padding:0 12px">已录入的年份不能整年撤销为“未录入”，只能逐条修改或删除。'+pend('R5')+'</p>';box.innerHTML=h;}
+</script></body></html>

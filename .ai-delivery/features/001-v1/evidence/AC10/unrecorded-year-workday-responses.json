@@ -1,0 +1,117 @@
+{
+  "results": [
+    {
+      "request": "GET /api/workdays/nth?date=2026-12-30&n=1",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2027 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-12-30",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2027 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-12-24&n=5",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2027 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2028-12-28&n=5",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2029 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2029
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2029]，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2028-12-29",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2029 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2029
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2029]，无 result",
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-12-31&n=1",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "YEAR_NOT_RECORDED",
+          "message": "推算要用到 2027 年的日期，该年安排未录入，无法给出结果。",
+          "years": [
+            2027
+          ]
+        }
+      },
+      "expected": "404 YEAR_NOT_RECORDED years=[2027]，无 result",
+      "matchesExpected": true
+    }
+  ],
+  "control": [
+    {
+      "request": "GET /api/workdays/nth?date=2026-12-24&n=4",
+      "status": 200,
+      "body": {
+        "from": "2026-12-24",
+        "n": 4,
+        "result": "2026-12-30",
+        "resultDay": {
+          "date": "2026-12-30",
+          "weekday": 3,
+          "weekdayName": "周三",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 2
+      },
+      "expected": "结果落在 2026 内，不需要 2027：2026-12-30",
+      "matchesExpected": true
+    }
+  ]
+}

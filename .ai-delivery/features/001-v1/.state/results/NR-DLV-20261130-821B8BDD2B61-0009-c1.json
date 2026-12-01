@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "stepId": "prototype",
+  "result": "continue",
+  "reply": "第 3 轮改好了，入口还是 `prototype/index.html`。\n\nR10、R11 按你的回答定下，按推荐做：\n- **R10**：修改历史只记“保存并生效”时真正生效的改动，草稿不记。\n- **R11**：修改历史一直保留，任何人都不能修改或删除；只有维护人登录后能看。\n\n画面上最后两个“待定”标记已经去掉，画面和交互没有其他变化。到这一轮，原型里出现过的 11 条规则（R1–R11）都已定，没有待定的问题了，完整清单记在 `prototype/ROUNDS.md` 第 3 轮。\n\n如果没有别的要改，就可以批准这版原型，进入写规格这一步。",
+  "summary": "第 3 轮原型：R10、R11 按推荐定下，去掉最后的待定标记，11 条规则全部已定，可以批准。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/001-v1/prototype/index.html",
+    ".ai-delivery/features/001-v1/prototype/common.js",
+    ".ai-delivery/features/001-v1/prototype/ROUNDS.md"
+  ],
+  "prototype": {
+    "entry": "prototype/index.html",
+    "round": 3,
+    "commitSha": null,
+    "newRules": []
+  }
+}

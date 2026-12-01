@@ -1,0 +1,165 @@
+{
+  "at": "2026-11-30T22:35:42.968Z",
+  "baseUrl": "$AIDH_SERVICE_WORKDAY_URL",
+  "method": "Playwright APIRequestContext，不带 Cookie 与 Authorization",
+  "expectationSource": "00-env/initial-state.json 的已保存安排 + FR-001 规则逐日推算",
+  "summary": {
+    "AC11": "all match"
+  },
+  "AC11": [
+    {
+      "request": "GET /api/days/2026-10-08",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "date": "2026-10-08",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      },
+      "cookiesSent": 0,
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/days?start=2026-10-01&end=2026-10-08",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "start": "2026-10-01",
+        "end": "2026-10-08",
+        "count": 8,
+        "workdayCount": 1,
+        "days": [
+          {
+            "date": "2026-10-01",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-02",
+            "weekday": 5,
+            "weekdayName": "周五",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-03",
+            "weekday": 6,
+            "weekdayName": "周六",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-04",
+            "weekday": 7,
+            "weekdayName": "周日",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-05",
+            "weekday": 1,
+            "weekdayName": "周一",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-06",
+            "weekday": 2,
+            "weekdayName": "周二",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-07",
+            "weekday": 3,
+            "weekdayName": "周三",
+            "isWorkday": false,
+            "type": "holiday",
+            "typeName": "节假日放假",
+            "holidayName": "国庆节"
+          },
+          {
+            "date": "2026-10-08",
+            "weekday": 4,
+            "weekdayName": "周四",
+            "isWorkday": true,
+            "type": "workday",
+            "typeName": "普通工作日",
+            "holidayName": null
+          }
+        ]
+      },
+      "cookiesSent": 0,
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/next?date=2026-09-30",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-09-30",
+        "result": "2026-10-08",
+        "resultDay": {
+          "date": "2026-10-08",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 7
+      },
+      "cookiesSent": 0,
+      "matchesExpected": true
+    },
+    {
+      "request": "GET /api/workdays/nth?date=2026-11-30&n=3",
+      "status": 200,
+      "headers": {
+        "cache-control": "no-store"
+      },
+      "body": {
+        "from": "2026-11-30",
+        "n": 3,
+        "result": "2026-12-03",
+        "resultDay": {
+          "date": "2026-12-03",
+          "weekday": 4,
+          "weekdayName": "周四",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 0
+      },
+      "cookiesSent": 0,
+      "matchesExpected": true
+    }
+  ]
+}

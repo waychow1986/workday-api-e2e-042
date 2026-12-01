@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>维护人登录 · 工作日查询服务</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/login.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main id="main">
+<div class="login-wrap"><div class="card" style="padding:32px">
+<h1 style="text-align:center">节假日安排维护</h1>
+<p class="muted small" style="text-align:center;margin-top:-8px">只有指定的维护人可以登录修改安排。查询接口不需要登录。</p>
+<div id="msg"></div>
+<form id="loginForm" novalidate>
+<div class="field"><label for="u">账号</label><input id="u" name="account" autocomplete="username" placeholder="技术人员为你配置的账号" maxlength="64"></div>
+<div class="field"><label for="p">密码</label><input id="p" name="password" type="password" autocomplete="current-password" placeholder="密码" maxlength="256"></div>
+<button class="btn primary" id="loginBtn" type="submit" style="width:100%">登录</button>
+</form>
+<p class="small muted" style="margin-top:16px">没有账号？维护人账号由技术人员在部署时配置，请联系技术人员。</p>
+</div></div>
+</main>
+</body>
+</html>

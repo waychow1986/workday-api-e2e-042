@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编辑年度安排 · 工作日查询服务</title>
+<link rel="stylesheet" href="/css/style.css">
+<script type="module" src="/js/year.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main id="main"><div class="loading">加载中…</div></main>
+
+<div class="mask" id="mEdit"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mEditTitle">
+<h3 id="mEditTitle">新增安排</h3>
+<div id="mEditErr"></div>
+<form id="editForm" novalidate>
+<div class="field"><label for="eFrom">日期 <span class="muted small">可以选一段日期一次录多天</span></label>
+<div class="row"><input type="date" id="eFrom" aria-label="开始日期"><span>至</span><input type="date" id="eTo" aria-label="结束日期"></div>
+<div class="small muted" style="margin-top:4px" id="eDateHint">只录一天时“至”留空。日期必须在本年度内。</div></div>
+<fieldset class="field" style="border:none;padding:0;margin:0 0 14px"><legend style="margin-bottom:6px;color:#4e5969;padding:0">类型</legend>
+<label class="radio"><input type="radio" name="eType" value="holiday" style="width:auto" checked> 节假日放假（这天不上班）</label>
+<label class="radio"><input type="radio" name="eType" value="adjusted_workday" style="width:auto"> 调休上班（这天要上班）</label>
+<div class="small muted" style="margin-top:4px">节假日放假可以录任何一天（假期里的周六日也录上，查询会带出节日名称）；调休上班只能录在周六或周日。</div></fieldset>
+<div class="field"><label for="eName">节日名称</label>
+<input id="eName" list="names" maxlength="30" placeholder="如：国庆节" autocomplete="off"><datalist id="names"><option>元旦</option><option>春节</option><option>清明节</option><option>劳动节</option><option>端午节</option><option>中秋节</option><option>国庆节</option><option>国庆节、中秋节</option></datalist>
+<div class="small muted" style="margin-top:4px">必填，可从常用名称里选，也可以手填，最多 10 个字。调休上班填它对应的节日。</div></div>
+<div class="foot"><button class="btn" type="button" id="eCancel">取消</button><button class="btn primary" type="submit" id="eOk">确定</button></div>
+</form>
+<p class="small muted" style="margin:8px 0 0;text-align:right">点“确定”只改草稿，点页面上的“保存并生效”后查询才按新安排返回。</p>
+</div></div>
+
+<div class="mask" id="mDel"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mDelTitle"><h3 id="mDelTitle">删除这条安排？</h3><p id="mDelTxt"></p>
+<div class="foot"><button class="btn" type="button" id="dCancel">取消</button><button class="btn primary" type="button" id="dOk" style="background:#f53f3f;border-color:#f53f3f">删除</button></div></div></div>
+
+<div class="mask" id="mSave"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mSaveTitle"><h3 id="mSaveTitle">保存并生效</h3><div id="mSaveTxt"></div>
+<div id="mSaveErr"></div>
+<div class="foot"><button class="btn" type="button" id="sCancel">再检查一下</button><button class="btn primary" type="button" id="sOk">确认保存并生效</button></div></div></div>
+
+<div class="mask" id="mDiscard"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mDiscardTitle"><h3 id="mDiscardTitle">放弃所有未保存的修改？</h3><div id="mDiscardTxt"></div>
+<div class="foot"><button class="btn" type="button" id="xCancel">取消</button><button class="btn primary" type="button" id="xOk" style="background:#f53f3f;border-color:#f53f3f">放弃修改</button></div></div></div>
+</body>
+</html>

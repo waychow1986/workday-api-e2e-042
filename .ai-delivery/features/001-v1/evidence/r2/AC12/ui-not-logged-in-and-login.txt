@@ -1,0 +1,28 @@
+[desktop] 未登录打开 /years：页面文字="📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录"；含“国庆”=false；横向滚动=false
+截图 LF-010/desktop-not-logged-in-years.png
+[desktop] 未登录打开 /years/2026：页面文字="📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录"；含“国庆”=false；横向滚动=false
+截图 LF-010/desktop-not-logged-in-year-2026.png
+[desktop] 未登录打开 /history：页面文字="📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看修改历史。\n\n去登录"；含“国庆”=false；横向滚动=false
+截图 LF-010/desktop-not-logged-in-history.png
+[desktop] 未登录时页面拿到的维护接口响应：[{"url":"/admin/api/session","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/years","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/session","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/years/2026","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/session","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/history","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"}]
+截图 LF-001/desktop-login.png
+[desktop] 维护人账号+错误口令：alert=账号或密码不对，请重新输入。；口令框值长度=0
+截图 LF-001/desktop-login-wrong-password.png
+[desktop] 非维护人+正确口令：alert=你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。；cookies=[]
+截图 LF-001/desktop-login-non-maintainer.png
+[desktop] 非维护人登录失败后打开 /years："🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录"
+截图 AC12/desktop-non-maintainer-then-years.png
+[mobile] 未登录打开 /years：页面文字="📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录"；含“国庆”=false；横向滚动=false
+截图 LF-010/mobile-not-logged-in-years.png
+[mobile] 未登录打开 /years/2026：页面文字="📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录"；含“国庆”=false；横向滚动=false
+截图 LF-010/mobile-not-logged-in-year-2026.png
+[mobile] 未登录打开 /history：页面文字="📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n🔒\n请先登录\n\n只有指定的维护人登录后才能查看修改历史。\n\n去登录"；含“国庆”=false；横向滚动=false
+截图 LF-010/mobile-not-logged-in-history.png
+[mobile] 未登录时页面拿到的维护接口响应：[{"url":"/admin/api/session","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/years","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/session","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/years/2026","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/session","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"},{"url":"/admin/api/history","status":401,"body":"{\"error\":{\"code\":\"NOT_LOGGED_IN\",\"message\":\"请先登录。\"}}"}]
+截图 LF-001/mobile-login.png
+[mobile] 维护人账号+错误口令：alert=账号或密码不对，请重新输入。；口令框值长度=0
+截图 LF-001/mobile-login-wrong-password.png
+[mobile] 非维护人+正确口令：alert=你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。；cookies=[]
+截图 LF-001/mobile-login-non-maintainer.png
+[mobile] 非维护人登录失败后打开 /years："🔒\n请先登录\n\n只有指定的维护人登录后才能查看和修改节假日安排。\n\n去登录"
+截图 AC12/mobile-non-maintainer-then-years.png

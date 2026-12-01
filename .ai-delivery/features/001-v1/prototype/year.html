@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>编辑年度安排</title><link rel="stylesheet" href="style.css"><script src="common.js"></script></head>
+<body><script>header('years',qs('demo')!=='readonly')</script>
+<main id="main">
+<div class="small muted" style="margin-bottom:8px"><a href="years.html">节假日安排</a> / <span id="crumb"></span></div>
+<div class="row" style="margin-bottom:12px"><h1 class="grow" style="margin:0" id="title"></h1>
+<a class="btn" href="years.html">返回</a><a class="btn" id="histBtn" href="#">修改历史</a><button class="btn" id="discardBtn" onclick="discard()">放弃修改</button><button class="btn" onclick="openEdit()">＋ 新增</button><button class="btn primary" id="saveBtn" onclick="openSave()">保存并生效</button></div>
+<div id="banner"></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><b class="grow">全年日历</b>
+<span class="legend"><span><i style="background:#ffece8;border:1px solid #cb2634"></i>节假日放假</span><span><i style="background:#e8f3ff;border:1px solid #1664ff"></i>调休上班</span><span><i style="background:#f2f3f5"></i>周末（灰字）</span></span></div>
+<div class="cal" id="cal"></div><p class="small muted" style="margin:10px 0 0">点日历里的某一天可以直接录入或修改这一天。</p></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><b class="grow">安排明细（<span id="cnt"></span>）</b>
+<select id="fType" style="width:140px" onchange="renderList()"><option value="">全部类型</option><option value="rest">节假日放假</option><option value="work">调休上班</option></select>
+<input id="fName" style="width:180px" placeholder="按节日名称筛选" oninput="renderList()"></div>
+<div id="list"></div></div>
+</main>
+
+<div class="mask" id="mEdit"><div class="modal">
+<h3 id="mEditTitle">新增安排</h3>
+<div id="mEditErr"></div>
+<div class="field"><label>日期 <span class="muted small">可以选一段日期一次录多天</span></label>
+<div class="row"><input type="date" id="eFrom"><span>至</span><input type="date" id="eTo"></div>
+<div class="small muted" style="margin-top:4px">只录一天时“至”留空。日期必须在本年度内。</div></div>
+<div class="field"><label>类型 <script>document.write(pend('R1'))</script></label>
+<label style="display:inline;margin-right:20px"><input type="radio" name="eType" value="rest" style="width:auto" checked> 节假日放假（这天不上班）</label>
+<label style="display:inline"><input type="radio" name="eType" value="work" style="width:auto"> 调休上班（这天要上班）</label>
+<div class="small muted" style="margin-top:4px">节假日放假可以录任何一天（假期里的周六日也录上，查询会带出节日名称）；调休上班只能录在周六或周日。</div></div>
+<div class="field"><label>节日名称 <script>document.write(pend('R2'))</script></label>
+<input id="eName" list="names" maxlength="30" placeholder="如：国庆节"><datalist id="names"><option>元旦</option><option>春节</option><option>清明节</option><option>劳动节</option><option>端午节</option><option>中秋节</option><option>国庆节</option><option>国庆节、中秋节</option></datalist>
+<div class="small muted" style="margin-top:4px">必填，可从常用名称里选，也可以手填，最多 10 个字。调休上班填它对应的节日。</div></div>
+<div class="foot"><button class="btn" onclick="closeM('mEdit')">取消</button><button class="btn primary" onclick="submitEdit()">确定</button></div>
+<p class="small muted" style="margin:8px 0 0;text-align:right">点“确定”只改草稿，点页面上的“保存并生效”后查询才按新安排返回。</p>
+</div></div>
+
+<div class="mask" id="mDel"><div class="modal"><h3>删除这条安排？</h3><p id="mDelTxt"></p>
+<div class="foot"><button class="btn" onclick="closeM('mDel')">取消</button><button class="btn primary" style="background:#f53f3f;border-color:#f53f3f" onclick="doDel()">删除</button></div></div></div>
+
+<div class="mask" id="mSave"><div class="modal"><h3>保存并生效</h3><div id="mSaveTxt"></div>
+<div class="foot"><button class="btn" onclick="closeM('mSave')">再检查一下</button><button class="btn primary" onclick="doSave()">确认保存并生效</button></div></div></div>
+<script>
+var Y=qs('year')||'2026', demo=qs('demo'), years=loadYears();
+if(!years[Y])years[Y]={status:'new',entries:[]};
+var rec=years[Y];
+function cur(){return rec.draft||rec.entries;}
+function sorted(a){return a.slice().sort(function(x,y){return x.date<y.date?-1:1;});}
+function persist(){if(rec.status!=='new'||rec.draft)saveYears(years);}
+function diffCount(){if(!rec.draft)return 0;var a={},b={},n=0;rec.entries.forEach(function(e){a[e.date]=e.type+e.name});rec.draft.forEach(function(e){b[e.date]=e.type+e.name});
+ for(var k in a)if(a[k]!==b[k])n++;for(var k2 in b)if(!(k2 in a))n++;return n;}
+if(demo==='dirty'&&!rec.draft){rec.draft=JSON.parse(JSON.stringify(rec.entries));rec.draft.push({date:Y+'-12-31',type:'rest',name:'元旦'});rec.draft=rec.draft.filter(function(e){return e.date!==Y+'-09-20'});}
+
+function render(){
+ document.getElementById('crumb').textContent=Y+' 年';document.getElementById('histBtn').href='history.html?year='+Y;
+ var st=rec.status==='saved'?'<span class="tag ok">已录入 · 查询已生效</span>':(rec.status==='draft'?'<span class="tag draft">草稿 · 未生效</span>':'<span class="tag none">未录入</span>');
+ document.getElementById('title').innerHTML=Y+' 年节假日安排 '+st;
+ var n=diffCount(), b='';
+ if(rec.status!=='saved'){
+  b='<div class="alert warn"><b>'+Y+' 年还没有录入。</b>现在查询 '+Y+' 年的任何日期，接口都回答“该年安排未录入”。按国务院办公厅公布的放假安排录完全年后，点右上角“保存并生效”。'+pend('R3')+'</div>';
+ } else if(n){
+  b='<div class="alert warn"><b>有 '+n+' 处修改还没保存。</b>查询接口现在仍按上次保存的安排返回（'+rec.by+' · '+rec.at+'）。点“保存并生效”后立即按新安排返回，不需要改程序或重新发布。保存后，每一处改动都会记进修改历史。'+pend('R10')+'</div>';
+ } else {
+  b='<div class="alert success">查询接口正在按这份安排返回。最后保存：'+rec.by+' · '+rec.at+'　<a href="history.html?year='+Y+'">查看修改历史</a></div>';
+ }
+ document.getElementById('banner').innerHTML=b;
+ document.getElementById('saveBtn').disabled=rec.status==='saved'&&!n;
+ document.getElementById('discardBtn').style.display=rec.draft?'':'none';
+ renderCal();renderList();
+}
+function renderCal(){
+ var map={};cur().forEach(function(e){map[e.date]=e;});var h='';
+ for(var m=0;m<12;m++){var d=new Date(+Y,m,1),first=d.getDay(),days=new Date(+Y,m+1,0).getDate();
+  h+='<div class="month"><div class="t">'+(m+1)+' 月</div><div class="g">';WEEK.forEach(function(w){h+='<span class="h">'+w+'</span>'});
+  for(var i=0;i<first;i++)h+='<span></span>';
+  for(var dd=1;dd<=days;dd++){var ds=Y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0'),e=map[ds],w=(first+dd-1)%7;
+   var c=e?(e.type==='rest'?'rest':'wk'):((w===0||w===6)?'we':'');
+   h+='<span class="'+c+'" style="cursor:pointer" title="'+ds+(e?' '+(e.type==='rest'?'节假日放假':'调休上班')+' · '+e.name:'')+'" onclick="clickDay(\''+ds+'\')">'+dd+'</span>';}
+  h+='</div></div>';}
+ document.getElementById('cal').innerHTML=h;
+}
+function renderList(){
+ var ft=document.getElementById('fType').value,fn=document.getElementById('fName').value.trim();
+ var all=sorted(cur()),a=all.filter(function(e){return(!ft||e.type===ft)&&(!fn||e.name.indexOf(fn)>=0)});
+ var rest=all.filter(function(e){return e.type==='rest'}).length;
+ document.getElementById('cnt').textContent='共 '+all.length+' 天：节假日放假 '+rest+' 天，调休上班 '+(all.length-rest)+' 天';
+ var L=document.getElementById('list');
+ if(!all.length){L.innerHTML='<div class="empty"><div class="ico">📝</div><div style="color:#1f2329">还没有录入任何日期</div><p>点“＋ 新增”或直接点日历上的日期开始录入。<br>只需要录节假日放假和调休上班的日子，其余周一至周五自动算工作日、周六日自动算周末。</p><button class="btn primary" onclick="openEdit()">＋ 新增</button></div>';return;}
+ if(!a.length){L.innerHTML='<div class="empty">没有符合筛选条件的日期。<a href="#" onclick="document.getElementById(\'fType\').value=\'\';document.getElementById(\'fName\').value=\'\';renderList();return false">清除筛选</a></div>';return;}
+ var old={};rec.entries.forEach(function(e){old[e.date]=e.type+e.name});
+ var h='<table><tr><th>日期</th><th>星期</th><th>类型</th><th>节日名称</th><th></th><th>操作</th></tr>';
+ a.forEach(function(e){var chg=rec.draft&&old[e.date]!==e.type+e.name;
+  h+='<tr><td>'+e.date+'</td><td>周'+WEEK[weekday(e.date)]+'</td><td>'+(e.type==='rest'?'<span class="tag off">节假日放假</span>':'<span class="tag work">调休上班</span>')+'</td><td>'+e.name+'</td><td>'+(chg?'<span class="tag draft">'+(e.date in old?'已修改':'新增')+'，未保存</span>':'')+'</td><td><button class="btn link" onclick="openEdit(\''+e.date+'\')">修改</button><a class="btn link" href="history.html?date='+e.date+'">历史</a><button class="btn link danger" onclick="openDel(\''+e.date+'\')">删除</button></td></tr>';});
+ if(rec.draft)rec.entries.forEach(function(e){if(!rec.draft.some(function(x){return x.date===e.date})&&(!ft||e.type===ft))h+='<tr style="opacity:.55"><td><s>'+e.date+'</s></td><td>周'+WEEK[weekday(e.date)]+'</td><td><s>'+(e.type==='rest'?'节假日放假':'调休上班')+'</s></td><td><s>'+e.name+'</s></td><td><span class="tag draft">已删除，未保存</span></td><td></td></tr>';});
+ L.innerHTML=h+'</table>';
+}
+</script>
+<script>
+var editing=null, delDate=null;
+function closeM(id){document.getElementById(id).classList.remove('show');}
+function ensureDraft(){if(!rec.draft)rec.draft=JSON.parse(JSON.stringify(rec.entries));if(rec.status==='new')rec.status='draft';}
+function clickDay(ds){var e=cur().filter(function(x){return x.date===ds})[0];openEdit(e?ds:null,ds);}
+function openEdit(ds,preset){
+ editing=ds||null;var e=ds?cur().filter(function(x){return x.date===ds})[0]:null;
+ document.getElementById('mEditTitle').textContent=e?'修改 '+ds+'（周'+WEEK[weekday(ds)]+'）':'新增安排';
+ document.getElementById('mEditErr').innerHTML='';
+ document.getElementById('eFrom').value=e?e.date:(preset||'');document.getElementById('eTo').value='';
+ document.getElementById('eTo').disabled=!!e;
+ var t=e?e.type:((preset&&isWeekend(preset))?'work':'rest');
+ document.querySelector('input[name=eType][value='+t+']').checked=true;
+ document.getElementById('eName').value=e?e.name:'';
+ document.getElementById('mEdit').classList.add('show');
+}
+function submitEdit(){
+ var f=document.getElementById('eFrom').value,t=document.getElementById('eTo').value||f,type=document.querySelector('input[name=eType]:checked').value,name=document.getElementById('eName').value.trim(),errs=[];
+ if(!f)errs.push('请选择日期。');
+ else{
+  if(f.slice(0,4)!==Y||t.slice(0,4)!==Y)errs.push('日期必须在 '+Y+' 年内。其他年份请到该年的页面录入。');
+  if(t<f)errs.push('结束日期不能早于开始日期。');
+ }
+ if(!name)errs.push('请填写节日名称。');else if(name.length>10)errs.push('节日名称最多 10 个字。');
+ var days=[];if(f&&t>=f&&!errs.length){var d=new Date(f+'T00:00:00'),e=new Date(t+'T00:00:00');while(d<=e){days.push(fmt(d));d.setDate(d.getDate()+1);}}
+ if(type==='work'){var bad=days.filter(function(x){return!isWeekend(x)});if(bad.length)errs.push('调休上班只能录在周六或周日；'+bad.slice(0,3).join('、')+(bad.length>3?' 等':'')+' 本来就是工作日。');}
+ var dup=days.filter(function(x){return x!==editing&&cur().some(function(c){return c.date===x})});
+ if(dup.length)errs.push(dup.slice(0,3).join('、')+(dup.length>3?' 等':'')+' 已经录过，同一天只能有一条。请直接修改那一条。');
+ if(errs.length){document.getElementById('mEditErr').innerHTML='<div class="alert error">'+errs.join('<br>')+'</div>';return;}
+ ensureDraft();
+ if(editing)rec.draft=rec.draft.filter(function(x){return x.date!==editing});
+ days.forEach(function(x){rec.draft.push({date:x,type:type,name:name})});
+ persist();closeM('mEdit');render();toast('已加入草稿：'+days.length+' 天。点“保存并生效”后查询才会变。');
+}
+function openDel(ds){delDate=ds;var e=cur().filter(function(x){return x.date===ds})[0];
+ var after=isWeekend(ds)?'周末（不是工作日）':'普通工作日（是工作日）';
+ document.getElementById('mDelTxt').innerHTML=ds+'（周'+WEEK[weekday(ds)]+'）'+(e.type==='rest'?'节假日放假':'调休上班')+' · '+e.name+'<br><span class="muted small">删除并保存后，这一天按默认规则算：'+after+'。</span>';
+ document.getElementById('mDel').classList.add('show');}
+function doDel(){ensureDraft();rec.draft=rec.draft.filter(function(x){return x.date!==delDate});persist();closeM('mDel');render();toast('已从草稿删除 '+delDate+'。');}
+function discard(){if(!confirm('放弃所有未保存的修改？'))return;rec.draft=null;if(rec.status==='draft'){delete years[Y];sessionStorage.setItem(KEY,JSON.stringify(years));location.href='years.html';return;}persist();render();}
+function openSave(){
+ var n=diffCount(),list=cur(),h='';
+ if(rec.status!=='saved'){h='<p>保存后，'+Y+' 年变为“已录入”，查询接口立即按这份安排回答 '+Y+' 年的所有日期。</p><p>共 '+list.length+' 天：节假日放假 '+list.filter(function(e){return e.type==='rest'}).length+' 天，调休上班 '+list.filter(function(e){return e.type==='work'}).length+' 天。</p>';
+  if(!list.length)h+='<div class="alert warn">这一年一条都没有录。保存后，'+Y+' 年所有周一至周五都会被当作工作日、周六日都当作周末。确定这一年没有任何放假和调休吗？'+pend('R4')+'</div>';}
+ else h='<p>共 '+n+' 处修改。保存后查询接口立即按新安排返回，不需要改程序或重新发布。</p><p class="small muted">这 '+n+' 处改动会以你的名字和当前时间记进修改历史，之后不能修改或删除。'+pend('R11')+'</p>';
+ if(rec.status!=='saved')h+='<p class="small muted">本次录入的每一天会以你的名字和当前时间记进修改历史，之后不能修改或删除。'+pend('R11')+'</p>';document.getElementById('mSaveTxt').innerHTML=h;document.getElementById('mSave').classList.add('show');}
+function changesOf(oldL,newL){var a={},b={},out=[];oldL.forEach(function(e){a[e.date]=e});newL.forEach(function(e){b[e.date]=e});
+ Object.keys(a).concat(Object.keys(b).filter(function(k){return!(k in a)})).sort().forEach(function(k){var x=a[k],y=b[k];
+  if(x&&!y)out.push({date:k,action:'删除',before:T(x.type,x.name),after:null});else if(!x&&y)out.push({date:k,action:'新增',before:null,after:T(y.type,y.name)});
+  else if(x.type!==y.type||x.name!==y.name)out.push({date:k,action:'修改',before:T(x.type,x.name),after:T(y.type,y.name)});});return out;}
+function doSave(){var first=rec.status!=='saved',ch=changesOf(first?[]:rec.entries,rec.draft||rec.entries);rec.entries=rec.draft||rec.entries;years[Y]=rec;rec.draft=null;rec.status='saved';rec.by='王磊';var d=new Date();rec.at='2026-11-30 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');var H=loadHistory();H.unshift({at:rec.at,by:'王磊',year:Y,kind:first?'首次保存并生效':'修改',changes:ch});saveHistory(H);saveYears(years);closeM('mSave');render();toast('✅ 已保存并生效，已记入修改历史（'+ch.length+' 处）。查询 '+Y+' 年的日期现在按这份安排返回。');}
+
+if(demo==='readonly'){document.getElementById('main').innerHTML='<div class="login-wrap"><div class="card empty"><div class="ico">🔒</div><div style="color:#1f2329;font-size:15px">请先登录</div><p>只有指定的维护人登录后才能查看和修改节假日安排。</p><a class="btn primary" href="login.html">去登录</a></div></div>';}
+else{render();
+ if(demo==='add')openEdit(null,Y+'-12-31');
+ if(demo==='error'){openEdit(null,Y+'-11-30');document.querySelector('input[name=eType][value=work]').checked=true;document.getElementById('eTo').value=Y+'-12-01';document.getElementById('eName').value='公司年会补班调休安排说明';submitEdit();}
+}
+</script></body></html>
