@@ -48,10 +48,30 @@ for _ in $(seq 1 60); do
 done
 curl -fsS "http://localhost:$PORT/healthz" >/dev/null
 
-AIDH_SERVICE_WORKDAY_URL="http://localhost:$PORT" \
-AIDH_SECRET_E2E_MAINTAINER_ACCOUNT="e2e-maintainer" \
-AIDH_SECRET_E2E_MAINTAINER_PASSWORD="$MAINT_PW" \
-AIDH_SECRET_E2E_NON_MAINTAINER_ACCOUNT="e2e-viewer" \
-AIDH_SECRET_E2E_NON_MAINTAINER_PASSWORD="$NON_PW" \
-E2E_FRESH_INSTANCE=1 \
-  npx playwright test "$@"
+export AIDH_SERVICE_WORKDAY_URL="http://localhost:$PORT"
+export AIDH_SECRET_E2E_MAINTAINER_ACCOUNT="e2e-maintainer"
+export AIDH_SECRET_E2E_MAINTAINER_PASSWORD="$MAINT_PW"
+export AIDH_SECRET_E2E_NON_MAINTAINER_ACCOUNT="e2e-viewer"
+export AIDH_SECRET_E2E_NON_MAINTAINER_PASSWORD="$NON_PW"
+
+RUNS="${E2E_CONCURRENT_RUNS:-1}"
+if [ "$RUNS" = "1" ]; then
+  E2E_FRESH_INSTANCE=1 npx playwright test "$@"
+else
+  # 模拟平台准备测试环境时的做法：多组端到端命令同时对同一实例运行，各有自己的 TMPDIR 与结果目录。
+  # 新库专用用例（E2E_FRESH_INSTANCE）只在单组运行时执行。
+  PIDS=()
+  for i in $(seq 1 "$RUNS"); do
+    RUN_TMP="$(mktemp -d -t workday-e2e-run-XXXXXX)"
+    TMPDIR="$RUN_TMP" npx playwright test --output "$RUN_TMP/test-results" "$@" >"$RUN_TMP/out.log" 2>&1 &
+    PIDS+=("$!:$RUN_TMP")
+  done
+  FAILED=0
+  for entry in "${PIDS[@]}"; do
+    pid="${entry%%:*}"; dir="${entry#*:}"
+    if wait "$pid"; then echo "—— 并发组 $dir：通过 ——"; else FAILED=1; echo "—— 并发组 $dir：失败 ——"; fi
+    grep -E '✓|✘|passed|failed|Error:' "$dir/out.log" || true
+    rm -rf "$dir"
+  done
+  exit $FAILED
+fi

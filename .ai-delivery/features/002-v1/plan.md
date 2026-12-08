@@ -15,8 +15,10 @@
 | 测试用的网络目标（端口关闭、只接受连接不应答、转发到真实数据库） | `test/helpers/netTargets.ts`（新） | FR-014 |
 | 运维文档第 1、4 节 | `docs/operations.md` | FR-012，AC6 |
 | 开发者命令 | `.ai-delivery/features/002-v1/runtime/deployment.json`（本会话写出，内容沿用上一交付） | §7 |
+| 端到端运行互斥（准备测试环境退回后补）：同一测试环境上同时启动的多组 playwright 运行排队执行 | `e2e/support/runLock.ts`、`e2e/global-setup.ts`（新）、`playwright.config.ts`；本机并发复现 `scripts/run-local-e2e.sh`（`E2E_CONCURRENT_RUNS`） | AC8（冒烟 SMK-002 与 functionalTests 同时执行） |
 
 `docs/dependencies.json`、`docs/deployment.json`、探测脚本、`Dockerfile`、`package.json`、端到端用例和冒烟集都**不改**（理由见 §8）。
+端到端用例文件（`e2e/*.spec.ts`）的断言与步骤不改；唯一例外是上表的运行互斥：平台准备测试环境时把 functionalTests（全量 `npm run test:e2e`）与冒烟集同时对同一测试环境执行，两组共享年份 Y 的维护草稿而互相覆盖，故在运行框架层加锁，见实现报告“准备测试环境退回”。
 
 ## 1. 技术方案总览
 

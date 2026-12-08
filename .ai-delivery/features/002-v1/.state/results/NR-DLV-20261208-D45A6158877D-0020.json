@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "准备测试环境退回判定为端到端用例错（非产品错）：平台把 functionalTests 与冒烟集同时对同一测试环境执行，两组 maintain.spec.ts 共享年份 Y 的维护草稿而互相覆盖；在 playwright globalSetup 加按目标地址区分的跨进程运行锁使其排队，用例步骤、断言与产品代码均未改。本机用新增的 E2E_CONCURRENT_RUNS=2 复现：修改前 3 轮每轮 1 组失败，修改后 6 组全部通过（28 秒）；回归 lint、build 通过，test:unit 45/45（<1 秒）、test:integration 70/70（30 秒）、test:e2e:local 18/18（6 秒）。未运行对着测试环境的 npm run test:e2e 与冒烟集（由平台执行），未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "e2e/support/runLock.ts",
+    "e2e/global-setup.ts",
+    "playwright.config.ts",
+    "scripts/run-local-e2e.sh",
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/reports/implementation.md"
+  ]
+}
