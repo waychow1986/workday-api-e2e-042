@@ -132,6 +132,16 @@ function assertNoCredentials(run: Run, user: string, password: string) {
   }
 }
 
+// 进程级上限（ai-review 反馈）：所配时长 + 2 秒重试间隔 + 5 秒单次连接时限 + 8 秒进程启动与负载余量。
+// 远小于旧代码写死的 30 秒：所配时长没有经 server.ts 生效（例如写死 30_000）时，这里一定失败。
+const RETRY_INTERVAL_MS = 2000;
+const CONNECT_TIMEOUT_MS = 5000;
+const PROCESS_SLACK_MS = 8000;
+function assertFatalNotLate(fatal: LogLine, waitSeconds: number) {
+  const max = waitSeconds * 1000 + RETRY_INTERVAL_MS + CONNECT_TIMEOUT_MS + PROCESS_SLACK_MS;
+  assert.ok(fatal.t <= max, `fatal 出现过晚：${fatal.t} ms，所配 ${waitSeconds} 秒时上限 ${max} ms（所配等待时长未生效？）`);
+}
+
 function levels(run: Run, ...lv: string[]) {
   return run.lines.filter(l => lv.includes(l.level));
 }
@@ -159,6 +169,7 @@ describe('启动时等待数据库（真实进程）', { concurrency: true, time
       assert.equal(fatal.msg, 'database unavailable at startup');
       assertStartupFields(fatal, 'ECONNREFUSED', '127.0.0.1', dbPort);
       assert.ok(fatal.t >= 3000, `fatal 出现过早：${fatal.t} ms`);
+      assertFatalNotLate(fatal, 3);
       const warns = levels(run, 'warn');
       assert.ok(warns.length >= 1, 'fatal 之前应至少有 1 条 warn');
       for (const w of warns) {
@@ -184,6 +195,8 @@ describe('启动时等待数据库（真实进程）', { concurrency: true, time
       assert.equal(fatals.length, 1);
       assert.equal(fatals[0]!.msg, 'database unavailable at startup');
       assertStartupFields(fatals[0]!, 'ENOTFOUND', UNRESOLVABLE_HOST, 5432);
+      assert.ok(fatals[0]!.t >= 2000, `fatal 出现过早：${fatals[0]!.t} ms`);
+      assertFatalNotLate(fatals[0]!, 2);
       const warns = levels(run, 'warn');
       assert.ok(warns.length >= 1);
       for (const w of warns) assertStartupFields(w, 'ENOTFOUND', UNRESOLVABLE_HOST, 5432);
@@ -204,6 +217,8 @@ describe('启动时等待数据库（真实进程）', { concurrency: true, time
       assert.equal(fatals[0]!.msg, 'database unavailable at startup');
       assertStartupFields(fatals[0]!, null, '127.0.0.1', hole.port);
       assert.equal(fatals[0]!.error!.message, 'Connection terminated due to connection timeout');
+      assert.ok(fatals[0]!.t >= 1000, `fatal 出现过早：${fatals[0]!.t} ms`);
+      assertFatalNotLate(fatals[0]!, 1);
       assertNoCredentials(run, env.AIDH_DEP_POSTGRES_USERNAME, env.AIDH_DEP_POSTGRES_PASSWORD);
     } finally {
       run.kill();

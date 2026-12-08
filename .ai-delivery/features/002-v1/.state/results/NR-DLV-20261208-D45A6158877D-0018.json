@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按 ai-review 反馈，在复现测试 P1–P3 中补上 fatal 时间上限断言（所配时长 + 2 秒间隔 + 5 秒单次时限 + 8 秒余量，3/2/1 秒配置下分别不晚于 18/17/16 秒，远小于 30 秒），并给 P2、P3 补上下限断言；产品代码未改。修改前：临时把 server.ts 写死为 30_000，startupProcess.test.ts 中 P1–P3 失败（fatal 分别在 30.9/31.3/33.8 秒出现），3 失败 3 通过，用时 34 秒。修改后：6/6 通过，用时 8.4 秒。本机全量运行：lint 通过（2 秒），build 通过（1 秒），test:unit 45/45 通过（1 秒），test:integration 70/70 通过（30 秒），test:e2e:local 18/18 通过（6 秒）。未运行：test:e2e（测试环境功能测试与冒烟集 SMK-001/002，由平台执行）；缺省 5 分钟在进程级只验证了 8 秒内不退出。plan.md 的 RK-4 已同步更新。",
+  "asks": [],
+  "outputs": [
+    "test/integration/startupProcess.test.ts",
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/reports/implementation.md"
+  ]
+}
