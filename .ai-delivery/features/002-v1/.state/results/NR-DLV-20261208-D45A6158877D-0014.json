@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按已批准计划实现：WORKDAY_DB_STARTUP_WAIT_SECONDS 可配置启动等待（缺省 300 秒，不合法时 configuration error 退出），等待期间 warn、超时 fatal 退出码 1，两类日志带 error.message/error.code（无码为 null）/db.host/db.port 且去除口令与账号；运维文档第 1、4 节已更新。复现测试 startupProcess.test.ts 在旧代码上 5 失败 1 通过（34 秒，旧代码固定 30 秒、日志无错误码与地址、不校验变量），修改后 6/6 通过（8 秒）。本机运行：lint、build 通过；test:unit 45/45（<1 秒）；test:integration 70/70（29 秒，含新增 W1–W6、P1–P6，真实进程、真实网络失败与 dev PostgreSQL，无 Mock）；test:e2e:local 18/18（7 秒）。未运行：test:e2e 与冒烟集（测试环境由平台执行），AC7、AC8 尚未在测试环境验证。",
+  "asks": [],
+  "outputs": [
+    "src/config.ts",
+    "src/db/startupWait.ts",
+    "src/server.ts",
+    "test/helpers/netTargets.ts",
+    "test/unit/config.test.ts",
+    "test/integration/startupWait.test.ts",
+    "test/integration/startupProcess.test.ts",
+    "docs/operations.md",
+    ".ai-delivery/features/002-v1/reports/implementation.md"
+  ]
+}

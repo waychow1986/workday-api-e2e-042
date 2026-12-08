@@ -5,22 +5,9 @@ import { ConfigError, loadConfig } from './config.js';
 import { migrate } from './db/migrate.js';
 import { createPool } from './db/pool.js';
 import { checkProtectionTriggers } from './db/selfCheck.js';
+import { describeDbError, waitForDb } from './db/startupWait.js';
 
 const log = pino({ formatters: { level: label => ({ level: label }) } });
-
-async function waitForDb(pool: ReturnType<typeof createPool>): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  for (;;) {
-    try {
-      await pool.query('SELECT 1');
-      return;
-    } catch (e) {
-      if (Date.now() > deadline) throw e;
-      log.warn('database not reachable yet, retrying');
-      await new Promise(r => setTimeout(r, 2000));
-    }
-  }
-}
 
 async function main(): Promise<void> {
   let config;
@@ -36,9 +23,9 @@ async function main(): Promise<void> {
   log.level = config.logLevel;
   const pool = createPool(config.db);
   try {
-    await waitForDb(pool);
+    await waitForDb(pool, { waitMs: config.dbStartupWaitMs, target: config.db, log });
   } catch (e) {
-    log.fatal({ err: { message: (e as Error).message } }, 'database unavailable at startup');
+    log.fatal(describeDbError(e, config.db), 'database unavailable at startup');
     process.exit(1);
   }
   await migrate(pool);
