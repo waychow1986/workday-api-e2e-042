@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出编码计划：新增 WORKDAY_DB_STARTUP_WAIT_SECONDS（正整数秒，缺省 300，不合法拒绝启动）；waitForDb 移到 src/db/startupWait.ts，按所配时长重试，warn/fatal 日志统一带 error.message、error.code（无码为 null）、db.host、db.port，并去除账号口令；运维文档第 1、4 节更新；用真实进程和真实网络失败（关闭端口、.invalid 主机、只接受连接不应答、延迟打开的转发到 dev PostgreSQL）写复现测试，先在旧代码上确认失败；依赖声明、部署声明、错误日志规则不改；平台对未就绪实例的容忍时间列为风险 RK-1。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/002-v1/plan.md",
+    ".ai-delivery/features/002-v1/runtime/deployment.json"
+  ],
+  "narrowings": []
+}
