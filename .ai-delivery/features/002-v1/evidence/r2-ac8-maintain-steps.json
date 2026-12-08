@@ -1,0 +1,230 @@
+[
+  {
+    "t": "2026-12-08T02:32:15.491Z",
+    "step": "1 保存前查询 2026-12-24（预期普通工作日）",
+    "result": {
+      "status": 200,
+      "body": {
+        "date": "2026-12-24",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:15.738Z",
+    "step": "2 维护人登录后地址",
+    "result": "https://cand-d45a6158877d.eastus2.cloudapp.azure.com/years"
+  },
+  {
+    "t": "2026-12-08T02:32:17.986Z",
+    "step": "3 草稿行",
+    "result": "2026-12-24\t周四\t节假日放假\t核验假日二\t新增，未保存\t修改历史删除"
+  },
+  {
+    "t": "2026-12-08T02:32:18.067Z",
+    "step": "4 草稿未保存时查询（预期仍为普通工作日）",
+    "result": {
+      "status": 200,
+      "body": {
+        "date": "2026-12-24",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:18.599Z",
+    "step": "5 保存确认框",
+    "result": "保存并生效\n\n共 1 处修改。保存后查询接口立即按新安排返回，不需要改程序或重新发布。\n\n这 1 处改动会以你的名字和当前时间记进修改历史，之后不能修改或删除。\n\n再检查一下确认保存并生效"
+  },
+  {
+    "t": "2026-12-08T02:32:18.718Z",
+    "step": "6 保存后提示",
+    "result": "✅ 已保存并生效，已记入修改历史（1 处）。查询 2026 年的日期现在按这份安排返回。"
+  },
+  {
+    "t": "2026-12-08T02:32:18.773Z",
+    "step": "7 保存后查询（预期节假日放假·核验假日二）",
+    "result": {
+      "status": 200,
+      "body": {
+        "date": "2026-12-24",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": false,
+        "type": "holiday",
+        "typeName": "节假日放假",
+        "holidayName": "核验假日二"
+      }
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:18.777Z",
+    "step": "7b next(2026-12-23)（预期 2026-12-25，跳过 1）",
+    "result": {
+      "status": 200,
+      "body": {
+        "from": "2026-12-23",
+        "result": "2026-12-25",
+        "resultDay": {
+          "date": "2026-12-25",
+          "weekday": 5,
+          "weekdayName": "周五",
+          "isWorkday": true,
+          "type": "workday",
+          "typeName": "普通工作日",
+          "holidayName": null
+        },
+        "skippedNonWorkdays": 1
+      }
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:19.101Z",
+    "step": "8 删除确认框",
+    "result": "删除这条安排？\n\n2026-12-24（周四）节假日放假 · 核验假日二\n删除并保存后，这一天按默认规则算：普通工作日（是工作日）。\n\n取消删除"
+  },
+  {
+    "t": "2026-12-08T02:32:22.248Z",
+    "step": "9 删除并保存后状态",
+    "result": [
+      "2026 年节假日安排 已录入 · 查询已生效",
+      "保存并生效",
+      "查询接口正在按这份安排返回。最后保存：E2E maintainer · 2026-12-08 10:32　查看修改历史",
+      "✅ 已保存并生效，已记入修改历史（1 处）。查询 2026 年的日期现在按这份安排返回。"
+    ]
+  },
+  {
+    "t": "2026-12-08T02:32:22.254Z",
+    "step": "10 恢复后查询（预期普通工作日）",
+    "result": {
+      "status": 200,
+      "body": {
+        "date": "2026-12-24",
+        "weekday": 4,
+        "weekdayName": "周四",
+        "isWorkday": true,
+        "type": "workday",
+        "typeName": "普通工作日",
+        "holidayName": null
+      }
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:22.261Z",
+    "step": "11 修改历史接口（本日，前两批）",
+    "result": {
+      "status": 200,
+      "matched": 4,
+      "batches": [
+        {
+          "savedAt": "2026-12-08T10:32:20+08:00",
+          "by": "E2E maintainer",
+          "changes": [
+            {
+              "date": "2026-12-24",
+              "weekday": 4,
+              "action": "delete",
+              "before": {
+                "type": "holiday",
+                "holidayName": "核验假日二"
+              },
+              "after": null
+            }
+          ]
+        },
+        {
+          "savedAt": "2026-12-08T10:32:18+08:00",
+          "by": "E2E maintainer",
+          "changes": [
+            {
+              "date": "2026-12-24",
+              "weekday": 4,
+              "action": "add",
+              "before": null,
+              "after": {
+                "type": "holiday",
+                "holidayName": "核验假日二"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:24.279Z",
+    "step": "12 390 /years 横向宽度",
+    "result": {
+      "sw": 390,
+      "cw": 390
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:24.834Z",
+    "step": "12 390 /years/2026 横向宽度",
+    "result": {
+      "sw": 390,
+      "cw": 390
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:25.404Z",
+    "step": "12 390 /history 横向宽度",
+    "result": {
+      "sw": 390,
+      "cw": 390
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:25.976Z",
+    "step": "12 390 /api-docs 横向宽度",
+    "result": {
+      "sw": 390,
+      "cw": 390
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:27.649Z",
+    "step": "13 非维护人登录后",
+    "result": {
+      "url": "https://cand-d45a6158877d.eastus2.cloudapp.azure.com/login",
+      "text": "📅 工作日查询服务\n节假日安排维护查询接口说明\n维护人登录\n节假日安排维护\n\n只有指定的维护人可以登录修改安排。查询接口不需要登录。\n\n你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。\n账号\n密码\n登录\n\n没有账号？维护人账号由技术人员在部署时配置，请联系技术人员。"
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:27.735Z",
+    "step": "14 非维护人调用 /admin/api/years",
+    "result": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  },
+  {
+    "t": "2026-12-08T02:32:27.760Z",
+    "step": "15 未登录调用 /admin/api/years",
+    "result": {
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "NOT_LOGGED_IN",
+          "message": "请先登录。"
+        }
+      }
+    }
+  }
+]

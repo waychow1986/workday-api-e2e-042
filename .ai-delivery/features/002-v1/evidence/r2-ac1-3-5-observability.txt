@@ -1,0 +1,29 @@
+# 第 2 轮 AC1/AC3/AC5 可观察性复查（2026-12-08T02:31:20Z）
+## 工具
+kubectl: 不存在
+docker: 不存在
+podman: 不存在
+helm: 不存在
+## 公开入口
+GET /healthz -> 200
+GET /logs -> 404
+GET /admin/api/logs -> 404
+GET /docs/operations.md -> 404
+GET /test/integration/startupProcess.test.ts -> 404
+## 提示中的构建/部署日志路径
+sessions/NR-DLV-20261208-D45A6158877D-0021-build-1ee2dab444d2/0/candidate-build.log：本 Pod 中不存在
+sessions/NR-DLV-20261208-D45A6158877D-0021-deploy-1ee2dab444d2/0/candidate-deploy.log：本 Pod 中不存在
+## 核验工作区（不含 test/、src/、docs/）
+.
+./.ai-delivery
+./.ai-delivery/smoke
+./.ai-delivery/system-current.md
+./.ai-delivery/features
+./.ai-delivery/smoke/index.json
+./.ai-delivery/features/002-v1
+./.ai-delivery/features/002-v1/plan.md
+./.ai-delivery/features/002-v1/reports
+./.ai-delivery/features/002-v1/intent.md
+./.ai-delivery/features/002-v1/spec.md
+./.ai-delivery/features/002-v1/reports/test-report.md
+./.ai-delivery/features/002-v1/reports/implementation.md

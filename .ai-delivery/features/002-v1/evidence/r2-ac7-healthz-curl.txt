@@ -1,0 +1,29 @@
+# 第 2 轮 AC7 /healthz 检查（2026-12-08T02:31:10Z），候选提交 1ee2dab444d2
+步骤：curl -i $AIDH_SERVICE_WORKDAY_URL/healthz，连续 3 次，间隔 5 秒
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 15
+date: Tue, 08 Dec 2026 02:31:10 GMT
+
+{"status":"ok"}
+---
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 15
+date: Tue, 08 Dec 2026 02:31:15 GMT
+
+{"status":"ok"}
+---
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 15
+date: Tue, 08 Dec 2026 02:31:20 GMT
+
+{"status":"ok"}
+---

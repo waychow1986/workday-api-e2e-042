@@ -1,0 +1,49 @@
+# 第 2 轮 AC8 查询接口主路径（SMK-001 对应行为），2026-12-08T02:31:44Z，候选提交 1ee2dab444d2
+预期（依据系统现状 6.2，与第 1 轮相同）：nth(2026-12-08,n=5) → 2026-12-18、跳过 5；next(2026-12-11) → 2026-12-14、跳过 2；2027 未录入 404 YEAR_NOT_RECORDED；非法日期/N/区间 400；2026-12-24 为普通工作日（维护验证前）。
+
+== GET /api/days/2026-12-08
+{"date":"2026-12-08","weekday":2,"weekdayName":"周二","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null}
+HTTP 200
+
+== GET /api/days/2026-10-01
+{"date":"2026-10-01","weekday":4,"weekdayName":"周四","isWorkday":false,"type":"holiday","typeName":"节假日放假","holidayName":"国庆节"}
+HTTP 200
+
+== GET /api/days/2027-01-01
+{"error":{"code":"YEAR_NOT_RECORDED","message":"2027 年安排未录入，无法判断 2027-01-01 是不是工作日。","years":[2027]}}
+HTTP 404
+
+== GET /api/days?start=2026-12-08&end=2026-12-20
+{"start":"2026-12-08","end":"2026-12-20","count":13,"workdayCount":6,"days":[{"date":"2026-12-08","weekday":2,"weekdayName":"周二","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},{"date":"2026-12-09","weekday":3,"weekdayName":"周三","isWorkday":false,"type":"holiday","typeName":"节假日放假","holidayName":"二轮改名"},{"date":"2026-12-10","weekday":4,"weekdayName":"周四","isWorkday":false,"type":"holiday","typeName":"节假日放假","holidayName":"二轮补录"},{"date":"2026-12-11","weekday":5,"weekdayName":"周五","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},{"date":"2026-12-12","weekday":6,"weekdayName":"周六","isWorkday":false,"type":"weekend","typeName":"周末","holidayName":null},{"date":"2026-12-13","weekday":7,"weekdayName":"周日","isWorkday":false,"type":"weekend","typeName":"周末","holidayName":null},{"date":"2026-12-14","weekday":1,"weekdayName":"周一","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},{"date":"2026-12-15","weekday":2,"weekdayName":"周二","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},{"date":"2026-12-16","weekday":3,"weekdayName":"周三","isWorkday":false,"type":"holiday","typeName":"节假日放假","holidayName":"测试改名"},{"date":"2026-12-17","weekday":4,"weekdayName":"周四","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},{"date":"2026-12-18","weekday":5,"weekdayName":"周五","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},{"date":"2026-12-19","weekday":6,"weekdayName":"周六","isWorkday":false,"type":"weekend","typeName":"周末","holidayName":null},{"date":"2026-12-20","weekday":7,"weekdayName":"周日","isWorkday":false,"type":"weekend","typeName":"周末","holidayName":null}]}
+HTTP 200
+
+== GET /api/workdays/next?date=2026-12-11
+{"from":"2026-12-11","result":"2026-12-14","resultDay":{"date":"2026-12-14","weekday":1,"weekdayName":"周一","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},"skippedNonWorkdays":2}
+HTTP 200
+
+== GET /api/workdays/nth?date=2026-12-08&n=5
+{"from":"2026-12-08","n":5,"result":"2026-12-18","resultDay":{"date":"2026-12-18","weekday":5,"weekdayName":"周五","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null},"skippedNonWorkdays":5}
+HTTP 200
+
+== GET /api/days/2026-02-30
+{"error":{"code":"INVALID_DATE","message":"日期不存在：2026-02-30。","field":"date","value":"2026-02-30"}}
+HTTP 400
+
+== GET /api/workdays/nth?date=2026-12-08&n=0
+{"error":{"code":"INVALID_N","message":"N 必须是 1 到 366 之间的整数，收到：“0”。","value":"0","min":1,"max":366}}
+HTTP 400
+
+== GET /api/days?start=2026-12-09&end=2026-12-01
+{"error":{"code":"START_AFTER_END","message":"开始日期 2026-12-09 晚于结束日期 2026-12-01。","start":"2026-12-09","end":"2026-12-01"}}
+HTTP 400
+
+== GET /api/days?start=2026-01-01&end=2027-01-02
+{"error":{"code":"RANGE_TOO_LONG","message":"区间共 367 天，单次最多查 366 天。","days":367,"maxDays":366}}
+HTTP 400
+
+== GET /api/days/2026-12-24
+{"date":"2026-12-24","weekday":4,"weekdayName":"周四","isWorkday":true,"type":"workday","typeName":"普通工作日","holidayName":null}
+HTTP 200
+
+== 并发一致：同时 5 个 GET /api/days/2026-10-01，按结果计数：
+      5 {"date":"2026-10-01","weekday":4,"weekdayName":"周四","isWorkday":false,"type":"holiday","typeName":"节假日放假","holidayName":"国庆节"}
