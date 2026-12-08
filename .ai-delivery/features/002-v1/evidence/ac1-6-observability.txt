@@ -1,0 +1,36 @@
+# AC1–AC6 可观察性核查（2026-12-08T02:12:16Z）
+目的：确认公开入口与核验工作区能否观察服务启动过程、进程日志、退出码、开发者测试和运维文档。
+
+## 1. 核验 Pod 中有无可重启服务或读日志的工具
+kubectl: 不存在
+docker: 不存在
+podman: 不存在
+helm: 不存在
+az: /usr/bin/az（存在，但按 runtime/agent-pod.md，Agent 会话不执行云命令，未使用）
+
+## 2. 测试环境对外只暴露 HTTPS 服务（AIDH_SERVICE_WORKDAY_URL）；以下路径均非应用公开接口
+GET /healthz -> 200
+GET /logs -> 404
+GET /admin/api/logs -> 404
+GET /docs/operations.md -> 404
+GET /operations.md -> 404
+
+## 3. 核验工作区内容（只含交付文档，不含 docs/、test/、代码）
+.
+./.ai-delivery
+./.ai-delivery/features
+./.ai-delivery/features/002-v1
+./.ai-delivery/features/002-v1/intent.md
+./.ai-delivery/features/002-v1/plan.md
+./.ai-delivery/features/002-v1/reports
+./.ai-delivery/features/002-v1/spec.md
+./.ai-delivery/smoke
+./.ai-delivery/smoke/index.json
+./.ai-delivery/system-current.md
+
+## 4. 部署与构建日志
+提示给出的 candidate-build.log / candidate-deploy.log 路径在本 Pod 中不存在：
+(无结果)
+
+## 结论
+启动阶段（等待数据库、重试 warn、fatal、退出码、不监听）只能在重启进程并控制数据库可达性时观察，需读进程标准输出；测试环境的服务已启动完成，公开入口只能看到启动后的状态（/healthz 200）。编码计划 §5（可测性约定）与 §7 也写明部署后的测试环境无法从公开入口让服务重新启动并控制数据库可达性，相应验证由 test/integration/startupProcess.test.ts（P1–P6）、startupWait.test.ts（W1–W6）承担。

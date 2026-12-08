@@ -1,0 +1,29 @@
+# AC7 /healthz 检查（2026-12-08T02:10:15Z）
+步骤：curl -i $AIDH_SERVICE_WORKDAY_URL/healthz，连续 3 次，间隔 5 秒；另用 Chromium 在 1440 与 390 宽度打开（截图 ac7-healthz-1440.png / ac7-healthz-390.png）
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 15
+date: Tue, 08 Dec 2026 02:10:15 GMT
+
+{"status":"ok"}
+---
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 15
+date: Tue, 08 Dec 2026 02:10:20 GMT
+
+{"status":"ok"}
+---
+HTTP/2 200 
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+referrer-policy: same-origin
+content-length: 15
+date: Tue, 08 Dec 2026 02:10:25 GMT
+
+{"status":"ok"}
+---
