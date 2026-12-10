@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "按已批准计划完成 IR-362 修复的实现：新增启动场景集成测试 S1～S9（真实服务进程、真实 PostgreSQL dev 实例与本机真实网络条件）、启动等待时长变量 WORKDAY_DB_STARTUP_WAIT_SECONDS（缺省 30 秒）、启动 warn/fatal 日志的 db.host、db.port、err.code（fatal 消息中的账号口令替换为 [redacted]）、运维说明与 e2e/health.spec.ts。测试先行两次运行：修改前复现测试 S2 在旧代码上通过即复现成功（fatal“database unavailable at startup”、err.message 为“Connection terminated due to connection timeout”、30～37 秒内、退出码 1、不监听），S1、S3、S4 同样通过；新行为的 S5～S9 在旧代码上 7 个全部失败（变量被忽略、超时未退出、无新日志字段），两个新单元测试文件 4 项失败（字段为 undefined、模块不存在）；修改后全部通过。实际运行：npm run lint、npm run build 通过；npm run test:unit 47/47 通过（约 0.7 秒）；npm run test:integration 69/69 通过（约 75 秒，含 S1～S9 与全部已有集成测试）；npm run test:e2e:local 19/19 通过（约 7 秒，含新的 health.spec）。未运行：部署后对测试环境的 npm run test:e2e 与冒烟集（由平台执行）；AC4 需运维在正式环境提供确认记录，本会话不能也未代替。与计划的非实质偏离（S8c 时长 3 改为 8 秒并同步更新 plan.md、S4 与 S8c 中 err 字段断言按现有 pino/Fastify 序列化写法、S3 下限收紧到 29 900 毫秒）已写入实现报告。",
+  "asks": [],
+  "outputs": [
+    "src/config.ts",
+    "src/db/waitForDb.ts",
+    "src/server.ts",
+    "test/helpers/startupHarness.ts",
+    "test/integration/startup.test.ts",
+    "test/unit/startupConfig.test.ts",
+    "test/unit/waitForDb.test.ts",
+    "e2e/health.spec.ts",
+    "docs/operations.md",
+    ".ai-delivery/features/003-v1/plan.md",
+    ".ai-delivery/features/003-v1/reports/implementation.md"
+  ]
+}

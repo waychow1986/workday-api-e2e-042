@@ -5,22 +5,9 @@ import { ConfigError, loadConfig } from './config.js';
 import { migrate } from './db/migrate.js';
 import { createPool } from './db/pool.js';
 import { checkProtectionTriggers } from './db/selfCheck.js';
+import { errorCodeOf, redactCredentials, startupDbTarget, waitForDb } from './db/waitForDb.js';
 
 const log = pino({ formatters: { level: label => ({ level: label }) } });
-
-async function waitForDb(pool: ReturnType<typeof createPool>): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  for (;;) {
-    try {
-      await pool.query('SELECT 1');
-      return;
-    } catch (e) {
-      if (Date.now() > deadline) throw e;
-      log.warn('database not reachable yet, retrying');
-      await new Promise(r => setTimeout(r, 2000));
-    }
-  }
-}
 
 async function main(): Promise<void> {
   let config;
@@ -35,10 +22,21 @@ async function main(): Promise<void> {
   }
   log.level = config.logLevel;
   const pool = createPool(config.db);
+  // 启动重试与放弃日志带目标主机名、端口，以及错误码（有时）；不带库名、账号、口令（计划 003 §3.2）
+  const target = startupDbTarget(config.db);
+  const retryFields = (e: unknown) => {
+    const code = errorCodeOf(e);
+    return code ? { db: target, err: { code } } : { db: target };
+  };
   try {
-    await waitForDb(pool);
+    await waitForDb(pool, {
+      timeoutMs: config.dbStartupWaitSeconds * 1000,
+      onRetry: e => log.warn(retryFields(e), 'database not reachable yet, retrying'),
+    });
   } catch (e) {
-    log.fatal({ err: { message: (e as Error).message } }, 'database unavailable at startup');
+    const code = errorCodeOf(e);
+    const message = redactCredentials(String((e as Error)?.message ?? ''), config.db);
+    log.fatal({ err: { message, ...(code ? { code } : {}) }, db: target }, 'database unavailable at startup');
     process.exit(1);
   }
   await migrate(pool);

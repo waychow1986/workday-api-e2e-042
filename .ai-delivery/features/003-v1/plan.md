@@ -236,7 +236,7 @@ HTTP 接口见系统现状 §6（不变）；本次的环境变量与启动日�
 | S7 | 时长变量依次为 `0`、`-5`、`1.5`、`abc`、` 30`、`1e3`（每个值一个子进程）；HOST 指向沉默监听 | 恰一条 fatal，`msg` 恰为 `configuration error: WORKDAY_DB_STARTUP_WAIT_SECONDS 不合格（正整数，单位秒）。`；没有 warn；沉默监听收到 0 个连接；退出码 1；不监听 | AC6；FR-011 |
 | S8a | `refusedPort()`；时长 3 | 每条 warn 与 fatal 都有 `db`=`{host:"127.0.0.1",port:P}`、`err.code`=`ECONNREFUSED`；fatal 的 `err.message` 非空；`level`/`msg` 不变；日志不含三个标记串 | AC7；FR-020、FR-021 |
 | S8b | HOST=`workday-ir362-<hex>.invalid`（不带端口）；时长 3 | 每条 warn 与 fatal 都有 `db`=`{host:"workday-ir362-<hex>.invalid",port:5432}`、`err.code`=`ENOTFOUND` | AC7；FR-020 |
-| S8c | 沉默监听；时长 3 | warn 有 `db`、**没有** `err` 键；fatal 有 `db`、`err.message`=`Connection terminated due to connection timeout`、`err` 中**没有** `code` 键 | AC7；FR-020、A2 |
+| S8c | 沉默监听；时长 8（单次连接超时 5 秒，时长 3 时首次失败已超时限、不会有 warn；实现时修订） | warn 有 `db`、**没有** `err` 键；fatal 有 `db`、`err.message`=`Connection terminated due to connection timeout`、`err` 中**没有** `code` 键 | AC7；FR-020、A2 |
 | S9 | HOST、库名、账号为 dev 实例的值，口令为随机错误值；时长 3 | warn 与 fatal 的 `err.code`=`28P01`；去掉 pino 的 `hostname` 与 `db.host` 字段后（主机名可能恰好含账号同名的文字），日志全文不含 dev 账号名、不含该错误口令、不含 dev 口令；退出码 1 | AC7；FR-021 |
 
 ### 6.3 单元测试（`test/unit/`，新文件，不连库）
