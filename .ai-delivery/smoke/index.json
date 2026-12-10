@@ -7,13 +7,21 @@
     "source" : {
       "deliveryId" : "DLV-20261130-821B8BDD2B61"
     },
-    "lastSeconds" : null
+    "lastSeconds" : 5
   }, {
     "id" : "SMK-002",
     "title" : "维护页面录入—保存并生效—查询主路径（放假、调休、修改、删除、补录）",
     "command" : "npm run test:e2e -- e2e/maintain.spec.ts",
     "source" : {
       "deliveryId" : "DLV-20261130-821B8BDD2B61"
+    },
+    "lastSeconds" : 4
+  }, {
+    "id" : "SMK-003",
+    "title" : "已部署环境健康检查 /healthz 返回 200 {\"status\":\"ok\"}（IR-362 主路径）",
+    "command" : "npm run test:e2e -- e2e/health.spec.ts",
+    "source" : {
+      "deliveryId" : "DLV-20261210-769214FEBBE9"
     },
     "lastSeconds" : null
   } ]
