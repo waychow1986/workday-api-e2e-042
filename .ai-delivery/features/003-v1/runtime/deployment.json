@@ -1,0 +1,23 @@
+{
+  "developerSetupCommands": [
+    "npm ci"
+  ],
+  "developerValidationCommands": {
+    "staticAnalysis": [
+      "npm run lint"
+    ],
+    "build": [
+      "npm run build"
+    ],
+    "developerTests": [
+      "npm run test:unit"
+    ],
+    "integrationTests": [
+      "npm run test:integration",
+      "npm run test:e2e:local"
+    ],
+    "functionalTests": [
+      "npm run test:e2e"
+    ]
+  }
+}
