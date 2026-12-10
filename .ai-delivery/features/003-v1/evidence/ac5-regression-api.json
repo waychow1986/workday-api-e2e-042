@@ -1,0 +1,258 @@
+[
+ {
+  "step": "browser-healthz-desktop",
+  "status": 200,
+  "body": "{\"status\":\"ok\"}"
+ },
+ {
+  "step": "page/api-docs-desktop",
+  "status": 200,
+  "scrollWidth": 1440,
+  "innerWidth": 1440
+ },
+ {
+  "step": "page/years-desktop",
+  "status": 200,
+  "scrollWidth": 1440,
+  "innerWidth": 1440
+ },
+ {
+  "step": "browser-healthz-mobile",
+  "status": 200,
+  "body": "{\"status\":\"ok\"}"
+ },
+ {
+  "step": "page/api-docs-mobile",
+  "status": 200,
+  "scrollWidth": 390,
+  "innerWidth": 390
+ },
+ {
+  "step": "page/years-mobile",
+  "status": 200,
+  "scrollWidth": 390,
+  "innerWidth": 390
+ },
+ {
+  "step": "q-day",
+  "path": "/api/days/2026-10-01",
+  "status": 200,
+  "body": {
+   "date": "2026-10-01",
+   "weekday": 4,
+   "weekdayName": "周四",
+   "isWorkday": false,
+   "type": "holiday",
+   "typeName": "节假日放假",
+   "holidayName": "国庆节"
+  }
+ },
+ {
+  "step": "q-range",
+  "path": "/api/days?start=2026-10-01&end=2026-10-08",
+  "status": 200,
+  "body": {
+   "start": "2026-10-01",
+   "end": "2026-10-08",
+   "count": 8,
+   "workdayCount": 1,
+   "days": [
+    {
+     "date": "2026-10-01",
+     "weekday": 4,
+     "weekdayName": "周四",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-02",
+     "weekday": 5,
+     "weekdayName": "周五",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-03",
+     "weekday": 6,
+     "weekdayName": "周六",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-04",
+     "weekday": 7,
+     "weekdayName": "周日",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-05",
+     "weekday": 1,
+     "weekdayName": "周一",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-06",
+     "weekday": 2,
+     "weekdayName": "周二",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-07",
+     "weekday": 3,
+     "weekdayName": "周三",
+     "isWorkday": false,
+     "type": "holiday",
+     "typeName": "节假日放假",
+     "holidayName": "国庆节"
+    },
+    {
+     "date": "2026-10-08",
+     "weekday": 4,
+     "weekdayName": "周四",
+     "isWorkday": true,
+     "type": "workday",
+     "typeName": "普通工作日",
+     "holidayName": null
+    }
+   ]
+  }
+ },
+ {
+  "step": "q-next",
+  "path": "/api/workdays/next?date=2026-09-30",
+  "status": 200,
+  "body": {
+   "from": "2026-09-30",
+   "result": "2026-10-08",
+   "resultDay": {
+    "date": "2026-10-08",
+    "weekday": 4,
+    "weekdayName": "周四",
+    "isWorkday": true,
+    "type": "workday",
+    "typeName": "普通工作日",
+    "holidayName": null
+   },
+   "skippedNonWorkdays": 7
+  }
+ },
+ {
+  "step": "q-nth",
+  "path": "/api/workdays/nth?date=2026-09-30&n=3",
+  "status": 200,
+  "body": {
+   "from": "2026-09-30",
+   "n": 3,
+   "result": "2026-10-12",
+   "resultDay": {
+    "date": "2026-10-12",
+    "weekday": 1,
+    "weekdayName": "周一",
+    "isWorkday": true,
+    "type": "workday",
+    "typeName": "普通工作日",
+    "holidayName": null
+   },
+   "skippedNonWorkdays": 9
+  }
+ },
+ {
+  "step": "q-bad-date",
+  "path": "/api/days/2026-02-30",
+  "status": 400,
+  "body": {
+   "error": {
+    "code": "INVALID_DATE",
+    "message": "日期不存在：2026-02-30。",
+    "field": "date",
+    "value": "2026-02-30"
+   }
+  }
+ },
+ {
+  "step": "q-bad-n",
+  "path": "/api/workdays/nth?date=2026-09-30&n=0",
+  "status": 400,
+  "body": {
+   "error": {
+    "code": "INVALID_N",
+    "message": "N 必须是 1 到 366 之间的整数，收到：“0”。",
+    "value": "0",
+    "min": 1,
+    "max": 366
+   }
+  }
+ },
+ {
+  "step": "q-range-too-long",
+  "path": "/api/days?start=2026-01-01&end=2027-01-03",
+  "status": 400,
+  "body": {
+   "error": {
+    "code": "RANGE_TOO_LONG",
+    "message": "区间共 368 天，单次最多查 366 天。",
+    "days": 368,
+    "maxDays": 366
+   }
+  }
+ },
+ {
+  "step": "q-not-recorded",
+  "path": "/api/days/1990-01-01",
+  "status": 404,
+  "body": {
+   "error": {
+    "code": "YEAR_NOT_RECORDED",
+    "message": "1990 年安排未录入，无法判断 1990-01-01 是不是工作日。",
+    "years": [
+     1990
+    ]
+   }
+  }
+ },
+ {
+  "step": "admin-anon",
+  "path": "/admin/api/years",
+  "status": 401,
+  "body": {
+   "error": {
+    "code": "NOT_LOGGED_IN",
+    "message": "请先登录。"
+   }
+  }
+ },
+ {
+  "step": "notfound-api",
+  "path": "/api/nope",
+  "status": 404,
+  "body": {
+   "error": {
+    "code": "NOT_FOUND",
+    "message": "没有这个接口。"
+   }
+  }
+ },
+ {
+  "step": "login-inputs",
+  "count": 2,
+  "labels": [
+   "账号",
+   "密码"
+  ]
+ }
+]

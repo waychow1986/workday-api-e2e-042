@@ -7,6 +7,8 @@ export class ConfigError extends Error {}
 export interface AppConfig {
   port: number;
   logLevel: string;
+  /** 启动时等待数据库可达的最长时长（秒），WORKDAY_DB_STARTUP_WAIT_SECONDS，缺省 30。 */
+  dbStartupWaitSeconds: number;
   db: DbConfig;
   accounts: Accounts;
 }
@@ -50,6 +52,12 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   if (!/^\d{1,5}$/.test(portRaw) || Number(portRaw) < 1 || Number(portRaw) > 65535) throw new ConfigError('PORT 不合格。');
   const logLevel = env.LOG_LEVEL || 'info';
   if (!LOG_LEVELS.has(logLevel)) throw new ConfigError('LOG_LEVEL 不合格。');
+  const waitRaw = env.WORKDAY_DB_STARTUP_WAIT_SECONDS;
+  let dbStartupWaitSeconds = 30;
+  if (waitRaw !== undefined && waitRaw !== '') {
+    if (!/^\d+$/.test(waitRaw) || Number(waitRaw) < 1) throw new ConfigError('WORKDAY_DB_STARTUP_WAIT_SECONDS 不合格（正整数，单位秒）。');
+    dbStartupWaitSeconds = Number(waitRaw);
+  }
   const db = loadDbConfig(env);
   let accounts: Accounts;
   try {
@@ -58,5 +66,5 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     if (e instanceof AccountsConfigError) throw new ConfigError(e.message);
     throw e;
   }
-  return { port: Number(portRaw), logLevel, db, accounts };
+  return { port: Number(portRaw), logLevel, dbStartupWaitSeconds, db, accounts };
 }

@@ -1,0 +1,151 @@
+[
+ {
+  "step": "login-non-maintainer",
+  "status": 403,
+  "body": {
+   "error": {
+    "code": "NOT_MAINTAINER",
+    "message": "你的账号不是指定的维护人，不能修改节假日安排。如需开通，请联系技术人员。"
+   }
+  }
+ },
+ {
+  "step": "login-maintainer",
+  "status": 200,
+  "body": null
+ },
+ {
+  "step": "years",
+  "status": 200,
+  "summary": {
+   "today": "2026-12-10",
+   "creatableYears": [
+    2027
+   ],
+   "years": [
+    {
+     "year": 2028,
+     "status": "recorded",
+     "unsaved": false
+    },
+    {
+     "year": 2026,
+     "status": "recorded",
+     "unsaved": false
+    },
+    {
+     "year": 2025,
+     "status": "recorded",
+     "unsaved": false
+    }
+   ]
+  }
+ },
+ {
+  "step": "chosen-year",
+  "year": 2027,
+  "status": "unrecorded",
+  "hasDraft": false,
+  "counts": {
+   "total": 0,
+   "holidayDays": 0,
+   "adjustedWorkdays": 0
+  }
+ },
+ {
+  "step": "draft-add",
+  "status": 200,
+  "hasDraft": true,
+  "draftRevision": 10,
+  "pending": 1,
+  "entry": {
+   "date": "2027-03-18",
+   "weekday": 4,
+   "type": "holiday",
+   "holidayName": "核验临时",
+   "draftState": "added",
+   "published": null
+  }
+ },
+ {
+  "step": "reread-after-add",
+  "hasDraft": true,
+  "entry": {
+   "date": "2027-03-18",
+   "weekday": 4,
+   "type": "holiday",
+   "holidayName": "核验临时",
+   "draftState": "added",
+   "published": null
+  }
+ },
+ {
+  "step": "query-unaffected-by-draft",
+  "status": 404,
+  "body": {
+   "error": {
+    "code": "YEAR_NOT_RECORDED",
+    "message": "2027 年安排未录入，无法判断 2027-03-18 是不是工作日。",
+    "years": [
+     2027
+    ]
+   }
+  }
+ },
+ {
+  "step": "draft-add-invalid",
+  "status": 422,
+  "body": {
+   "error": {
+    "code": "ENTRY_INVALID",
+    "message": "2027-03-18 已经录过，同一天只能有一条。请直接修改那一条。 请选择类型。 请填写节日名称。",
+    "problems": [
+     {
+      "code": "DUPLICATE_DATE",
+      "message": "2027-03-18 已经录过，同一天只能有一条。请直接修改那一条。",
+      "dates": [
+       "2027-03-18"
+      ]
+     },
+     {
+      "code": "TYPE_INVALID",
+      "message": "请选择类型。"
+     },
+     {
+      "code": "NAME_REQUIRED",
+      "message": "请填写节日名称。"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "step": "discard-stale-revision",
+  "status": 409,
+  "code": "DRAFT_CHANGED"
+ },
+ {
+  "step": "discard",
+  "status": 200,
+  "hasDraft": false,
+  "entry": null,
+  "counts": {
+   "total": 0,
+   "holidayDays": 0,
+   "adjustedWorkdays": 0
+  }
+ },
+ {
+  "step": "reread-after-discard",
+  "hasDraft": false,
+  "status": "unrecorded",
+  "countsEqualBefore": true
+ },
+ {
+  "step": "healthz-end",
+  "status": 200,
+  "body": {
+   "status": "ok"
+  }
+ }
+]

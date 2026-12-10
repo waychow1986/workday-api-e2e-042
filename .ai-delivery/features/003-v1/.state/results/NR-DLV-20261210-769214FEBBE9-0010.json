@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "stepId": "coding-plan",
+  "result": "done",
+  "summary": "写出 IR-362 编码计划：以子进程启动真实服务，用沉默监听、拒绝端口、.invalid 主机名与延迟开启的真实 PostgreSQL 转发构造启动时数据库不可达/恢复，固定现有等待行为（AC1–AC3、AC5），并按已确认规格新增 WORKDAY_DB_STARTUP_WAIT_SECONDS（缺省 30 秒）与启动 warn/fatal 日志的 db.host、db.port、err.code（AC6、AC7）；依赖声明、部署声明与错误日志规则不改；风险 RK-1 记录规格称 Q1、Q2 已由人回答纳入、而已确认意图中两题仍为未回答，请技术负责人批准时确认，必要时按 §12 拆分只交付无产品代码改动的部分。",
+  "asks": [],
+  "outputs": [
+    ".ai-delivery/features/003-v1/plan.md",
+    ".ai-delivery/features/003-v1/runtime/deployment.json"
+  ],
+  "narrowings": []
+}

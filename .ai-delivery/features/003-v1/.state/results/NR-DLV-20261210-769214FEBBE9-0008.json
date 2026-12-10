@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "stepId": "spec",
+  "result": "done",
+  "summary": "写出 IR-362 修复规格：按意图 AC1–AC5 固定并测试启动等待数据库的现有行为，按人的答案 Q1、Q2 纳入可配置启动等待时长（缺省 30 秒）与启动日志补充错误码及目标主机端口（AC6、AC7），Q3、Q4 列入范围外；无界面、无阻塞问题。",
+  "asks": [],
+  "outputs": [".ai-delivery/features/003-v1/spec.md"],
+  "qualityTargets": [
+    "启动时数据库持续不可达时，fatal“database unavailable at startup”在开始等待后的启动等待时长（缺省 30 秒）到该时长加 7 秒之间写出，并以退出码 1 退出。"
+  ]
+}

@@ -15,6 +15,7 @@
 | `AIDH_SECRET_MAINTAINER_ACCOUNTS` | 是 | 维护人账号配置（见第 2 节） |
 | `PORT` | 否 | 监听端口，缺省 `8080` |
 | `LOG_LEVEL` | 否 | 日志级别，缺省 `info` |
+| `WORKDAY_DB_STARTUP_WAIT_SECONDS` | 否 | 启动时等待数据库可达的最长时长，单位秒，正整数，缺省 `30`；不合格时服务写 `fatal`（configuration error）并拒绝启动 |
 | `WORKDAY_DB_SCHEMA` | 否 | 表所在 schema，缺省 `public`。只供集成测试与本地端到端脚本隔离用，正式环境不要设置 |
 
 健康检查：`GET /healthz`，能访问数据库时 200 `{"status":"ok"}`，否则 503 `{"status":"db-unavailable"}`。
@@ -64,7 +65,7 @@ docker run --rm -it <服务镜像> node dist/src/tools/hash-password.js
 
 `AIDH_SECRET_MAINTAINER_ACCOUNTS` 缺失、不是合法 JSON、数组为空或任一项不合格，或数据库变量缺失时，服务写一条 `fatal` 日志（只写变量名与第几项哪个字段，不写值）并以退出码 1 退出，健康检查不通过，发布不会成功。这是有意的：不提供维护人账号就上线，会得到一个谁都改不了安排、对所有查询都回答“该年安排未录入”的服务。服务不提供任何默认账号或空口令。
 
-启动时数据库 30 秒内连不上，同样写 `fatal` 并退出。修改历史的保护触发器缺失或被关闭时，服务在启动建表时自动恢复；恢复后仍不完整则写 `fatal` 并退出。
+启动时每 2 秒尝试连一次数据库（单次连接最长等 5 秒），在启动等待时长（缺省 30 秒，可由 `WORKDAY_DB_STARTUP_WAIT_SECONDS` 调整）内一直连不上时写 `fatal`“database unavailable at startup”并以退出码 1 退出；重试日志（`warn`“database not reachable yet, retrying”）与这条 `fatal` 带目标数据库的 `db.host`、`db.port`，失败带错误码时带 `err.code`（例如 `ECONNREFUSED` 端口无人监听、`ENOTFOUND` 主机名无法解析、`28P01` 口令错误；连接超时没有错误码），不记录账号与口令。修改历史的保护触发器缺失或被关闭时，服务在启动建表时自动恢复；恢复后仍不完整则写 `fatal` 并退出。
 
 ## 5. 上线后的维护
 

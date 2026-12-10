@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "stepId": "implement",
+  "result": "done",
+  "summary": "修复测试环境构建退回的 2 项集成测试失败（S6、S9），属用例错、产品代码未改。根因：两个用例假设真实 dev 实例总能在数秒内接受新连接——S9 启动等待时长只有 3 秒，连库慢时第一次失败晚于时限、按设计无重试 warn；withSchema 用单次 5 秒超时的连接池建 schema，连库超过 5 秒即失败；构建时 dev 实例回应新连接变慢。修改前在真实 dev 实例前加本机延迟代理（前 15 秒内接入的连接延迟 6 秒）复现：S6 约 10.0 秒失败于 withSchema、S9 报“应至少有一条重试 warn”，与构建日志一致（无延迟时通过；限制到 1 核不能复现）。修改：withSchema 对连接阶段失败每秒重试（总时限 60 秒，SQL 错误直接失败）；S9 时长改为 20 秒，断言 fatal 与至少一条 warn 的 err.code=28P01、其余 warn 为 28P01 或因连接超时不带 err；plan.md 对应两行同步更新（非实质偏离）。修改后同一延迟条件下 S6、S9 通过（约 53 秒、20.5 秒），无延迟也通过。本次实际运行：npm run lint、npm run build 通过；npm run test:unit 47/47 通过（约 0.8 秒）；npm run test:integration 69/69 通过（约 75 秒）；npm run test:e2e:local 19/19 通过（约 7 秒）。未运行：部署后对测试环境的 npm run test:e2e 与冒烟集（平台执行）；AC4 仍需运维在正式环境提供确认记录。残余风险：dev 实例若持续超过 5 秒不回应新连接，连库场景按设计仍会失败。",
+  "asks": [],
+  "outputs": [
+    "test/helpers/startupHarness.ts",
+    "test/integration/startup.test.ts",
+    ".ai-delivery/features/003-v1/plan.md",
+    ".ai-delivery/features/003-v1/reports/implementation.md"
+  ]
+}
