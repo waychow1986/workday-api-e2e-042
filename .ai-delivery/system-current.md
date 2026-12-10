@@ -1,6 +1,8 @@
 # 系统现状
 
-本文只写仓库代码里已有的事实，每条注明出处（仓库相对路径，必要时带行号或符号名）。最近一次更新：交付 DLV-20261130-821B8BDD2B61 V1（Feature 目录 `.ai-delivery/features/001-v1`）发布后的样子；此前仓库中没有系统代码，本交付新建了全部内容。
+本文只写仓库代码里已有的事实，每条注明出处（仓库相对路径，必要时带行号或符号名）。最近一次更新：交付 DLV-20261210-769214FEBBE9 V1（Feature 目录 `.ai-delivery/features/003-v1`，问题报告 IR-362“启动时数据库不可用”的修复）发布后的样子。此前：交付 DLV-20261130-821B8BDD2B61 V1（`.ai-delivery/features/001-v1`）新建了全部系统代码。
+
+本次交付（003）改动的部分：启动等待数据库的实现与日志字段（第 3 节 `src/server.ts`、`src/db/waitForDb.ts`，第 8.4 节）、新增环境变量 `WORKDAY_DB_STARTUP_WAIT_SECONDS`（第 5.2 节）、启动场景测试与健康检查端到端用例（第 9 节）、命令登记出处（第 4 节）、运维要点（第 10 节）；接口、数据模型、业务规则、依赖声明与部署声明未改。出处：`git diff 830cdd9..HEAD`（`src/config.ts`、`src/server.ts`、`src/db/waitForDb.ts`、`docs/operations.md`、`e2e/health.spec.ts`、`test/`）。
 
 ## 1. 系统概览
 
@@ -35,9 +37,10 @@
 
 | 路径 | 职责 | 出处 |
 |---|---|---|
-| `src/server.ts` | 进程入口：读配置 → 建连接池并等待数据库（最多 30 秒，每 2 秒重试）→ 建表 → 自检保护触发器 → 组装应用并监听 `0.0.0.0:PORT`；处理 SIGTERM/SIGINT 优雅退出 | `src/server.ts` |
+| `src/server.ts` | 进程入口：读配置 → 建连接池并等待数据库（等待时长取配置 `dbStartupWaitSeconds`，缺省 30 秒；每 2 秒重试）→ 建表 → 自检保护触发器 → 组装应用并监听 `0.0.0.0:PORT`；处理 SIGTERM/SIGINT 优雅退出。导入即执行 `main()`，测试不导入它，而以子进程启动 | `src/server.ts`（`main`）、`test/helpers/startupHarness.ts`（`startServer`） |
+| `src/db/waitForDb.ts` | 启动等待数据库：`waitForDb(pool, {timeoutMs, onRetry})` 循环执行 `SELECT 1`，失败后回调 `onRetry` 并等 2 秒（`RETRY_INTERVAL_MS`）再试，从开始等待起超过 `timeoutMs` 后的那次失败抛出；日志字段纯函数 `startupDbTarget`（只取 `host`、`port`）、`errorCodeOf`（错误自身的非空字符串 `code`，否则 `undefined`）、`redactCredentials`（把消息中与所配置口令、账号相同的子串替换为 `[redacted]`，先口令后账号，空串跳过） | `src/db/waitForDb.ts` |
 | `src/app.ts` | 组装 Fastify：日志配置与脱敏、统一错误处理、404 处理、注册各路由 | `src/app.ts`（`buildApp`） |
-| `src/config.ts` | 读取并校验环境变量，出错抛 `ConfigError`（信息只含变量名，不含值） | `src/config.ts` |
+| `src/config.ts` | 读取并校验环境变量，出错抛 `ConfigError`（信息只含变量名，不含值）；`AppConfig` 含 `port`、`logLevel`、`dbStartupWaitSeconds`、`db`、`accounts` | `src/config.ts`（`AppConfig`、`loadConfig`） |
 | `src/paths.ts` | 向上查找含 `package.json` 的应用根目录，给出 `schema.sql` 与 `public/` 路径（源码与 `dist/` 下都适用） | `src/paths.ts` |
 | `src/auth/accounts.ts` | 解析维护人账号配置 `AIDH_SECRET_MAINTAINER_ACCOUNTS` | `src/auth/accounts.ts`（`parseAccounts`） |
 | `src/auth/password.ts` | scrypt 口令散列与校验；账号不存在时用 `DUMMY_HASH` 做同等代价计算 | `src/auth/password.ts` |
@@ -57,8 +60,8 @@
 | `src/routes/*.ts` | HTTP 路由：`queryApi`、`sessionApi`、`adminApi`、`adminCommon`（公共工具）、`pages`、`health` | `src/routes/` |
 | `src/tools/hash-password.ts` | 命令行生成维护人口令散列 | `src/tools/hash-password.ts` |
 | `public/` | 页面 HTML（`login`、`years`、`year`、`history`、`api-docs`）、`css/style.css`、`js/*.js`（`common.js` 封装接口调用、转义、顶栏、弹窗） | `public/`、`src/routes/pages.ts`（`PAGES`） |
-| `test/unit/`、`test/integration/`、`test/helpers/` | 单元测试（不连库）、集成测试（连真实 PostgreSQL）、测试用应用组装 | `test/` |
-| `e2e/` | Playwright 端到端用例（`access`、`fresh`、`maintain`、`query`）与 `support/` | `e2e/` |
+| `test/unit/`、`test/integration/`、`test/helpers/` | 单元测试（不连库）、集成测试（连真实 PostgreSQL）、测试用应用组装（`testApp.ts`）与启动场景夹具（`startupHarness.ts`） | `test/` |
+| `e2e/` | Playwright 端到端用例（`access`、`fresh`、`health`、`maintain`、`query`）与 `support/` | `e2e/` |
 | `scripts/` | 测试运行脚本、本地 schema 建删、依赖探测脚本 `probe/postgres.sh` | `scripts/` |
 | `docs/` | 依赖声明、部署声明、运维说明 | `docs/dependencies.json`、`docs/deployment.json`、`docs/operations.md` |
 
@@ -66,17 +69,17 @@
 
 | 命令 | 作用 | 出处 |
 |---|---|---|
-| `npm ci` | 安装依赖（开发环境准备命令） | `.ai-delivery/features/001-v1/runtime/deployment.json`（`developerSetupCommands`） |
+| `npm ci` | 安装依赖（开发环境准备命令） | `.ai-delivery/features/001-v1/runtime/deployment.json`、`.ai-delivery/features/003-v1/runtime/deployment.json`（`developerSetupCommands`） |
 | `npm run lint` | `tsc --noEmit -p tsconfig.json`：对 `src`、`test`、`e2e`、`playwright.config.ts`、`public/js` 做类型检查 | `package.json`、`tsconfig.json` |
 | `npm run build` | `tsc -p tsconfig.build.json`：只编译 `src/**/*.ts` 到 `dist/` | `package.json`、`tsconfig.build.json` |
 | `npm start` | `node dist/src/server.js` | `package.json` |
 | `npm run test:unit` | `node scripts/run-node-tests.mjs test/unit`；目录下没有 `*.test.ts` 时以退出码 1 失败 | `package.json`、`scripts/run-node-tests.mjs` |
-| `npm run test:integration` | 同上，目录 `test/integration`，`--test-concurrency=1`；需要 `AIDH_DEP_POSTGRES_*` | `package.json`、`test/helpers/testApp.ts` |
+| `npm run test:integration` | 同上，目录 `test/integration`，`--test-concurrency=1`；需要 `AIDH_DEP_POSTGRES_*`。其中 `startup.test.ts` 以子进程 `node --import tsx src/server.ts` 启动真实服务，含约 30 秒以上的计时场景 | `package.json`、`test/helpers/testApp.ts`、`test/helpers/startupHarness.ts`、`test/integration/startup.test.ts` |
 | `npm run test:e2e` | `scripts/run-e2e.sh`：要求 `AIDH_SERVICE_WORKDAY_URL`；缺 `node_modules/.bin/playwright` 时先 `npm ci`，再对该地址跑 Playwright | `package.json`、`scripts/run-e2e.sh` |
 | `npm run test:e2e:local` | `scripts/run-local-e2e.sh`：在 dev 库建随机 schema、随机生成两个测试账号口令、在本机随机端口启动 `dist/src/server.js`，设置 `E2E_FRESH_INSTANCE=1` 跑 Playwright，结束（含失败）时停服务并删除 schema | `package.json`、`scripts/run-local-e2e.sh`、`scripts/local-schema.mjs` |
 | `npm run hash-password` | `tsx src/tools/hash-password.ts`：从标准输入读口令（终端下不回显；管道输入取第一行），口令须 8–256 个字符，输出一行 `scrypt$…` 散列；镜像内可用 `node dist/src/tools/hash-password.js` | `package.json`、`src/tools/hash-password.ts`、`docs/operations.md` 第 2 节 |
 
-交付验证命令登记：静态分析 `npm run lint`，构建 `npm run build`，开发者测试 `npm run test:unit`，集成测试 `npm run test:integration` 与 `npm run test:e2e:local`，功能测试 `npm run test:e2e`。出处：`.ai-delivery/features/001-v1/runtime/deployment.json`（`developerValidationCommands`）。
+交付验证命令登记：静态分析 `npm run lint`，构建 `npm run build`，开发者测试 `npm run test:unit`，集成测试 `npm run test:integration` 与 `npm run test:e2e:local`，功能测试 `npm run test:e2e`；交付 003 登记的命令集合与 001 相同。出处：`.ai-delivery/features/001-v1/runtime/deployment.json`、`.ai-delivery/features/003-v1/runtime/deployment.json`（`developerValidationCommands`）。
 
 ## 5. 依赖与配置
 
@@ -100,6 +103,7 @@
 | `AIDH_SECRET_MAINTAINER_ACCOUNTS` | 是 | 维护人账号 JSON 数组（见 5.3） | `src/config.ts`、`src/auth/accounts.ts` |
 | `PORT` | 否 | 缺省 `8080`，1–65535 | `src/config.ts`；`Dockerfile` 设 `PORT=8080` |
 | `LOG_LEVEL` | 否 | 缺省 `info`；`fatal`/`error`/`warn`/`info`/`debug`/`trace`/`silent` | `src/config.ts` |
+| `WORKDAY_DB_STARTUP_WAIT_SECONDS` | 否 | 启动时等待数据库可达的最长时长（秒）；未设置或空串时 `30`；须为正整数（`^\d+$` 且 ≥1，允许前导 0 如 `045`，`0`、`00`、`1.5`、`30s`、带空格等不合格），不设上限；不合格时抛 `ConfigError`“WORKDAY_DB_STARTUP_WAIT_SECONDS 不合格（正整数，单位秒）。” | `src/config.ts`（`loadConfig`）、`test/unit/startupConfig.test.ts`、`docs/operations.md` 第 1 节 |
 | `WORKDAY_DB_SCHEMA` | 否 | 缺省 `public`；须匹配 `^[a-z_][a-z0-9_]{0,62}$`；通过连接参数 `search_path` 生效，供集成测试与本地端到端隔离用 | `src/config.ts`、`src/db/pool.ts`、`docs/operations.md` 第 1 节 |
 
 任一必填变量缺失或格式错误时，服务写一条 `fatal` 日志（`configuration error: …`，只含变量名或第几项哪个字段）并以退出码 1 退出。出处：`src/server.ts`（`main`）、`src/config.ts`、`src/auth/accounts.ts`。
@@ -284,6 +288,10 @@
 ### 8.4 安全与日志
 
 - 口令散列：scrypt（N=16384、r=8、p=1、32 字节、16 字节随机盐），格式 `scrypt$N$r$p$<salt base64>$<hash base64>`；校验用 `timingSafeEqual`；账号不存在时仍对 `DUMMY_HASH` 计算一次。出处：`src/auth/password.ts`、`src/routes/sessionApi.ts`。
+- 启动等待数据库的日志（出处：`src/server.ts`（`main`）、`src/db/waitForDb.ts`、`docs/operations.md` 第 4 节）：
+  - 每次连库失败且未超时：`warn`“database not reachable yet, retrying”，带 `db: {host, port}`，错误带非空字符串 `code` 时另带 `err: {code}`（如 `ECONNREFUSED`、`ENOTFOUND`、SQLSTATE `28P01`；连接超时“Connection terminated due to connection timeout”没有 code，不带 `err`）。
+  - 超过等待时长：`fatal`“database unavailable at startup”，带 `db: {host, port}` 与 `err: {message, code?}`，`message` 中与所配置账号、口令相同的子串替换为 `[redacted]`；随后以退出码 1 退出，不监听端口。
+  - 日志不带库名、账号、口令；重试间隔 2 秒与单次连接超时 5 秒（`src/db/pool.ts` `connectionTimeoutMillis`）未变。
 - 日志：pino JSON 行，`level` 字段为文字；`req` 只记 `method`、`url`，`res` 只记 `statusCode`；`cookie`、`authorization`、`set-cookie` 头被替换为 `[redacted]`；不记录请求体。出处：`src/app.ts`（`logger` 配置）、`src/server.ts`。
 - 会话令牌只以 SHA-256 存库；Cookie 不能被脚本读取。出处：`src/auth/session.ts`、`src/db/schema.sql`（`maintainer_session.token_hash`）。
 - 仓库中不保存连接信息、口令或机密取值；测试与本地端到端脚本的口令运行时随机生成且不输出。出处：`docs/operations.md` 文首、`scripts/run-local-e2e.sh`。
@@ -298,13 +306,17 @@
 
 | 层次 | 位置 | 内容 | 出处 |
 |---|---|---|---|
-| 单元 | `test/unit/` | `accounts`、`calendar`、`date`、`diff`、`entryRules`、`queryParams`，以及 `no-history-mutation`（检查建表脚本与应用代码中没有删改修改历史、清空表、删表、关触发器的语句） | `test/unit/*.test.ts` |
+| 单元 | `test/unit/` | `accounts`、`calendar`、`date`、`diff`、`entryRules`、`queryParams`、`startupConfig`（`WORKDAY_DB_STARTUP_WAIT_SECONDS` 解析）、`waitForDb`（`errorCodeOf`、`redactCredentials`、`startupDbTarget`），以及 `no-history-mutation`（检查建表脚本与应用代码中没有删改修改历史、清空表、删表、关触发器的语句） | `test/unit/*.test.ts` |
 | 集成 | `test/integration/` | 查询接口、维护接口与草稿/保存、修改历史、会话；连真实 PostgreSQL，在 dev 库中建随机名 schema 执行建表脚本、结束时删除，使用固定时钟与测试账号 | `test/integration/*.test.ts`、`test/helpers/testApp.ts` |
-| 端到端 | `e2e/` | `query`（查询接口）、`maintain`（维护页面录入、修改、保存）、`access`（未登录 / 非维护人 / 无凭据查询）、`fresh`（只在 `E2E_FRESH_INSTANCE=1` 的全新实例上运行） | `e2e/*.spec.ts`、`e2e/support/env.ts` |
+| 集成（启动场景） | `test/integration/startup.test.ts` | 以子进程启动真实服务（`node --import tsx src/server.ts`，随机端口），读标准输出的 JSON 日志、退出码并检查端口是否监听；不可达由本机真实网络条件构造：沉默监听（接受 TCP 不回应，复现 IR-362 的连接超时）、无人监听端口（`ECONNREFUSED`）、`.invalid` 域名（`ENOTFOUND`）、延迟开启的 TCP 转发到 dev 实例（暂不可达后恢复）。场景 S1 可达正常启动、S2 持续无响应约 30 秒后 fatal 退出码 1、S3 拒绝连接每 2 秒重试、S4 30 秒内恢复后 `/healthz` 200、S5/S6 等待时长 3 秒/45 秒、S7 时长取值不合格、S8a–c 日志 `db`/`err.code` 字段、S9 口令错误 `28P01` 且日志不含账号口令 | `test/integration/startup.test.ts`、`test/helpers/startupHarness.ts` |
+| 端到端 | `e2e/` | `health`（已部署环境 `GET /healthz` 为 200 `{"status":"ok"}`）、`query`（查询接口）、`maintain`（维护页面录入、修改、保存）、`access`（未登录 / 非维护人 / 无凭据查询）、`fresh`（只在 `E2E_FRESH_INSTANCE=1` 的全新实例上运行） | `e2e/*.spec.ts`、`e2e/support/env.ts` |
 
-- 冒烟集：本交付未登记冒烟用例（实现报告“冒烟用例更新”为“无”）。出处：`.ai-delivery/features/001-v1/reports/implementation.md`。
+- 冒烟集：`SMK-001`（`npm run test:e2e -- e2e/query.spec.ts`，查询接口主路径）、`SMK-002`（`npm run test:e2e -- e2e/maintain.spec.ts`，维护录入—保存并生效—查询主路径），均来自交付 DLV-20261130-821B8BDD2B61；交付 003 未新增或修改冒烟用例（实现报告“冒烟用例更新：无”）。出处：`.ai-delivery/smoke/index.json`、`.ai-delivery/features/003-v1/reports/implementation.md`。
 
 ## 10. 运维要点
+
+- 启动时数据库在等待时长内（缺省 30 秒，可用 `WORKDAY_DB_STARTUP_WAIT_SECONDS` 调整）一直连不上，服务写 `fatal`“database unavailable at startup”并以退出码 1 退出；日志中的 `db.host`、`db.port`、`err.code` 用于区分端口无人监听、主机名无法解析、口令错误与连接超时。出处：`src/server.ts`、`docs/operations.md` 第 1、4 节。
+- 部署声明与依赖声明未提供“数据库就绪后再启动”的顺序约束，也没有数据库可达性的监控或告警配置。出处：`docs/deployment.json`、`docs/dependencies.json`（交付 003 未改）。
 
 - 正式运行环境的数据库与 `AIDH_SECRET_MAINTAINER_ACCOUNTS` 由负责发布的技术人员按 `docs/operations.md` 第 3 节提供；正式值只含真实维护人，不含测试账号。出处：`docs/operations.md`、`docs/dependencies.json`（`secrets[].purpose`）。
 - 上线后需要维护人登录维护页面录入所需年份；录入前查询接口对所有日期回答 `YEAR_NOT_RECORDED`。出处：`docs/operations.md` 第 3 节第 7 条、`src/repo/publishedRepo.ts`。

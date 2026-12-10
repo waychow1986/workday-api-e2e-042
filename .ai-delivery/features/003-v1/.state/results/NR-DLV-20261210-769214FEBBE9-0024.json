@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "stepId": "system-current",
+  "result": "done",
+  "summary": "按分支代码更新系统现状：补上新模块 src/db/waitForDb.ts、新环境变量 WORKDAY_DB_STARTUP_WAIT_SECONDS（缺省 30 秒）、启动重试与 fatal 日志的 db.host/db.port/err.code 字段及口令账号脱敏、启动场景集成测试与 e2e/health 用例、003 命令登记出处，冒烟集说明改为与 smoke/index.json 一致；接口、数据模型与业务规则未变。",
+  "asks": [],
+  "outputs": [".ai-delivery/system-current.md"]
+}
