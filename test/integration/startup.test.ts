@@ -237,17 +237,21 @@ describe('启动等待时长可配置与启动日志诊断字段（AC6、AC7）'
     } finally { await l.close(); }
   });
 
-  test('S9 口令错误：err.code=28P01，日志不含账号与口令（AC7）', { timeout: 60_000 }, async () => {
+  // 时长取 20 秒而不是 3 秒：这里连的是真实 dev 实例，它偶尔数秒才回应新连接（测试环境构建中出现过），
+  // 3 秒时第一次失败可能已晚于时限、没有重试 warn。20 秒内即使前几次连接超时，仍有口令错误的 warn。
+  test('S9 口令错误：err.code=28P01，日志不含账号与口令（AC7）', { timeout: 90_000 }, async () => {
     const wrong = `p_${Math.random().toString(16).slice(2)}${Date.now().toString(16)}`;
-    const p = await start({ AIDH_DEP_POSTGRES_PASSWORD: wrong, WORKDAY_DB_STARTUP_WAIT_SECONDS: '3' });
+    const p = await start({ AIDH_DEP_POSTGRES_PASSWORD: wrong, WORKDAY_DB_STARTUP_WAIT_SECONDS: '20' });
     try {
-      assert.equal(await p.waitExit(30_000), 1, '退出码应为 1');
+      assert.equal(await p.waitExit(60_000), 1, '退出码应为 1');
       const w = warns(p);
       const f = fatals(p);
-      assert.ok(w.length >= 1, '应至少有一条重试 warn');
       assert.equal(f.length, 1, '应恰有一条 fatal');
       assert.equal(f[0]!.obj!.msg, FATAL_MSG);
-      for (const o of [...w, f[0]!]) assert.equal(errOf(o.obj!)?.code, '28P01');
+      assert.equal(errOf(f[0]!.obj!)?.code, '28P01');
+      assert.ok(w.some(o => errOf(o.obj!)?.code === '28P01'), '应至少有一条 err.code=28P01 的重试 warn');
+      // dev 实例回应慢时，个别 warn 是连接超时：按 AC7 没有错误码时不带 err；不允许出现其他错误码
+      for (const o of w) assert.ok(!('err' in o.obj!) || errOf(o.obj!)?.code === '28P01', 'warn 的 err.code 应为 28P01 或没有 err');
       // 去掉 pino 的 hostname 与 db.host（主机名可能恰好含与账号同名的文字）后检查全文
       const text = p.logs.map(l => {
         if (!l.obj) return l.raw;

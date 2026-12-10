@@ -186,7 +186,7 @@ HTTP 接口见系统现状 §6（不变）；本次的环境变量与启动日�
 | `refusedPort()` | 监听 `127.0.0.1:0` 取得端口后立即关闭，返回这个当前无人监听的端口 |
 | `delayedForward(port)` | 先不监听（连接被拒绝）；调用 `open()` 后在该端口开始监听，把每个连接与 dev 实例（`loadDbConfig(process.env)` 的 `host`、`port`）之间双向转发字节；`stop()` 停止监听并销毁已建立的连接。监听失败（如端口被占用）直接让用例失败并写明原因 |
 | `assertNeverListening(port, untilExit)` | 每 500 毫秒连一次 `127.0.0.1:PORT`，直到子进程退出后再连一次；任何一次连上即失败 |
-| `withSchema(fn)` | 用 `createPool(loadDbConfig(...))` 在 dev 库建 `st_<12 位十六进制>` schema，结束（含失败）时 `DROP SCHEMA … CASCADE`；服务子进程以 `WORKDAY_DB_SCHEMA` 指向它，建表只发生在该 schema 内 |
+| `withSchema(fn)` | 用 `createPool(loadDbConfig(...))` 在 dev 库建 `st_<12 位十六进制>` schema（建 schema 遇连接阶段失败时每秒重试，总时限 60 秒；SQL 错误直接失败），结束（含失败）时 `DROP SCHEMA … CASCADE`；服务子进程以 `WORKDAY_DB_SCHEMA` 指向它，建表只发生在该 schema 内 |
 | 维护人账号 | 复用 `test/helpers/testApp.ts` 的 `accountsJson()`（运行时随机口令的散列），作为子进程的 `AIDH_SECRET_MAINTAINER_ACCOUNTS`；必填配置齐全才能走到等待数据库这一步 |
 
 不可达场景中，子进程的 `AIDH_DEP_POSTGRES_USERNAME`、`AIDH_DEP_POSTGRES_PASSWORD`、`AIDH_DEP_POSTGRES_DATABASE` 取运行时随机生成的标记串（如 `u_<hex>`、`p_<hex>`、`d_<hex>`），以便断言日志全文不含它们；连真实库的场景则断言日志不含 `process.env.AIDH_DEP_POSTGRES_PASSWORD`。所有“不含”断言只给出布尔结果与固定说明文字，失败信息中不得回显口令或日志原文中的机密（宪章“安全与隐私”）。
@@ -237,7 +237,7 @@ HTTP 接口见系统现状 §6（不变）；本次的环境变量与启动日�
 | S8a | `refusedPort()`；时长 3 | 每条 warn 与 fatal 都有 `db`=`{host:"127.0.0.1",port:P}`、`err.code`=`ECONNREFUSED`；fatal 的 `err.message` 非空；`level`/`msg` 不变；日志不含三个标记串 | AC7；FR-020、FR-021 |
 | S8b | HOST=`workday-ir362-<hex>.invalid`（不带端口）；时长 3 | 每条 warn 与 fatal 都有 `db`=`{host:"workday-ir362-<hex>.invalid",port:5432}`、`err.code`=`ENOTFOUND` | AC7；FR-020 |
 | S8c | 沉默监听；时长 8（单次连接超时 5 秒，时长 3 时首次失败已超时限、不会有 warn；实现时修订） | warn 有 `db`、**没有** `err` 键；fatal 有 `db`、`err.message`=`Connection terminated due to connection timeout`、`err` 中**没有** `code` 键 | AC7；FR-020、A2 |
-| S9 | HOST、库名、账号为 dev 实例的值，口令为随机错误值；时长 3 | warn 与 fatal 的 `err.code`=`28P01`；去掉 pino 的 `hostname` 与 `db.host` 字段后（主机名可能恰好含账号同名的文字），日志全文不含 dev 账号名、不含该错误口令、不含 dev 口令；退出码 1 | AC7；FR-021 |
+| S9 | HOST、库名、账号为 dev 实例的值，口令为随机错误值；时长 20（dev 实例偶尔数秒才回应新连接，时长 3 时可能没有重试 warn） | fatal 的 `err.code`=`28P01`；至少一条 warn 的 `err.code`=`28P01`，其余 warn 为 `28P01` 或因连接超时不带 `err`；去掉 pino 的 `hostname` 与 `db.host` 字段后（主机名可能恰好含账号同名的文字），日志全文不含 dev 账号名、不含该错误口令、不含 dev 口令；退出码 1 | AC7；FR-021 |
 
 ### 6.3 单元测试（`test/unit/`，新文件，不连库）
 

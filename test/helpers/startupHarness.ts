@@ -231,13 +231,31 @@ export async function everListened(proc: ServerProc, timeoutMs: number): Promise
   return listened;
 }
 
+/** 夹具自身连 dev 库的总时限：dev 实例偶尔在数秒内接不了新连接（单次连接超时 5 秒），夹具不应因此失败。 */
+const ADMIN_CONNECT_BUDGET_MS = 60_000;
+
+/** 只对连接阶段的失败（连接超时、连接被断开或拒绝）重试，直到总时限；SQL 本身的错误直接抛出。 */
+async function adminQueryWithRetry(admin: ReturnType<typeof createPool>, sql: string): Promise<void> {
+  const until = Date.now() + ADMIN_CONNECT_BUDGET_MS;
+  for (;;) {
+    try {
+      await admin.query(sql);
+      return;
+    } catch (e) {
+      const sqlState = typeof (e as { code?: unknown }).code === 'string' && /^[0-9A-Z]{5}$/.test((e as { code: string }).code);
+      if (sqlState || Date.now() > until) throw e;
+      await new Promise(r => setTimeout(r, 1_000));
+    }
+  }
+}
+
 /** 在 dev 库建 st_<12 位十六进制> schema，fn 结束（含失败）时删除。 */
 export async function withSchema<T>(fn: (schema: string) => Promise<T>): Promise<T> {
   const schema = 'st_' + randomBytes(6).toString('hex');
   const base = loadDbConfig({ ...process.env, WORKDAY_DB_SCHEMA: undefined });
   const admin = createPool(base);
   try {
-    await admin.query(`CREATE SCHEMA ${quoteIdent(schema)}`);
+    await adminQueryWithRetry(admin, `CREATE SCHEMA ${quoteIdent(schema)}`);
     return await fn(schema);
   } finally {
     await admin.query(`DROP SCHEMA IF EXISTS ${quoteIdent(schema)} CASCADE`).catch(() => {});
